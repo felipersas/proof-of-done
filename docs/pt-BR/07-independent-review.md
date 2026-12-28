@@ -13,6 +13,7 @@ Entregue ao revisor o **pedido, a lista de pronto, a mudança e a evidência**. 
 ## Como a revisão funciona
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Pedido, lista de pronto,<br/>mudança, evidência"] --> B["Tentar<br/>quebrar"]
     B --> C{"Reproduzido?"}

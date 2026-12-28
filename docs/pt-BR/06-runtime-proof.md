@@ -7,6 +7,7 @@
 ## O ciclo da prova
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Rodar a<br/>aplicação"] --> B["Seguir o caminho<br/>do usuário"]
     B --> C{"Bate com a<br/>lista de pronto?"}

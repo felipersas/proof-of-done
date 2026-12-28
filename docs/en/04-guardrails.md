@@ -9,6 +9,7 @@
 When you want to prevent something, start with the strongest level and move on only if it does not fit.
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["1 Architecture<br/>and types"] --> B["2 Lint and<br/>architecture tests"] --> C["3 Behaviour<br/>tests"] --> D["4 Permissions<br/>and hooks"] --> E["5 Written<br/>instructions"]
 ```
@@ -49,6 +50,7 @@ A good message says **what is wrong, why it matters and what to use instead**.
 An old codebase may have hundreds of violations of a rule you want today. Fixing them all first is rarely possible. A ratchet records the current number and fails only if it **grows**.
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     N["Count violations"] --> C{"Compared with<br/>the baseline"}
     C -- higher --> F["Fail"]

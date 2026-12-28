@@ -7,6 +7,7 @@
 ## Da correção à checagem
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Erro repetido<br/>ou grave"] --> B["Escolher a checagem<br/>mais forte que sirva"]
     B --> C["Ver falhar com<br/>o erro original"] --> D["Corrigir e<br/>ver passar"] --> E["Tirar a instrução<br/>antiga"]

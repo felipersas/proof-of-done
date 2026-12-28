@@ -10,14 +10,7 @@ Este guia mostra como fazer o agente **provar** que terminou: um processo simple
 
 ## Como funciona
 
-```mermaid
-flowchart LR
-    A["1 Combinar<br/>o que é pronto?"] --> B["2 Construir<br/>passos pequenos"]
-    B --> C["3 Provar<br/>testar e mostrar"]
-    C --> D["4 Revisar<br/>outro agente"]
-    D --> E["5 Merge<br/>conforme o risco"]
-    C & D -. "falhou" .-> B
-```
+<img src="assets/how-it-works.pt-BR.svg" alt="Como funciona: combinar, construir, provar, revisar e fazer o merge. Se a prova ou a revisão falhar, o trabalho volta para a construção." width="840">
 
 Imagine este pedido: *"Deixe o cliente cancelar um pedido."*
 

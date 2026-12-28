@@ -10,14 +10,7 @@ This guide shows how to make the agent **prove** that it finished: a simple proc
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["1 Agree<br/>what is done?"] --> B["2 Build<br/>small steps"]
-    B --> C["3 Prove<br/>test and show"]
-    C --> D["4 Review<br/>someone else"]
-    D --> E["5 Merge<br/>by risk"]
-    C & D -. "failed" .-> B
-```
+<img src="assets/how-it-works.en.svg" alt="How it works: agree, build, prove, review and merge. If the proof or the review fails, the work goes back to build." width="840">
 
 Take this request: *"Let customers cancel an order."*
 

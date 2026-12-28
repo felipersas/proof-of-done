@@ -23,6 +23,7 @@ In that loop, **you are the verification system**. It works for one agent and a 
 Trust is specific. You do not trust "the agent"; you trust **this kind of change, in this codebase, with these checks**.
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     C["Claim<br/>'the login works'"] --> Q{"Evidence?"}
     Q -- none --> U["Unverified<br/>treat as not done"]

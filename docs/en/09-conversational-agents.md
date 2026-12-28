@@ -18,6 +18,7 @@ The pyramid still applies, but permissions and limits in code matter even more, 
 ## The path of a message
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Message"] --> B{"May reply?"}
     B -- yes --> C["Model writes"] --> D{"Answer<br/>allowed?"}
@@ -33,6 +34,7 @@ flowchart LR
 Before building any automated evaluation, read real conversations.
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Sample real<br/>conversations"] --> B["Note what<br/>went wrong"]
     B --> C["Group similar<br/>failures"]
@@ -119,6 +121,7 @@ Run each scenario more than once. An agent that passes 7 times out of 10 has a d
 ## Releasing safely
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Scenarios"] --> B["Shadow<br/>records, does not send"]
     B --> C["Drafts<br/>a person sends"]

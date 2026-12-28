@@ -7,6 +7,7 @@
 ## The proof loop
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Run the<br/>application"] --> B["Follow the<br/>user's path"]
     B --> C{"Matches the<br/>done list?"}

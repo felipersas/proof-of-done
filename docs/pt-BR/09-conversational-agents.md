@@ -18,6 +18,7 @@ A pirâmide continua valendo, mas permissões e limites no código importam aind
 ## O caminho de uma mensagem
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Mensagem"] --> B{"Pode<br/>responder?"}
     B -- sim --> C["Modelo escreve"] --> D{"Resposta<br/>permitida?"}
@@ -33,6 +34,7 @@ flowchart LR
 Antes de criar qualquer avaliação automática, leia conversas reais.
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Separar conversas<br/>reais"] --> B["Anotar o que<br/>deu errado"]
     B --> C["Agrupar falhas<br/>parecidas"]
@@ -119,6 +121,7 @@ Rode cada cenário mais de uma vez. Um agente que passa 7 vezes em 10 tem um pro
 ## Liberar com segurança
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Cenários"] --> B["Sombra<br/>registra, não envia"]
     B --> C["Rascunho<br/>uma pessoa envia"]

@@ -138,6 +138,7 @@ Whenever the language itself can forbid it, prefer that: separate packages, priv
 ## Adopting in a codebase that already breaks the rule
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Write the rule"] --> B{"Many<br/>violations?"}
     B -- no --> C["Fix them all"] --> E["Absolute rule"]

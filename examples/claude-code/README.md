@@ -5,6 +5,7 @@
 Three small hooks with no dependencies. They need Node.js 20 or newer and Git.
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["guard-command<br/>before a command"] --> B["check-edit<br/>after an edit"]
     B --> C{"proof-gate<br/>before finishing"}

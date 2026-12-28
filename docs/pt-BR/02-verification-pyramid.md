@@ -21,6 +21,7 @@
 As camadas funcionam como filtros. Cada uma deve receber trabalho que já passou pela de baixo, para que atenção cara nunca seja gasta com erro barato.
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     W["Mudança"] --> A["Camadas 1–2<br/>automáticas"] --> B["Camada 3<br/>prova"] --> C["Camada 4<br/>revisão"] --> D["Camada 5<br/>se arriscado"] --> M["Merge"]
     A & B & C & D -. "falhou" .-> W

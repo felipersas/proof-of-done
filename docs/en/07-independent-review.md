@@ -13,6 +13,7 @@ Give the reviewer the **request, the done list, the change and the evidence**. L
 ## How the review works
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Request, done list,<br/>change, evidence"] --> B["Try to<br/>break it"]
     B --> C{"Reproduced?"}

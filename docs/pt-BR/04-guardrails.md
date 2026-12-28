@@ -9,6 +9,7 @@
 Quando quiser impedir algo, comece pelo nível mais forte e só avance se ele não servir.
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["1 Arquitetura<br/>e tipos"] --> B["2 Lint e testes<br/>de arquitetura"] --> C["3 Testes de<br/>comportamento"] --> D["4 Permissões<br/>e hooks"] --> E["5 Instruções<br/>escritas"]
 ```
@@ -49,6 +50,7 @@ Uma boa mensagem diz **o que está errado, por que importa e o que usar no lugar
 Um código antigo pode ter centenas de violações de uma regra que você quer hoje. Corrigir tudo antes raramente é possível. A catraca registra o número atual e só falha se ele **crescer**.
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     N["Contar violações"] --> C{"Comparado com<br/>a base"}
     C -- maior --> F["Falha"]

@@ -138,6 +138,7 @@ Sempre que a própria linguagem puder proibir, prefira isso: pacotes separados, 
 ## Adotar em um código que já quebra a regra
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Escrever a regra"] --> B{"Muitas<br/>violações?"}
     B -- não --> C["Corrigir todas"] --> E["Regra absoluta"]

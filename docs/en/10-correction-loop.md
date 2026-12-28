@@ -7,6 +7,7 @@
 ## From correction to check
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Repeated or<br/>serious mistake"] --> B["Pick the strongest<br/>check that fits"]
     B --> C["See it fail on the<br/>original mistake"] --> D["Fix and<br/>see it pass"] --> E["Remove the old<br/>instruction"]

@@ -19,6 +19,7 @@ Não pule estágios. Merge automático sem checagens que bloqueiam é o estágio
 ## O primeiro mês
 
 ```mermaid
+%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     W1["Semana 1<br/>Um comando<br/>que verifica"] --> W2["Semana 2<br/>Fazer bloquear"]
     W2 --> W3["Semana 3<br/>Prova em execução"]
