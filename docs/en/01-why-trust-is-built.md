@@ -51,7 +51,8 @@ Evidence is useful when it is:
 - **Fresh.** It was produced after the last change, not before it.
 - **Independent.** It does not rely only on the author's judgement.
 
-## Words used in this guide
+<details>
+<summary><b>Words used in this guide</b></summary>
 
 | Term | Meaning |
 | --- | --- |
@@ -63,6 +64,8 @@ Evidence is useful when it is:
 | **Guardrail** | A rule enforced by code or by the environment |
 | **Eval** | A repeatable test of an AI system's behaviour |
 | **Trace** | The full record of an agent run: messages, tool calls and results |
+
+</details>
 
 ## Rule to keep
 

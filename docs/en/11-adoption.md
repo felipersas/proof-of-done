@@ -1,6 +1,6 @@
-# 10. Adoption plan
+# 11. Adoption plan
 
-[← The correction loop](09-correction-loop.md) · [Contents](../../README.md#contents) · [Next: Limits and sources →](11-limits-and-sources.md)
+[← The correction loop](10-correction-loop.md) · [Contents](../../README.md#contents) · [Next: Limits and sources →](12-limits-and-sources.md)
 
 > **In short:** start with one repository and one type of task. Get the basic checks blocking before adding more agents.
 
@@ -25,33 +25,46 @@ flowchart LR
     W3 --> W4["Week 4<br/>Review and risk"]
 ```
 
-### Week 1: one command
+<details>
+<summary><b>Week 1: one command</b></summary>
 
 - [ ] Create one command that runs types, lint and tests
 - [ ] Fix or remove the tests that fail at random
 - [ ] Write a short instructions file with that command ([template](../../templates/en/agent-instructions.md))
 - [ ] List your last three real problems and what could have caught them
 
-### Week 2: make it block
+</details>
+
+<details>
+<summary><b>Week 2: make it block</b></summary>
 
 - [ ] Run the command on every pull request and require it to merge
 - [ ] Protect the main branch
 - [ ] Block irreversible commands and access to secrets
+- [ ] Forbid the most dangerous import ([chapter 5](05-architecture-rules.md))
 - [ ] Refuse "done" while checks fail ([example](../../examples/claude-code/))
 
-### Week 3: runtime proof
+</details>
+
+<details>
+<summary><b>Week 3: runtime proof</b></summary>
 
 - [ ] One command that starts the application with test data
 - [ ] Map the five most important paths
 - [ ] Require evidence in the pull request ([template](../../templates/en/pull-request.md))
 - [ ] Use a [definition of done](../../templates/en/definition-of-done.md) on every feature
 
-### Week 4: review and risk
+</details>
+
+<details>
+<summary><b>Week 4: review and risk</b></summary>
 
 - [ ] Agree on what is low, medium and high risk in **your** project
 - [ ] Try independent review on one risky change ([template](../../templates/en/reviewer-brief.md))
 - [ ] Turn one repeated correction into a check
 - [ ] Decide what will be measured
+
+</details>
 
 ## Common mistakes
 
@@ -72,4 +85,4 @@ The goal is to spend less attention on work that can be checked, not to add cere
 
 ---
 
-[← The correction loop](09-correction-loop.md) · [Contents](../../README.md#contents) · [Next: Limits and sources →](11-limits-and-sources.md)
+[← The correction loop](10-correction-loop.md) · [Contents](../../README.md#contents) · [Next: Limits and sources →](12-limits-and-sources.md)

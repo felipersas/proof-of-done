@@ -1,0 +1,22 @@
+{
+  "source": "src",
+  "aliases": { "@/": "src/" },
+  "layers": {
+    "ui": { "path": "src/ui", "mayImport": ["services", "domain"] },
+    "services": { "path": "src/services", "mayImport": ["data", "integrations", "domain"] },
+    "data": { "path": "src/data", "mayImport": ["domain"] },
+    "integrations": { "path": "src/integrations", "mayImport": ["domain"] },
+    "domain": { "path": "src/domain", "mayImport": [] }
+  },
+  "packages": {
+    "pg": {
+      "onlyIn": ["src/data"],
+      "instead": "Use or create a function in src/data and call it from a service."
+    },
+    "stripe": {
+      "onlyIn": ["src/integrations/payments"],
+      "instead": "Call chargeOrder() in src/services/billing, which checks permission and avoids charging twice."
+    }
+  },
+  "baseline": []
+}

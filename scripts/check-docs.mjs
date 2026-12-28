@@ -52,6 +52,8 @@ function shape(file) {
     diagrams: count(/^```mermaid$/gm),
     rows: count(/^\|/gm),
     items: count(/^\s*(-|\d+\.)\s/gm),
+    folds: count(/^<details>$/gm),
+    foldsClosed: count(/^<\/details>$/gm),
   }
 }
 
@@ -59,9 +61,19 @@ const pairs = files
   .filter((file) => file.includes(`${path.sep}en${path.sep}`))
   .map((file) => [file, file.replace(`${path.sep}en${path.sep}`, `${path.sep}pt-BR${path.sep}`)])
 pairs.push(
-  [path.join(root, "README.md"), path.join(root, "README.pt-BR.md")],
-  [path.join(root, "examples/claude-code/README.md"), path.join(root, "examples/claude-code/README.pt-BR.md")],
+  ...files.filter((file) => path.basename(file) === "README.md").map((file) => [file, file.replace(/README\.md$/, "README.pt-BR.md")]),
 )
+
+const skillsDir = path.join(root, "skills")
+const skills = readdirSync(skillsDir, { withFileTypes: true }).filter((entry) => entry.isDirectory())
+const catalogs = ["README.md", "README.pt-BR.md"].map((name) => [name, readFileSync(path.join(skillsDir, name), "utf8")])
+for (const { name } of skills) {
+  const text = readFileSync(path.join(skillsDir, name, "SKILL.md"), "utf8")
+  if (!text.startsWith(`---\nname: ${name}\ndescription: `)) problems.push(`skills/${name}: name and description must open the file`)
+  for (const [catalog, content] of catalogs) {
+    if (!content.includes(`](${name}/SKILL.md)`)) problems.push(`skills/${catalog}: ${name} is not listed`)
+  }
+}
 
 for (const [english, portuguese] of pairs) {
   const name = path.relative(root, portuguese)
@@ -84,4 +96,4 @@ if (problems.length > 0) {
   console.error(problems.join("\n"))
   process.exit(1)
 }
-console.log(`${files.length} files and ${pairs.length} translated pairs checked.`)
+console.log(`${files.length} files and ${pairs.length} translated pairs checked, ${skills.length} skills listed.`)

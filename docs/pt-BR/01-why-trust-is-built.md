@@ -51,7 +51,8 @@ Uma evidência é útil quando é:
 - **Recente.** Foi produzida depois da última mudança, não antes.
 - **Independente.** Não depende só da opinião de quem fez.
 
-## Palavras usadas neste guia
+<details>
+<summary><b>Palavras usadas neste guia</b></summary>
 
 | Termo | Significado |
 | --- | --- |
@@ -63,6 +64,8 @@ Uma evidência é útil quando é:
 | **Trava** | Uma regra garantida pelo código ou pelo ambiente |
 | **Eval** | Um teste repetível do comportamento de um sistema de IA |
 | **Trace** | O registro completo de uma execução do agente: mensagens, chamadas de ferramentas e resultados |
+
+</details>
 
 ## A regra para guardar
 

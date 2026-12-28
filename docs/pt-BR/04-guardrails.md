@@ -1,24 +1,16 @@
 # 4. Travas
 
-[← O workflow](03-workflow.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Prova em execução →](05-runtime-proof.md)
+[← O workflow](03-workflow.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Regras de arquitetura →](05-architecture-rules.md)
 
 > **Em resumo:** se uma regra importa, garanta-a onde ela não pode ser ignorada. Escolha o nível mais forte que seja razoável para o dano que ele evita.
 
 ## A escada de garantia
 
-Quando quiser impedir algo, comece pelo topo e só desça se aquele nível não servir.
+Quando quiser impedir algo, comece pelo nível mais forte e só avance se ele não servir.
 
 ```mermaid
-flowchart TD
-    Q["Algo não pode acontecer"] --> A{"O design consegue<br/>tornar impossível?"}
-    A -- sim --> A1["Arquitetura ou tipos"]
-    A -- não --> B{"Uma ferramenta detecta<br/>no código?"}
-    B -- sim --> B1["Regra de lint ou teste de arquitetura"]
-    B -- não --> C{"Dá para detectar<br/>rodando algo?"}
-    C -- sim --> C1["Teste de comportamento"]
-    C -- não --> D{"É uma ação,<br/>e não código?"}
-    D -- sim --> D1["Permissão, sandbox ou hook"]
-    D -- não --> E["Instrução escrita<br/>e revisão humana"]
+flowchart LR
+    A["1 Arquitetura<br/>e tipos"] --> B["2 Lint e testes<br/>de arquitetura"] --> C["3 Testes de<br/>comportamento"] --> D["4 Permissões<br/>e hooks"] --> E["5 Instruções<br/>escritas"]
 ```
 
 | Nível | Exemplo | Força |
@@ -30,6 +22,8 @@ flowchart TD
 | **Permissões e sandbox** | O processo do agente não lê segredos nem acessa hosts desconhecidos | Forte, fora do código |
 | **Hooks** | A sessão não termina enquanto os testes falham | Boa; depende do harness |
 | **Instruções** | "Prefira funções pequenas" | Fraca |
+
+**As regras de arquitetura são as mais eficazes de todas**, porque atuam antes mesmo de o código rodar. [O próximo capítulo](05-architecture-rules.md) trata delas.
 
 ## Agentes copiam o que encontram
 
@@ -101,4 +95,4 @@ Uma checagem que nunca falhou não prova nada. Para cada trava nova:
 
 ---
 
-[← O workflow](03-workflow.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Prova em execução →](05-runtime-proof.md)
+[← O workflow](03-workflow.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Regras de arquitetura →](05-architecture-rules.md)

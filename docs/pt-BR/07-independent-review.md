@@ -1,6 +1,6 @@
-# 6. Revisão independente e vários agentes
+# 7. Revisão independente e vários agentes
 
-[← Prova em execução](05-runtime-proof.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Risco e autonomia →](07-risk-and-autonomy.md)
+[← Prova em execução](06-runtime-proof.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Risco e autonomia →](08-risk-and-autonomy.md)
 
 > **Em resumo:** use um segundo agente quando precisar de outro ponto de vista, não de mais mãos. Aceite só achados que foram reproduzidos.
 
@@ -13,16 +13,11 @@ Entregue ao revisor o **pedido, a lista de pronto, a mudança e a evidência**. 
 ## Como a revisão funciona
 
 ```mermaid
-flowchart TD
-    A["Pedido, lista de pronto,<br/>mudança e evidência"] --> B["Nomear o que nunca<br/>pode ser violado"]
-    B --> C["Tentar quebrar<br/>por um ângulo"]
-    C --> D{"Reproduzido<br/>rodando algo?"}
-    D -- não --> E["Não provado<br/>listado à parte"]
-    D -- sim --> F{"Acontece em<br/>uso real?"}
-    F -- não --> G["Descartado, com motivo"]
-    F -- sim --> H["Defeito<br/>volta para o autor"]
-    H --> I["Corrigir e criar uma checagem"]
-    I --> A
+flowchart LR
+    A["Pedido, lista de pronto,<br/>mudança, evidência"] --> B["Tentar<br/>quebrar"]
+    B --> C{"Reproduzido?"}
+    C -- sim --> D["Defeito: volta<br/>para o autor"]
+    C -- não --> E["Não provado:<br/>listado à parte"]
 ```
 
 ### A regra que elimina o ruído
@@ -110,11 +105,15 @@ Três coisas impedem que isso saia do rumo:
 2. O validador não participou da implementação.
 3. Toda passagem é estruturada, para que os problemas sejam registrados em vez de esquecidos.
 
-## Outro modelo para revisar?
+<details>
+<summary><b>Outro modelo para revisar?</b></summary>
 
 Pode ajudar, já que dois modelos podem ter pontos cegos diferentes. Não substitui a reprodução do achado. Comece com o mesmo modelo e contexto novo, e meça se um diferente encontra mais defeitos **provados**.
 
-## Medir o revisor
+</details>
+
+<details>
+<summary><b>Medir o revisor</b></summary>
 
 | Sinal | O que ele diz |
 | --- | --- |
@@ -125,6 +124,8 @@ Pode ajudar, já que dois modelos podem ter pontos cegos diferentes. Não substi
 
 Se as pessoas ignoram a maioria dos comentários, o revisor está ensinando todos a ignorar também os importantes. Tire regras até que valha a pena ler o que sobrou.
 
+</details>
+
 ---
 
-[← Prova em execução](05-runtime-proof.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Risco e autonomia →](07-risk-and-autonomy.md)
+[← Prova em execução](06-runtime-proof.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Risco e autonomia →](08-risk-and-autonomy.md)

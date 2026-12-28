@@ -1,22 +1,17 @@
-# 5. Runtime proof
+# 6. Runtime proof
 
-[← Guardrails](04-guardrails.md) · [Contents](../../README.md#contents) · [Next: Independent review →](06-independent-review.md)
+[← Architecture rules](05-architecture-rules.md) · [Contents](../../README.md#contents) · [Next: Independent review →](07-independent-review.md)
 
 > **In short:** passing tests show that the tests pass. To know that the change does what was asked, run it and record what happened.
 
 ## The proof loop
 
 ```mermaid
-flowchart TD
-    A["Start the application"] --> B["Follow the user's path"]
-    B --> C["Observe the result"]
-    C --> D{"Matches the<br/>done list?"}
-    D -- no --> E["Fix"] --> A
-    D -- yes --> F["Save the evidence"]
-    F --> G["Open the evidence<br/>and look at it"]
-    G --> H{"Does it really<br/>show the behaviour?"}
-    H -- no --> B
-    H -- yes --> I["Attach to the pull request"]
+flowchart LR
+    A["Run the<br/>application"] --> B["Follow the<br/>user's path"]
+    B --> C{"Matches the<br/>done list?"}
+    C -- yes --> D["Save the<br/>evidence"] --> E["Open it<br/>and look"] --> F["Attach"]
+    C -- "no: fix" --> A
 ```
 
 The step people miss is **opening the evidence**. A screenshot of a blank page or an endless spinner is still a screenshot.
@@ -54,7 +49,8 @@ Agents lose time guessing what "the thing in the sidebar" means. A feature map g
 
 Start with the five paths that would hurt most if they broke. Turn each one into a script the agent can run again.
 
-## Make proof cheap
+<details>
+<summary><b>Make proof cheap</b></summary>
 
 If verifying takes twenty manual steps, it will be skipped. Give the agent:
 
@@ -63,9 +59,14 @@ If verifying takes twenty manual steps, it will be skipped. Give the agent:
 - **Stable selectors**, such as roles and labels, instead of screen coordinates.
 - **A test account** where writing is safe.
 
-## Keep the evidence safe
+</details>
+
+<details>
+<summary><b>Keep the evidence safe</b></summary>
 
 Screenshots and logs may contain personal data, tokens or customer messages. Use test data when possible, never publish evidence with real data, and describe what you saw instead of attaching it.
+
+</details>
 
 ## When you cannot verify
 
@@ -75,7 +76,8 @@ It happens: no access, no environment, expired session. Say so plainly, with the
 
 This helps the reader decide. "Should work" does not.
 
-## Testing the tests
+<details>
+<summary><b>Testing the tests</b></summary>
 
 Generated tests can pass without protecting anything. Ask:
 
@@ -84,6 +86,8 @@ Generated tests can pass without protecting anything. Ask:
 
 If the answer to either is no, rewrite it. **Mutation testing** automates the first question by introducing small faults and counting how many your tests notice. Use it on the few files where a silent mistake would be costly.
 
+</details>
+
 ---
 
-[← Guardrails](04-guardrails.md) · [Contents](../../README.md#contents) · [Next: Independent review →](06-independent-review.md)
+[← Architecture rules](05-architecture-rules.md) · [Contents](../../README.md#contents) · [Next: Independent review →](07-independent-review.md)

@@ -7,21 +7,19 @@
 ## Overview
 
 ```mermaid
-flowchart TD
-    S1["1 Specify"] --> S2["2 Agree on done"]
-    S2 --> S3["3 Plan"]
-    S3 --> S4["4 Build"]
-    S4 --> S5{"5 Check"}
-    S5 -- "fails: error message" --> S4
-    S5 -- passes --> S6{"6 Prove"}
-    S6 -- "fails: what was observed" --> S4
-    S6 -- "holds" --> S7{"7 Review"}
-    S7 -- "proven finding" --> S4
-    S7 -- "the request was wrong" --> S1
-    S7 -- "nothing proven" --> S8["8 Merge by risk"]
-    S8 --> S9["9 Observe and learn"]
-    S9 -. "new check" .-> S5
-    S9 -. "clearer spec" .-> S1
+flowchart LR
+    subgraph P1["Prepare"]
+        A["1 Specify<br/>2 Agree on done<br/>3 Plan"]
+    end
+    subgraph P2["Build"]
+        B["4 Build<br/>5 Check<br/>6 Prove"]
+    end
+    subgraph P3["Deliver"]
+        C["7 Review<br/>8 Merge by risk<br/>9 Observe and learn"]
+    end
+    A --> B --> C
+    C -. "proven finding" .-> B
+    C -. "the request was wrong" .-> A
 ```
 
 | Stage | Input | Output | Gate: do not continue until… |
@@ -38,13 +36,17 @@ flowchart TD
 
 ## Stage by stage
 
-### 1. Specify
+<details>
+<summary><b>1. Specify</b></summary>
 
 State the problem before the solution. Include what is **out of scope**, because agents tend to fill gaps with reasonable guesses, and two runs may guess differently.
 
 Small and reversible? One sentence is enough. Do not turn a typo into a specification.
 
-### 2. Agree on done
+</details>
+
+<details>
+<summary><b>2. Agree on done</b></summary>
 
 This is the most valuable stage, and the one most often skipped. Write the acceptance list **before** the code.
 
@@ -56,39 +58,62 @@ If the tests are written afterwards, by the same agent, they tend to describe wh
 | "It's fast" | "The list with 1,000 items responds in under 300 ms at the 95th percentile" |
 | "Handles errors" | "When the provider returns 500, the order stays pending and the failure is logged" |
 
-Use the [definition of done template](../../templates/en/definition-of-done.md).
+Use the [definition of done template](../../templates/en/definition-of-done.md), or let the [define-done skill](../../skills/define-done/SKILL.md) interview you and fill it in.
 
-### 3. Plan
+</details>
+
+<details>
+<summary><b>3. Plan</b></summary>
 
 Cut the work into **vertical slices**: each one crosses the layers it needs and leaves something that can be verified. A plan that builds the whole database, then the whole API, then the whole interface only becomes testable at the end.
 
 For larger changes, a person should read the plan. Correcting a plan takes minutes; correcting a finished change takes much longer.
 
-### 4. Build
+</details>
+
+<details>
+<summary><b>4. Build</b></summary>
 
 One slice at a time, in a clean and isolated workspace. The agent should have what it needs to finish: the spec, the done list, the commands to check its work and access to run the application.
 
-### 5. Check
+</details>
+
+<details>
+<summary><b>5. Check</b></summary>
 
 Run the automated checks and return the **full error message** to the agent. This loop needs no person. Set a limit: if the agent fails the same check several times, stop and report. Repeating usually means the plan or the spec is wrong.
 
-### 6. Prove
+</details>
 
-Run the real behaviour and record what happened, one entry per statement. [Chapter 5](05-runtime-proof.md) covers the types of evidence.
+<details>
+<summary><b>6. Prove</b></summary>
 
-### 7. Review
+Run the real behaviour and record what happened, one entry per statement. [Chapter 6](06-runtime-proof.md) covers the types of evidence.
 
-A reviewer with fresh context compares the request, the change and the evidence. [Chapter 6](06-independent-review.md) covers how to do this without drowning in opinions.
+</details>
 
-### 8. Merge by risk
+<details>
+<summary><b>7. Review</b></summary>
 
-Low-risk changes with good evidence can merge automatically. Higher-risk changes wait for a person. [Chapter 7](07-risk-and-autonomy.md) has the table.
+A reviewer with fresh context compares the request, the change and the evidence. [Chapter 7](07-independent-review.md) covers how to do this without drowning in opinions.
+
+</details>
+
+<details>
+<summary><b>8. Merge by risk</b></summary>
+
+Low-risk changes with good evidence can merge automatically. Higher-risk changes wait for a person. [Chapter 8](08-risk-and-autonomy.md) has the table.
 
 Merged does not always mean live. If your system needs another step, such as a separate deploy, a migration or a configuration value, that step belongs in the done list.
 
-### 9. Observe and learn
+</details>
 
-Watch the behaviour in production and feed what you learn back into the checks. [Chapter 9](09-correction-loop.md) covers this loop.
+<details>
+<summary><b>9. Observe and learn</b></summary>
+
+Watch the behaviour in production and feed what you learn back into the checks. [Chapter 10](10-correction-loop.md) covers this loop.
+
+</details>
 
 ## Who does what
 
@@ -119,26 +144,23 @@ sequenceDiagram
 
 ## States of a task
 
-A task is always in exactly one of these states. "Done" is reachable only from "Reviewed".
+A task is always in exactly one of these states, and "Done" is reachable only from "Reviewed". If the agent reaches the attempt limit, the task is **blocked** until a person decides.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Specified
-    Specified --> Building: done list agreed
-    Building --> Checked: checks pass
-    Building --> Blocked: attempt limit reached
-    Checked --> Proven: evidence recorded
-    Checked --> Building: proof failed
-    Proven --> Reviewed: no proven defect
-    Proven --> Building: defect reproduced
-    Reviewed --> Done: approval for this risk level
-    Blocked --> Specified: person decides
+    direction LR
+    [*] --> Building: list agreed
+    Building --> Proven: checks and proof
+    Proven --> Reviewed: no defect
+    Reviewed --> Done: approved
     Done --> [*]
+    Proven --> Building: defect
 ```
 
 A change made after a later state sends the task back to **Building**. Evidence gathered before the last edit no longer counts.
 
-## Handing work over
+<details>
+<summary><b>Handing work over</b></summary>
 
 When work passes between agents, or between sessions, context gets lost. A handoff should contain facts, not a summary of effort:
 
@@ -149,6 +171,8 @@ When work passes between agents, or between sessions, context gets lost. A hando
 - The exact next step
 
 Use the [handoff template](../../templates/en/handoff.md).
+
+</details>
 
 ## Scaling the process
 

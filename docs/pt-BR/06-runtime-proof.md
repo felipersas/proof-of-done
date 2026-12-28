@@ -1,22 +1,17 @@
-# 5. Prova em execução
+# 6. Prova em execução
 
-[← Travas](04-guardrails.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Revisão independente →](06-independent-review.md)
+[← Regras de arquitetura](05-architecture-rules.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Revisão independente →](07-independent-review.md)
 
 > **Em resumo:** testes passando mostram que os testes passam. Para saber se a mudança faz o que foi pedido, rode e registre o que aconteceu.
 
 ## O ciclo da prova
 
 ```mermaid
-flowchart TD
-    A["Iniciar a aplicação"] --> B["Seguir o caminho do usuário"]
-    B --> C["Observar o resultado"]
-    C --> D{"Bate com a<br/>lista de pronto?"}
-    D -- não --> E["Corrigir"] --> A
-    D -- sim --> F["Guardar a evidência"]
-    F --> G["Abrir a evidência<br/>e olhar"]
-    G --> H{"Ela mostra mesmo<br/>o comportamento?"}
-    H -- não --> B
-    H -- sim --> I["Anexar ao pull request"]
+flowchart LR
+    A["Rodar a<br/>aplicação"] --> B["Seguir o caminho<br/>do usuário"]
+    B --> C{"Bate com a<br/>lista de pronto?"}
+    C -- sim --> D["Guardar a<br/>evidência"] --> E["Abrir<br/>e olhar"] --> F["Anexar"]
+    C -- "não: corrigir" --> A
 ```
 
 O passo que costuma ser esquecido é **abrir a evidência**. Uma captura de uma página em branco ou de um carregamento eterno ainda é uma captura.
@@ -54,7 +49,8 @@ Agentes perdem tempo adivinhando o que é "aquele negócio na barra lateral". Um
 
 Comece pelos cinco caminhos que mais doeriam se quebrassem. Transforme cada um em um roteiro que o agente possa rodar de novo.
 
-## Faça a prova ser barata
+<details>
+<summary><b>Faça a prova ser barata</b></summary>
 
 Se verificar exige vinte passos manuais, ninguém vai fazer. Dê ao agente:
 
@@ -63,9 +59,14 @@ Se verificar exige vinte passos manuais, ninguém vai fazer. Dê ao agente:
 - **Seletores estáveis**, como papéis e rótulos, em vez de coordenadas da tela.
 - **Uma conta de teste** onde seja seguro escrever.
 
-## Cuide da evidência
+</details>
+
+<details>
+<summary><b>Cuide da evidência</b></summary>
 
 Capturas e logs podem conter dados pessoais, tokens ou mensagens de clientes. Use dados de teste sempre que puder, nunca publique evidência com dados reais e, nesse caso, descreva o que viu em vez de anexar.
+
+</details>
 
 ## Quando não der para verificar
 
@@ -75,7 +76,8 @@ Acontece: sem acesso, sem ambiente, sessão vencida. Diga isso com clareza, com 
 
 Isso ajuda quem lê a decidir. "Deve funcionar" não ajuda.
 
-## Testar os testes
+<details>
+<summary><b>Testar os testes</b></summary>
 
 Testes gerados podem passar sem proteger nada. Pergunte:
 
@@ -84,6 +86,8 @@ Testes gerados podem passar sem proteger nada. Pergunte:
 
 Se a resposta a qualquer uma for não, reescreva. O **teste de mutação** automatiza a primeira pergunta: introduz pequenos defeitos e conta quantos os seus testes percebem. Use nos poucos arquivos em que um erro silencioso sairia caro.
 
+</details>
+
 ---
 
-[← Travas](04-guardrails.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Revisão independente →](06-independent-review.md)
+[← Regras de arquitetura](05-architecture-rules.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Revisão independente →](07-independent-review.md)

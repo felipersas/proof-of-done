@@ -7,21 +7,19 @@
 ## Visão geral
 
 ```mermaid
-flowchart TD
-    S1["1 Especificar"] --> S2["2 Combinar o que é pronto"]
-    S2 --> S3["3 Planejar"]
-    S3 --> S4["4 Construir"]
-    S4 --> S5{"5 Checar"}
-    S5 -- "falha: mensagem de erro" --> S4
-    S5 -- passa --> S6{"6 Provar"}
-    S6 -- "falha: o que foi observado" --> S4
-    S6 -- "se sustenta" --> S7{"7 Revisar"}
-    S7 -- "achado provado" --> S4
-    S7 -- "o pedido estava errado" --> S1
-    S7 -- "nada provado" --> S8["8 Merge conforme o risco"]
-    S8 --> S9["9 Observar e aprender"]
-    S9 -. "nova checagem" .-> S5
-    S9 -. "especificação mais clara" .-> S1
+flowchart LR
+    subgraph P1["Preparar"]
+        A["1 Especificar<br/>2 Combinar o que é pronto<br/>3 Planejar"]
+    end
+    subgraph P2["Construir"]
+        B["4 Construir<br/>5 Checar<br/>6 Provar"]
+    end
+    subgraph P3["Entregar"]
+        C["7 Revisar<br/>8 Merge conforme o risco<br/>9 Observar e aprender"]
+    end
+    A --> B --> C
+    C -. "achado provado" .-> B
+    C -. "o pedido estava errado" .-> A
 ```
 
 | Etapa | Entrada | Saída | Portão: não siga até que… |
@@ -38,13 +36,17 @@ flowchart TD
 
 ## Etapa por etapa
 
-### 1. Especificar
+<details>
+<summary><b>1. Especificar</b></summary>
 
 Descreva o problema antes da solução. Inclua o que está **fora do escopo**, porque agentes preenchem lacunas com palpites razoáveis, e duas execuções podem ter palpites diferentes.
 
 É pequeno e fácil de desfazer? Uma frase basta. Não transforme um erro de digitação em especificação.
 
-### 2. Combinar o que é pronto
+</details>
+
+<details>
+<summary><b>2. Combinar o que é pronto</b></summary>
 
 É a etapa mais valiosa e a mais pulada. Escreva a lista de aceite **antes** do código.
 
@@ -56,39 +58,62 @@ Quando os testes são escritos depois, pelo mesmo agente, eles tendem a descreve
 | "É rápido" | "A lista com 1.000 itens responde em menos de 300 ms no percentil 95" |
 | "Trata erros" | "Quando o provedor devolve 500, o pedido continua pendente e a falha vai para o log" |
 
-Use o [modelo de definição de pronto](../../templates/pt-BR/definition-of-done.md).
+Use o [modelo de definição de pronto](../../templates/pt-BR/definition-of-done.md), ou deixe a [skill define-done](../../skills/define-done/SKILL.md) entrevistar você e preencher.
 
-### 3. Planejar
+</details>
+
+<details>
+<summary><b>3. Planejar</b></summary>
 
 Corte o trabalho em **fatias verticais**: cada uma atravessa as camadas de que precisa e deixa algo que dá para verificar. Um plano que constrói todo o banco, depois toda a API e depois toda a interface só pode ser testado no fim.
 
 Em mudanças maiores, uma pessoa deve ler o plano. Corrigir um plano leva minutos; corrigir uma mudança pronta leva muito mais.
 
-### 4. Construir
+</details>
+
+<details>
+<summary><b>4. Construir</b></summary>
 
 Uma fatia por vez, em um espaço de trabalho limpo e isolado. O agente precisa ter o necessário para terminar: a especificação, a lista de pronto, os comandos para checar o próprio trabalho e acesso para rodar a aplicação.
 
-### 5. Checar
+</details>
+
+<details>
+<summary><b>5. Checar</b></summary>
 
 Rode as checagens automáticas e devolva a **mensagem de erro completa** ao agente. Esse ciclo não precisa de uma pessoa. Defina um limite: se o agente falhar várias vezes na mesma checagem, pare e relate. Repetição costuma indicar que o plano ou a especificação está errado.
 
-### 6. Provar
+</details>
 
-Execute o comportamento real e registre o que aconteceu, um item por afirmação. O [capítulo 5](05-runtime-proof.md) traz os tipos de evidência.
+<details>
+<summary><b>6. Provar</b></summary>
 
-### 7. Revisar
+Execute o comportamento real e registre o que aconteceu, um item por afirmação. O [capítulo 6](06-runtime-proof.md) traz os tipos de evidência.
 
-Um revisor com contexto novo compara o pedido, a mudança e a evidência. O [capítulo 6](06-independent-review.md) mostra como fazer isso sem se afogar em opiniões.
+</details>
 
-### 8. Merge conforme o risco
+<details>
+<summary><b>7. Revisar</b></summary>
 
-Mudanças de baixo risco com boa evidência podem entrar automaticamente. As de risco maior esperam uma pessoa. O [capítulo 7](07-risk-and-autonomy.md) tem a tabela.
+Um revisor com contexto novo compara o pedido, a mudança e a evidência. O [capítulo 7](07-independent-review.md) mostra como fazer isso sem se afogar em opiniões.
+
+</details>
+
+<details>
+<summary><b>8. Merge conforme o risco</b></summary>
+
+Mudanças de baixo risco com boa evidência podem entrar automaticamente. As de risco maior esperam uma pessoa. O [capítulo 8](08-risk-and-autonomy.md) tem a tabela.
 
 Fazer o merge nem sempre significa estar no ar. Se o seu sistema precisa de mais um passo, como outro deploy, uma migration ou uma configuração, ele entra na lista de pronto.
 
-### 9. Observar e aprender
+</details>
 
-Acompanhe o comportamento em produção e leve o que aprendeu de volta para as checagens. O [capítulo 9](09-correction-loop.md) trata desse ciclo.
+<details>
+<summary><b>9. Observar e aprender</b></summary>
+
+Acompanhe o comportamento em produção e leve o que aprendeu de volta para as checagens. O [capítulo 10](10-correction-loop.md) trata desse ciclo.
+
+</details>
 
 ## Quem faz o quê
 
@@ -119,33 +144,27 @@ sequenceDiagram
 
 ## Estados de uma tarefa
 
-Uma tarefa está sempre em exatamente um destes estados. Só se chega a "Pronta" a partir de "Revisada".
+Uma tarefa está sempre em exatamente um destes estados, e só se chega a "Pronta" a partir de "Revisada". Se o agente atingir o limite de tentativas, a tarefa fica **bloqueada** até uma pessoa decidir.
 
 ```mermaid
 stateDiagram-v2
-    state "Especificada" as Specified
+    direction LR
     state "Em construção" as Building
-    state "Checada" as Checked
     state "Provada" as Proven
     state "Revisada" as Reviewed
     state "Pronta" as Done
-    state "Bloqueada" as Blocked
-    [*] --> Specified
-    Specified --> Building: lista de pronto combinada
-    Building --> Checked: checagens passam
-    Building --> Blocked: limite de tentativas
-    Checked --> Proven: evidência registrada
-    Checked --> Building: prova falhou
-    Proven --> Reviewed: nenhum defeito provado
-    Proven --> Building: defeito reproduzido
-    Reviewed --> Done: aprovação para este risco
-    Blocked --> Specified: pessoa decide
+    [*] --> Building: lista combinada
+    Building --> Proven: checagens e prova
+    Proven --> Reviewed: sem defeito
+    Reviewed --> Done: aprovada
     Done --> [*]
+    Proven --> Building: defeito
 ```
 
 Uma mudança feita depois de um estado avançado leva a tarefa de volta para **Em construção**. Evidência obtida antes da última edição não conta mais.
 
-## Passar o trabalho adiante
+<details>
+<summary><b>Passar o trabalho adiante</b></summary>
 
 Quando o trabalho passa de um agente para outro, ou de uma sessão para outra, contexto se perde. A passagem deve conter fatos, não um resumo do esforço:
 
@@ -156,6 +175,8 @@ Quando o trabalho passa de um agente para outro, ou de uma sessão para outra, c
 - O próximo passo exato
 
 Use o [modelo de passagem de trabalho](../../templates/pt-BR/handoff.md).
+
+</details>
 
 ## Ajustar o processo ao tamanho
 

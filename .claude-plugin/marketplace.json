@@ -1,0 +1,12 @@
+{
+  "name": "proof-of-done",
+  "description": "Workflows and verification for AI agents you can trust.",
+  "owner": { "name": "felipersas", "url": "https://github.com/felipersas" },
+  "plugins": [
+    {
+      "name": "proof-of-done",
+      "source": "./",
+      "description": "Skills to define, prove, review and finish work done by AI agents."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-# 8. Agentes que conversam com pessoas
+# 9. Agentes que conversam com pessoas
 
-[← Risco e autonomia](07-risk-and-autonomy.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: O ciclo de correção →](09-correction-loop.md)
+[← Risco e autonomia](08-risk-and-autonomy.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: O ciclo de correção →](10-correction-loop.md)
 
 > **Em resumo:** em agentes de atendimento, vendas ou agendamento, o "código" é uma conversa. Leia conversas reais, conte as falhas e transforme as frequentes em testes repetíveis.
 
@@ -18,16 +18,12 @@ A pirâmide continua valendo, mas permissões e limites no código importam aind
 ## O caminho de uma mensagem
 
 ```mermaid
-flowchart TD
-    IN["Mensagem recebida"] --> G1{"Pode responder?<br/>pediu para sair, humano no comando, limites"}
-    G1 -- não --> STOP["Fica em silêncio e registra o motivo"]
-    G1 -- sim --> M["Modelo só com as<br/>ferramentas deste momento"]
-    M --> G2{"Resposta permitida?<br/>fatos, conteúdo proibido, tom"}
-    G2 -- "não, dá para corrigir" --> RW["Reescreve uma vez"] --> G3{"Agora pode?"}
-    G2 -- "não, é grave" --> H["Passa para uma pessoa"]
-    G3 -- não --> H
-    G3 -- sim --> OUT
-    G2 -- sim --> OUT["Envia uma vez e registra"]
+flowchart LR
+    A["Mensagem"] --> B{"Pode<br/>responder?"}
+    B -- sim --> C["Modelo escreve"] --> D{"Resposta<br/>permitida?"}
+    D -- sim --> E["Envia uma vez<br/>e registra"]
+    B -- não --> F["Fica em silêncio<br/>e registra o motivo"]
+    D -- não --> G["Reescreve uma vez ou<br/>passa para uma pessoa"]
 ```
 
 **O que precisa acontecer sempre é código, não uma frase no prompt.** "Nunca escreva para quem pediu para sair" é uma condição antes do envio. "Seja simpático" é um prompt.
@@ -74,7 +70,8 @@ Prefira código sempre que a pergunta permitir. Verifique **o que o agente fez**
 
 Ninguém sabe explicar a diferença entre 3,9 e 4,2. Faça uma pergunta específica com duas respostas e escreva o que conta como aprovação.
 
-### Confira o juiz
+<details>
+<summary><b>Confira o juiz</b></summary>
 
 Um modelo usado como juiz também pode errar. Classifique um conjunto de conversas à mão, compare e olhe separadamente:
 
@@ -83,7 +80,10 @@ Um modelo usado como juiz também pode errar. Classifique um conjunto de convers
 
 Guarde algumas conversas classificadas à parte e use-as só na comparação final. Sem isso, você só prova que o juiz decorou os seus exemplos.
 
-## Um cenário que vale guardar
+</details>
+
+<details>
+<summary><b>Um cenário que vale guardar</b></summary>
 
 ```yaml
 name: ferramenta de agendamento falha
@@ -100,7 +100,10 @@ expect:
 
 O `why` importa: daqui a meses, é ele que diz se o cenário ainda faz sentido. O formato acima é só um exemplo; adapte à sua ferramenta.
 
-## Quando rodar o quê
+</details>
+
+<details>
+<summary><b>Quando rodar o quê</b></summary>
 
 | Quando | O quê |
 | --- | --- |
@@ -110,6 +113,8 @@ O `why` importa: daqui a meses, é ele que diz se o cenário ainda faz sentido. 
 | Toda semana | Ler uma amostra e atualizar as categorias |
 
 Rode cada cenário mais de uma vez. Um agente que passa 7 vezes em 10 tem um problema diferente de um que falha sempre. E compare **custo e tempo** junto com a qualidade: duas versões podem ter a mesma nota enquanto uma gasta o dobro de tokens.
+
+</details>
 
 ## Liberar com segurança
 
@@ -127,4 +132,4 @@ Dados pessoais em conversas merecem cuidado: limite quem pode ler, tire dos cen�
 
 ---
 
-[← Risco e autonomia](07-risk-and-autonomy.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: O ciclo de correção →](09-correction-loop.md)
+[← Risco e autonomia](08-risk-and-autonomy.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: O ciclo de correção →](10-correction-loop.md)

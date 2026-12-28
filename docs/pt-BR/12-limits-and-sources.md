@@ -1,6 +1,6 @@
-# 11. Limites e fontes
+# 12. Limites e fontes
 
-[← Plano de adoção](10-adoption.md) · [Conteúdo](../../README.pt-BR.md#conteúdo)
+[← Plano de adoção](11-adoption.md) · [Conteúdo](../../README.pt-BR.md#conteúdo)
 
 > **Em resumo:** isto é uma síntese de práticas públicas, não ciência consolidada. Especialistas discordam em pontos importantes, e o seu resultado depende do seu contexto.
 
@@ -60,4 +60,4 @@ O [pstack](https://github.com/cursor/plugins/tree/main/pstack), conjunto aberto 
 
 ---
 
-[← Plano de adoção](10-adoption.md) · [Conteúdo](../../README.pt-BR.md#conteúdo)
+[← Plano de adoção](11-adoption.md) · [Conteúdo](../../README.pt-BR.md#conteúdo)

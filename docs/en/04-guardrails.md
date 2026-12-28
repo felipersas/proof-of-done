@@ -1,24 +1,16 @@
 # 4. Guardrails
 
-[← The workflow](03-workflow.md) · [Contents](../../README.md#contents) · [Next: Runtime proof →](05-runtime-proof.md)
+[← The workflow](03-workflow.md) · [Contents](../../README.md#contents) · [Next: Architecture rules →](05-architecture-rules.md)
 
 > **In short:** if a rule matters, enforce it where it cannot be ignored. Choose the strongest level that is reasonable for the damage it prevents.
 
 ## The enforcement ladder
 
-When you want to prevent something, start at the top and move down only if that level does not fit.
+When you want to prevent something, start with the strongest level and move on only if it does not fit.
 
 ```mermaid
-flowchart TD
-    Q["Something must not happen"] --> A{"Can the design make<br/>it impossible?"}
-    A -- yes --> A1["Architecture or types"]
-    A -- no --> B{"Can a tool detect it<br/>in the code?"}
-    B -- yes --> B1["Lint rule or architecture test"]
-    B -- no --> C{"Can it be detected<br/>by running something?"}
-    C -- yes --> C1["Behaviour test"]
-    C -- no --> D{"Is it an action,<br/>not code?"}
-    D -- yes --> D1["Permission, sandbox or hook"]
-    D -- no --> E["Written instruction<br/>and human review"]
+flowchart LR
+    A["1 Architecture<br/>and types"] --> B["2 Lint and<br/>architecture tests"] --> C["3 Behaviour<br/>tests"] --> D["4 Permissions<br/>and hooks"] --> E["5 Written<br/>instructions"]
 ```
 
 | Level | Example | Strength |
@@ -30,6 +22,8 @@ flowchart TD
 | **Permissions and sandbox** | The agent's process cannot read secrets or reach unknown hosts | Strong, outside the code |
 | **Hooks** | The session cannot finish while the tests fail | Good; depends on the harness |
 | **Instructions** | "Prefer small functions" | Weak |
+
+**Architecture rules are the most effective of all**, because they work before the code even runs. [The next chapter](05-architecture-rules.md) is about them.
 
 ## Agents copy what they find
 
@@ -101,4 +95,4 @@ A check that has never failed proves nothing. For each new guardrail:
 
 ---
 
-[← The workflow](03-workflow.md) · [Contents](../../README.md#contents) · [Next: Runtime proof →](05-runtime-proof.md)
+[← The workflow](03-workflow.md) · [Contents](../../README.md#contents) · [Next: Architecture rules →](05-architecture-rules.md)

@@ -1,6 +1,6 @@
-# 6. Independent review and multiple agents
+# 7. Independent review and multiple agents
 
-[← Runtime proof](05-runtime-proof.md) · [Contents](../../README.md#contents) · [Next: Risk and autonomy →](07-risk-and-autonomy.md)
+[← Runtime proof](06-runtime-proof.md) · [Contents](../../README.md#contents) · [Next: Risk and autonomy →](08-risk-and-autonomy.md)
 
 > **In short:** use a second agent when you need a second point of view, not a second pair of hands. Accept only findings that were reproduced.
 
@@ -13,16 +13,11 @@ Give the reviewer the **request, the done list, the change and the evidence**. L
 ## How the review works
 
 ```mermaid
-flowchart TD
-    A["Request, done list,<br/>change and evidence"] --> B["Name what must<br/>never be violated"]
-    B --> C["Try to break it<br/>from one angle"]
-    C --> D{"Reproduced by<br/>running something?"}
-    D -- no --> E["Not proven<br/>listed separately"]
-    D -- yes --> F{"Reachable in<br/>real use?"}
-    F -- no --> G["Discarded, with reason"]
-    F -- yes --> H["Defect<br/>back to the author"]
-    H --> I["Fix and add a check"]
-    I --> A
+flowchart LR
+    A["Request, done list,<br/>change, evidence"] --> B["Try to<br/>break it"]
+    B --> C{"Reproduced?"}
+    C -- yes --> D["Defect: back<br/>to the author"]
+    C -- no --> E["Not proven:<br/>listed separately"]
 ```
 
 ### The rule that removes noise
@@ -110,11 +105,15 @@ Three things keep this from drifting:
 2. The validator did not take part in the implementation.
 3. Every handoff is structured, so problems get written down instead of forgotten.
 
-## Different model for the reviewer?
+<details>
+<summary><b>Different model for the reviewer?</b></summary>
 
 It can help, since two models may have different blind spots. It is not a substitute for reproducing the finding. Start with the same model and fresh context, then measure whether a different one finds more **proven** defects.
 
-## Measuring the reviewer
+</details>
+
+<details>
+<summary><b>Measuring the reviewer</b></summary>
 
 | Signal | What it tells you |
 | --- | --- |
@@ -125,6 +124,8 @@ It can help, since two models may have different blind spots. It is not a substi
 
 If people ignore most of the comments, the reviewer is training them to ignore the important ones too. Remove rules until what remains is worth reading.
 
+</details>
+
 ---
 
-[← Runtime proof](05-runtime-proof.md) · [Contents](../../README.md#contents) · [Next: Risk and autonomy →](07-risk-and-autonomy.md)
+[← Runtime proof](06-runtime-proof.md) · [Contents](../../README.md#contents) · [Next: Risk and autonomy →](08-risk-and-autonomy.md)

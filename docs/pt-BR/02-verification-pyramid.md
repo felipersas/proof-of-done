@@ -22,16 +22,8 @@ As camadas funcionam como filtros. Cada uma deve receber trabalho que já passou
 
 ```mermaid
 flowchart LR
-    W[Mudança] --> A{Camadas 1–2}
-    A -- falha --> X[Volta para o agente<br/>com a mensagem de erro]
-    A -- passa --> B{Camada 3}
-    B -- falha --> X
-    B -- passa --> C{Camada 4}
-    C -- achado provado --> X
-    C -- nada provado --> D{Camada 5<br/>se o risco exigir}
-    D -- recusada --> X
-    D -- aceita --> M[Merge]
-    X --> W
+    W["Mudança"] --> A["Camadas 1–2<br/>automáticas"] --> B["Camada 3<br/>prova"] --> C["Camada 4<br/>revisão"] --> D["Camada 5<br/>se arriscado"] --> M["Merge"]
+    A & B & C & D -. "falhou" .-> W
 ```
 
 Os achados também **descem**. Quando uma pessoa pega um problema, pergunte qual camada inferior poderia ter pego:
@@ -64,13 +56,16 @@ Comece pela camada mais baixa que poderia ter pego os seus **três últimos prob
 
 Colocar um agente revisor em cima de um código sem testes é um erro comum e caro: você paga um modelo para encontrar, às vezes, o que um teste encontraria sempre.
 
-## Interpretações erradas comuns
+<details>
+<summary><b>Interpretações erradas comuns</b></summary>
 
 - **"As camadas de cima substituem as de baixo."** Não substituem. Um revisor pode deixar passar o que um verificador de tipos nunca deixaria.
-- **"As cinco camadas, sempre."** Use as que o risco pede. O [capítulo 7](07-risk-and-autonomy.md) mostra como escolher.
+- **"As cinco camadas, sempre."** Use as que o risco pede. O [capítulo 8](08-risk-and-autonomy.md) mostra como escolher.
 - **"100% de cobertura é verificado."** Cobertura mostra quais linhas rodaram, não se os testes perceberiam um erro nelas.
 
 > **De onde vem.** As camadas adaptam a pirâmide de confiança que Lauren Tan apresenta em [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g). Ela a desenha invertida e inclui a orientação escrita como última camada. Aqui as instruções ficam de fora, e a revisão e o julgamento humano entram como camadas.
+
+</details>
 
 ---
 

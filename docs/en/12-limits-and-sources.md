@@ -1,6 +1,6 @@
-# 11. Limits and sources
+# 12. Limits and sources
 
-[← Adoption plan](10-adoption.md) · [Contents](../../README.md#contents)
+[← Adoption plan](11-adoption.md) · [Contents](../../README.md#contents)
 
 > **In short:** this is a synthesis of public practice, not settled science. Experts disagree on important points, and your results depend on your context.
 
@@ -60,4 +60,4 @@ The talks were consulted through their automatic transcripts, without the slides
 
 ---
 
-[← Adoption plan](10-adoption.md) · [Contents](../../README.md#contents)
+[← Adoption plan](11-adoption.md) · [Contents](../../README.md#contents)

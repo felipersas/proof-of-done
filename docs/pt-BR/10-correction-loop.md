@@ -1,22 +1,15 @@
-# 9. O ciclo de correção
+# 10. O ciclo de correção
 
-[← Agentes que conversam com pessoas](08-conversational-agents.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Plano de adoção →](10-adoption.md)
+[← Agentes que conversam com pessoas](09-conversational-agents.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Plano de adoção →](11-adoption.md)
 
 > **Em resumo:** corrigir um agente resolve o trabalho de hoje. Transformar a correção em checagem resolve os próximos cem.
 
 ## Da correção à checagem
 
 ```mermaid
-flowchart TD
-    A["Alguém corrige o agente"] --> B{"Já aconteceu antes,<br/>ou causou dano real?"}
-    B -- não --> C["Corrigir e seguir"]
-    B -- sim --> D["Nomear o tipo de erro"]
-    D --> E["Escolher o nível mais forte<br/>que sirva (capítulo 4)"]
-    E --> F["Reproduzir o erro original"]
-    F --> G{"A checagem falha<br/>com mensagem clara?"}
-    G -- não --> E
-    G -- sim --> H["Corrigir e ver passar"]
-    H --> I["Remover a instrução<br/>que a checagem substituiu"]
+flowchart LR
+    A["Erro repetido<br/>ou grave"] --> B["Escolher a checagem<br/>mais forte que sirva"]
+    B --> C["Ver falhar com<br/>o erro original"] --> D["Corrigir e<br/>ver passar"] --> E["Tirar a instrução<br/>antiga"]
 ```
 
 O último passo mantém as instruções curtas. Cada linha do arquivo de instruções é lida em toda sessão, e uma linha que o código já garante é custo sem benefício.
@@ -32,7 +25,8 @@ O último passo mantém as instruções curtas. Cada linha do arquivo de instru�
 | **Prova** | O commit antigo reprova na regra nova |
 | **Limpeza** | A frase sai das instruções |
 
-## Registre o que garante cada regra
+<details>
+<summary><b>Registre o que garante cada regra</b></summary>
 
 Para cada regra importante, anote como ela é garantida. As que dependem só de texto mostram de onde deve vir o próximo problema.
 
@@ -42,6 +36,8 @@ Para cada regra importante, anote como ela é garantida. As que dependem só de 
 | Toda mensagem respeita quem pediu para sair | Teste no caminho de envio | Canais novos precisam do mesmo teste |
 | Migrations são revisadas por uma pessoa | Proteção da branch | Nenhuma |
 | Nomes descrevem o domínio | Só instruções | Aceita: exige julgamento |
+
+</details>
 
 ## O que medir
 
@@ -58,7 +54,8 @@ Poucos números, revistos com regularidade:
 
 Evite medir linhas de código ou número de pull requests isoladamente. Eles mostram atividade, não valor.
 
-## Mantenha o sistema saudável
+<details>
+<summary><b>Mantenha o sistema saudável</b></summary>
 
 Checagens também envelhecem. Mais ou menos uma vez por mês:
 
@@ -67,6 +64,8 @@ Checagens também envelhecem. Mais ou menos uma vez por mês:
 - **Encurte** as instruções, principalmente ao trocar de modelo: alguns lembretes deixam de ser necessários.
 - **Confirme** que o CI está rodando e passando. Um pipeline vermelho há semanas não protege ninguém.
 
+</details>
+
 ---
 
-[← Agentes que conversam com pessoas](08-conversational-agents.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Plano de adoção →](10-adoption.md)
+[← Agentes que conversam com pessoas](09-conversational-agents.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Plano de adoção →](11-adoption.md)

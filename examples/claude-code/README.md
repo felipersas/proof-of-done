@@ -5,17 +5,12 @@
 Three small hooks with no dependencies. They need Node.js 20 or newer and Git.
 
 ```mermaid
-flowchart TD
-    A["Agent wants to<br/>run a command"] --> G{"guard-command"}
-    G -- blocked --> A
-    G -- allowed --> E["Edits a file"]
-    E --> C{"check-edit"}
-    C -- problem --> E
-    C -- ok --> S["Wants to finish"]
-    S --> P{"proof-gate"}
-    P -- "checks fail" --> E
-    P -- "checks pass" --> D["Done"]
-    P -- "limit reached" --> N["Stops as<br/>NOT VERIFIED"]
+flowchart LR
+    A["guard-command<br/>before a command"] --> B["check-edit<br/>after an edit"]
+    B --> C{"proof-gate<br/>before finishing"}
+    C -- "checks pass" --> D["Done"]
+    C -- "limit reached" --> E["NOT VERIFIED"]
+    C -- "checks fail" --> B
 ```
 
 | Hook | When | What it does |

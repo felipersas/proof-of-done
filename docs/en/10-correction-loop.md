@@ -1,22 +1,15 @@
-# 9. The correction loop
+# 10. The correction loop
 
-[← Agents that talk to people](08-conversational-agents.md) · [Contents](../../README.md#contents) · [Next: Adoption plan →](10-adoption.md)
+[← Agents that talk to people](09-conversational-agents.md) · [Contents](../../README.md#contents) · [Next: Adoption plan →](11-adoption.md)
 
 > **In short:** correcting an agent fixes today's work. Turning the correction into a check fixes the next hundred.
 
 ## From correction to check
 
 ```mermaid
-flowchart TD
-    A["Someone corrects the agent"] --> B{"Happened before,<br/>or caused real damage?"}
-    B -- no --> C["Fix it and move on"]
-    B -- yes --> D["Name the type of mistake"]
-    D --> E["Pick the strongest level<br/>that fits (chapter 4)"]
-    E --> F["Reproduce the original mistake"]
-    F --> G{"Does the check fail<br/>with a clear message?"}
-    G -- no --> E
-    G -- yes --> H["Fix, and see it pass"]
-    H --> I["Remove the instruction<br/>the check replaced"]
+flowchart LR
+    A["Repeated or<br/>serious mistake"] --> B["Pick the strongest<br/>check that fits"]
+    B --> C["See it fail on the<br/>original mistake"] --> D["Fix and<br/>see it pass"] --> E["Remove the old<br/>instruction"]
 ```
 
 The last step keeps instructions short. Every line in the instructions file is read in every session, and a line that code already enforces is a cost with no benefit.
@@ -32,7 +25,8 @@ The last step keeps instructions short. Every line in the instructions file is r
 | **Proof** | The old commit fails the new rule |
 | **Cleanup** | The sentence in the instructions is removed |
 
-## Keep a record of what enforces what
+<details>
+<summary><b>Keep a record of what enforces what</b></summary>
 
 For each important rule, note how it is enforced. The rules enforced only by text show where the next problem is likely to come from.
 
@@ -42,6 +36,8 @@ For each important rule, note how it is enforced. The rules enforced only by tex
 | Every message respects opt-out | Test in the sending path | New channels need the same test |
 | Migrations are reviewed by a person | Branch protection | None |
 | Names describe the domain | Instructions only | Accepted: needs judgement |
+
+</details>
 
 ## What to measure
 
@@ -58,7 +54,8 @@ Few numbers, reviewed regularly:
 
 Avoid measuring lines of code or number of pull requests by themselves. They show activity, not value.
 
-## Keep the system healthy
+<details>
+<summary><b>Keep the system healthy</b></summary>
 
 Checks also age. About once a month:
 
@@ -67,6 +64,8 @@ Checks also age. About once a month:
 - **Shorten** the instructions, especially after switching models: some reminders are no longer needed.
 - **Confirm** that the CI is running and passing. A pipeline that has been red for weeks protects nobody.
 
+</details>
+
 ---
 
-[← Agents that talk to people](08-conversational-agents.md) · [Contents](../../README.md#contents) · [Next: Adoption plan →](10-adoption.md)
+[← Agents that talk to people](09-conversational-agents.md) · [Contents](../../README.md#contents) · [Next: Adoption plan →](11-adoption.md)

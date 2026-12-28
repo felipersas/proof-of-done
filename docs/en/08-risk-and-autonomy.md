@@ -1,6 +1,6 @@
-# 7. Risk and autonomy
+# 8. Risk and autonomy
 
-[← Independent review](06-independent-review.md) · [Contents](../../README.md#contents) · [Next: Agents that talk to people →](08-conversational-agents.md)
+[← Independent review](07-independent-review.md) · [Contents](../../README.md#contents) · [Next: Agents that talk to people →](09-conversational-agents.md)
 
 > **In short:** decide how much freedom an agent has by asking what happens if it is wrong, not by how good it seems.
 
@@ -11,16 +11,11 @@
 3. **Would you notice?** A broken page is visible. A wrong number in a report may go unnoticed for months.
 
 ```mermaid
-flowchart TD
-    A["Proposed action"] --> B{"Can it be undone?"}
-    B -- no --> H["HIGH<br/>a person approves"]
-    B -- yes --> C{"Touches money, permissions,<br/>personal data or customers?"}
-    C -- yes --> H
-    C -- no --> D{"Would a check<br/>notice a mistake?"}
-    D -- no --> M["MEDIUM<br/>independent review"]
-    D -- yes --> E{"Small and<br/>well understood?"}
-    E -- no --> M
-    E -- yes --> L["LOW<br/>checks are enough"]
+flowchart LR
+    A{"No way back, or touches<br/>money, permissions,<br/>personal data, customers?"} -- yes --> H["HIGH<br/>a person approves"]
+    A -- no --> B{"Large, or a mistake<br/>could go unnoticed?"}
+    B -- yes --> M["MEDIUM<br/>independent review"]
+    B -- no --> L["LOW<br/>checks are enough"]
 ```
 
 ## What each level requires
@@ -41,13 +36,10 @@ If you are unsure between two levels, choose the higher one.
 Autonomy is granted **per type of task**, never to the agent as a whole.
 
 ```mermaid
-stateDiagram-v2
-    direction LR
-    Suggests --> Prepares: suggestions are consistently right
-    Prepares --> ActsWithApproval: work rarely needs rework
-    ActsWithApproval --> ActsAndReports: approvals become a formality
-    ActsAndReports --> ActsWithApproval: any incident
-    ActsWithApproval --> Prepares: repeated rejections
+flowchart LR
+    A["Suggests"] -- "gets it right" --> B["Prepares"] -- "little rework" --> C["Acts with<br/>approval"] -- "no surprises" --> D["Acts and<br/>reports"]
+    D -. "incident" .-> C
+    C -. "rejections" .-> B
 ```
 
 | Level | The agent… | The person… |
@@ -57,7 +49,8 @@ stateDiagram-v2
 | **Acts with approval** | Does it all, stops before the effect | Approves each action |
 | **Acts and reports** | Completes it and records evidence | Reviews samples and exceptions |
 
-### Moving up
+<details>
+<summary><b>Moving up</b></summary>
 
 Decide the criteria in advance. For example:
 
@@ -68,9 +61,14 @@ Decide the criteria in advance. For example:
 
 The number is a starting point, not a standard. What matters is that promotion depends on **recorded results**, and that going back down is automatic after an incident.
 
-### Shadow mode
+</details>
+
+<details>
+<summary><b>Shadow mode</b></summary>
 
 For agents that act on the outside world, add a step before any real action: the agent runs with real inputs and records what it **would** do, without doing it. Compare that with what a person did.
+
+</details>
 
 ## What an agent should not decide alone
 
@@ -95,4 +93,4 @@ If any item is missing, automatic merge only makes mistakes arrive faster.
 
 ---
 
-[← Independent review](06-independent-review.md) · [Contents](../../README.md#contents) · [Next: Agents that talk to people →](08-conversational-agents.md)
+[← Independent review](07-independent-review.md) · [Contents](../../README.md#contents) · [Next: Agents that talk to people →](09-conversational-agents.md)

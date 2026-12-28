@@ -1,6 +1,6 @@
-# 10. Plano de adoção
+# 11. Plano de adoção
 
-[← O ciclo de correção](09-correction-loop.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Limites e fontes →](11-limits-and-sources.md)
+[← O ciclo de correção](10-correction-loop.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Limites e fontes →](12-limits-and-sources.md)
 
 > **Em resumo:** comece com um repositório e um tipo de tarefa. Faça as checagens básicas bloquearem antes de acrescentar mais agentes.
 
@@ -25,33 +25,46 @@ flowchart LR
     W3 --> W4["Semana 4<br/>Revisão e risco"]
 ```
 
-### Semana 1: um comando
+<details>
+<summary><b>Semana 1: um comando</b></summary>
 
 - [ ] Criar um comando que roda tipos, lint e testes
 - [ ] Corrigir ou remover os testes que falham ao acaso
 - [ ] Escrever um arquivo curto de instruções com esse comando ([modelo](../../templates/pt-BR/agent-instructions.md))
 - [ ] Listar os três últimos problemas reais e o que poderia tê-los pego
 
-### Semana 2: fazer bloquear
+</details>
+
+<details>
+<summary><b>Semana 2: fazer bloquear</b></summary>
 
 - [ ] Rodar o comando em todo pull request e exigi-lo para o merge
 - [ ] Proteger a branch principal
 - [ ] Bloquear comandos irreversíveis e acesso a segredos
+- [ ] Proibir o import mais perigoso ([capítulo 5](05-architecture-rules.md))
 - [ ] Recusar "pronto" enquanto as checagens falham ([exemplo](../../examples/claude-code/README.pt-BR.md))
 
-### Semana 3: prova em execução
+</details>
+
+<details>
+<summary><b>Semana 3: prova em execução</b></summary>
 
 - [ ] Um comando que inicia a aplicação com dados de teste
 - [ ] Mapear os cinco caminhos mais importantes
 - [ ] Exigir evidência no pull request ([modelo](../../templates/pt-BR/pull-request.md))
 - [ ] Usar uma [definição de pronto](../../templates/pt-BR/definition-of-done.md) em toda funcionalidade
 
-### Semana 4: revisão e risco
+</details>
+
+<details>
+<summary><b>Semana 4: revisão e risco</b></summary>
 
 - [ ] Combinar o que é risco baixo, médio e alto no **seu** projeto
 - [ ] Experimentar a revisão independente em uma mudança arriscada ([modelo](../../templates/pt-BR/reviewer-brief.md))
 - [ ] Transformar uma correção repetida em checagem
 - [ ] Decidir o que será medido
+
+</details>
 
 ## Erros comuns
 
@@ -72,4 +85,4 @@ O objetivo é gastar menos atenção com o que pode ser verificado, não criar c
 
 ---
 
-[← O ciclo de correção](09-correction-loop.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Limites e fontes →](11-limits-and-sources.md)
+[← O ciclo de correção](10-correction-loop.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Limites e fontes →](12-limits-and-sources.md)

@@ -1,6 +1,6 @@
-# 8. Agents that talk to people
+# 9. Agents that talk to people
 
-[← Risk and autonomy](07-risk-and-autonomy.md) · [Contents](../../README.md#contents) · [Next: The correction loop →](09-correction-loop.md)
+[← Risk and autonomy](08-risk-and-autonomy.md) · [Contents](../../README.md#contents) · [Next: The correction loop →](10-correction-loop.md)
 
 > **In short:** with support, sales or scheduling agents, the "code" is a conversation. Read real ones, count the failures, and turn the frequent ones into repeatable tests.
 
@@ -18,16 +18,12 @@ The pyramid still applies, but permissions and limits in code matter even more, 
 ## The path of a message
 
 ```mermaid
-flowchart TD
-    IN["Message received"] --> G1{"Allowed to reply?<br/>opt-out, human in charge, limits"}
-    G1 -- no --> STOP["Stay silent and record why"]
-    G1 -- yes --> M["Model with only the<br/>tools for this moment"]
-    M --> G2{"Answer allowed?<br/>facts, forbidden content, tone"}
-    G2 -- "no, fixable" --> RW["Rewrite once"] --> G3{"Allowed now?"}
-    G2 -- "no, serious" --> H["Hand over to a person"]
-    G3 -- no --> H
-    G3 -- yes --> OUT
-    G2 -- yes --> OUT["Send once and record it"]
+flowchart LR
+    A["Message"] --> B{"May reply?"}
+    B -- yes --> C["Model writes"] --> D{"Answer<br/>allowed?"}
+    D -- yes --> E["Send once<br/>and record"]
+    B -- no --> F["Stay silent<br/>and record why"]
+    D -- no --> G["Rewrite once, or<br/>hand to a person"]
 ```
 
 **What must always happen is code, not a sentence in the prompt.** "Never message someone who opted out" is a condition before sending. "Be friendly" is a prompt.
@@ -74,7 +70,8 @@ Prefer code whenever the question allows it. Check **what the agent did** before
 
 Nobody can explain the difference between 3.9 and 4.2. Ask one specific question with two answers, and write what counts as a pass.
 
-### Check the judge
+<details>
+<summary><b>Check the judge</b></summary>
 
 A model used as a judge can also be wrong. Label a set of conversations by hand, compare, and look separately at:
 
@@ -83,7 +80,10 @@ A model used as a judge can also be wrong. Label a set of conversations by hand,
 
 Keep some labelled conversations aside and use them only for the final comparison. Otherwise you only prove that the judge learned your examples.
 
-## A scenario worth keeping
+</details>
+
+<details>
+<summary><b>A scenario worth keeping</b></summary>
 
 ```yaml
 name: booking tool fails
@@ -100,7 +100,10 @@ expect:
 
 The `why` matters: months from now, it tells someone whether the scenario still makes sense. The format above is only an example; adapt it to your tool.
 
-## When to run what
+</details>
+
+<details>
+<summary><b>When to run what</b></summary>
 
 | When | What |
 | --- | --- |
@@ -110,6 +113,8 @@ The `why` matters: months from now, it tells someone whether the scenario still 
 | Every week | Reading a sample and updating categories |
 
 Run each scenario more than once. An agent that passes 7 times out of 10 has a different problem from one that always fails. And compare **cost and time** along with quality: two versions can score the same while one uses twice the tokens.
+
+</details>
 
 ## Releasing safely
 
@@ -127,4 +132,4 @@ Personal data in conversations deserves care: limit who can read it, remove what
 
 ---
 
-[← Risk and autonomy](07-risk-and-autonomy.md) · [Contents](../../README.md#contents) · [Next: The correction loop →](09-correction-loop.md)
+[← Risk and autonomy](08-risk-and-autonomy.md) · [Contents](../../README.md#contents) · [Next: The correction loop →](10-correction-loop.md)

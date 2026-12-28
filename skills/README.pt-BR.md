@@ -1,0 +1,48 @@
+# Skills
+
+[English](README.md)
+
+Nove skills curtas que servem para qualquer projeto. Elas estão escritas em inglês, mas o agente responde no seu idioma.
+
+| Quando | Skill | O que faz |
+| --- | --- | --- |
+| **Antes** | [define-done](define-done/SKILL.md) | Entrevista você e escreve a definição de pronto |
+| | [guard-architecture](guard-architecture/SKILL.md) | Decide quem pode importar o quê e faz falhar quem desrespeita |
+| | [statechart](statechart/SKILL.md) | Desenha e testa tudo que um status pode fazer |
+| **Durante** | [review-tests](review-tests/SKILL.md) | Confere se os testes perceberiam um erro |
+| | [prove-it](prove-it/SKILL.md) | Roda a aplicação e guarda a evidência |
+| **Antes do merge** | [blast-radius](blast-radius/SKILL.md) | Acha o que pode quebrar fora da mudança |
+| | [interrogate](interrogate/SKILL.md) | Tenta quebrar a mudança e só aceita achado provado |
+| | [finish-change](finish-change/SKILL.md) | Diz o que foi verificado e o que falta |
+| **Depois** | [correct](correct/SKILL.md) | Transforma uma correção repetida em checagem |
+
+## Instalar
+
+**Claude Code**, como plugin. Os comandos ganham um prefixo, como `/proof-of-done:define-done`:
+
+```
+/plugin marketplace add felipersas/proof-of-done
+/plugin install proof-of-done@proof-of-done
+```
+
+**Outros agentes**, ou sem o prefixo:
+
+```bash
+npx skills add felipersas/proof-of-done
+```
+
+**À mão:** copie a pasta da skill que quiser para `.claude/skills/`, ou para a pasta de skills do seu agente.
+
+## Por onde começar
+
+Use **define-done** no começo de uma tarefa e **finish-change** no fim. Acrescente as outras quando sentir falta.
+
+```mermaid
+flowchart LR
+    A["define-done"] --> B["construir"] --> C["prove-it"] --> D["interrogate<br/>se for arriscado"] --> E["finish-change"]
+    E -. "erro repetido" .-> F["correct"]
+```
+
+## Créditos
+
+Seis delas adaptam skills do [pstack](https://github.com/cursor/plugins/tree/main/pstack), de Lauren Tan (MIT): blast-radius, correct, interrogate, review-tests, statechart e prove-it, inspirada na `create-verification-skill`. Veja o [NOTICE](../NOTICE.md).

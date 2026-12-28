@@ -22,16 +22,8 @@ Layers work as filters. Each one should receive work that already passed the one
 
 ```mermaid
 flowchart LR
-    W[Change] --> A{Layers 1–2}
-    A -- fails --> X[Back to the agent<br/>with the error message]
-    A -- passes --> B{Layer 3}
-    B -- fails --> X
-    B -- passes --> C{Layer 4}
-    C -- proven finding --> X
-    C -- nothing proven --> D{Layer 5<br/>if risk requires it}
-    D -- rejected --> X
-    D -- accepted --> M[Merge]
-    X --> W
+    W["Change"] --> A["Layers 1–2<br/>automatic"] --> B["Layer 3<br/>proof"] --> C["Layer 4<br/>review"] --> D["Layer 5<br/>if risky"] --> M["Merge"]
+    A & B & C & D -. "fails" .-> W
 ```
 
 Findings also travel **down**. When a person catches something, ask which lower layer could have caught it:
@@ -64,13 +56,16 @@ Start at the lowest layer that could have caught your **last three real problems
 
 Adding a reviewer agent on top of a codebase without tests is a common and expensive mistake: you pay a model to find, unreliably, what a test would find every time.
 
-## Common misreadings
+<details>
+<summary><b>Common misreadings</b></summary>
 
 - **"Upper layers replace lower ones."** They do not. A reviewer can miss what a type checker never would.
-- **"All five layers, every time."** Use the layers the risk calls for. [Chapter 7](07-risk-and-autonomy.md) shows how to choose.
+- **"All five layers, every time."** Use the layers the risk calls for. [Chapter 8](08-risk-and-autonomy.md) shows how to choose.
 - **"100% coverage means verified."** Coverage shows which lines ran, not whether the tests would notice if they were wrong.
 
 > **Where this comes from.** The layers adapt the trust pyramid Lauren Tan presents in [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g). She draws it inverted and includes written guidance as the last layer. Here instructions sit outside, and review and human judgement are added as layers.
+
+</details>
 
 ---
 

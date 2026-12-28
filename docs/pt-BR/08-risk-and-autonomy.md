@@ -1,6 +1,6 @@
-# 7. Risco e autonomia
+# 8. Risco e autonomia
 
-[← Revisão independente](06-independent-review.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Agentes que conversam com pessoas →](08-conversational-agents.md)
+[← Revisão independente](07-independent-review.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Agentes que conversam com pessoas →](09-conversational-agents.md)
 
 > **Em resumo:** decida quanta liberdade um agente tem perguntando o que acontece se ele errar, não o quanto ele parece bom.
 
@@ -11,16 +11,11 @@
 3. **Você perceberia?** Uma página quebrada é visível. Um número errado em um relatório pode passar meses sem ninguém notar.
 
 ```mermaid
-flowchart TD
-    A["Ação proposta"] --> B{"Dá para desfazer?"}
-    B -- não --> H["ALTO<br/>uma pessoa aprova"]
-    B -- sim --> C{"Envolve dinheiro, permissões,<br/>dados pessoais ou clientes?"}
-    C -- sim --> H
-    C -- não --> D{"Uma checagem<br/>perceberia o erro?"}
-    D -- não --> M["MÉDIO<br/>revisão independente"]
-    D -- sim --> E{"Pequena e<br/>bem entendida?"}
-    E -- não --> M
-    E -- sim --> L["BAIXO<br/>as checagens bastam"]
+flowchart LR
+    A{"Sem volta, ou envolve<br/>dinheiro, permissões,<br/>dados pessoais, clientes?"} -- sim --> H["ALTO<br/>uma pessoa aprova"]
+    A -- não --> B{"É grande, ou o erro<br/>pode passar despercebido?"}
+    B -- sim --> M["MÉDIO<br/>revisão independente"]
+    B -- não --> L["BAIXO<br/>as checagens bastam"]
 ```
 
 ## O que cada nível exige
@@ -41,17 +36,10 @@ Na dúvida entre dois níveis, escolha o mais alto.
 A autonomia é dada **por tipo de tarefa**, nunca ao agente como um todo.
 
 ```mermaid
-stateDiagram-v2
-    direction LR
-    state "Sugere" as Suggests
-    state "Prepara" as Prepares
-    state "Age com aprovação" as ActsWithApproval
-    state "Age e relata" as ActsAndReports
-    Suggests --> Prepares: sugestões acertam sempre
-    Prepares --> ActsWithApproval: quase não há retrabalho
-    ActsWithApproval --> ActsAndReports: aprovar virou formalidade
-    ActsAndReports --> ActsWithApproval: qualquer incidente
-    ActsWithApproval --> Prepares: recusas repetidas
+flowchart LR
+    A["Sugere"] -- "acerta" --> B["Prepara"] -- "pouco retrabalho" --> C["Age com<br/>aprovação"] -- "sem surpresas" --> D["Age e<br/>relata"]
+    D -. "incidente" .-> C
+    C -. "recusas" .-> B
 ```
 
 | Nível | O agente… | A pessoa… |
@@ -61,7 +49,8 @@ stateDiagram-v2
 | **Age com aprovação** | Faz tudo e para antes do efeito | Aprova cada ação |
 | **Age e relata** | Conclui e registra a evidência | Revisa amostras e exceções |
 
-### Subir de nível
+<details>
+<summary><b>Subir de nível</b></summary>
 
 Defina os critérios antes. Por exemplo:
 
@@ -72,9 +61,14 @@ Defina os critérios antes. Por exemplo:
 
 O número é um ponto de partida, não um padrão. O que importa é que a promoção dependa de **resultados registrados** e que a volta seja automática depois de um incidente.
 
-### Modo sombra
+</details>
+
+<details>
+<summary><b>Modo sombra</b></summary>
 
 Para agentes que agem no mundo externo, acrescente um passo antes de qualquer ação real: o agente roda com entradas reais e registra o que **faria**, sem fazer. Compare com o que uma pessoa fez.
+
+</details>
 
 ## O que um agente não deve decidir sozinho
 
@@ -99,4 +93,4 @@ Se faltar algum item, o merge automático só faz os erros chegarem mais rápido
 
 ---
 
-[← Revisão independente](06-independent-review.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Agentes que conversam com pessoas →](08-conversational-agents.md)
+[← Revisão independente](07-independent-review.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Agentes que conversam com pessoas →](09-conversational-agents.md)
