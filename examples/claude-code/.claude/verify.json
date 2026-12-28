@@ -1,0 +1,11 @@
+{
+  "maxAttempts": 3,
+  "onEdit": [
+    { "extensions": [".ts", ".tsx", ".js", ".mjs"], "command": ["npx", "eslint", "--max-warnings", "0"] }
+  ],
+  "onStop": [
+    { "name": "types", "command": ["npx", "tsc", "--noEmit"], "timeoutSeconds": 180 },
+    { "name": "lint", "command": ["npm", "run", "lint"], "timeoutSeconds": 120 },
+    { "name": "tests", "command": ["npm", "test"], "timeoutSeconds": 240 }
+  ]
+}
