@@ -7,7 +7,6 @@
 ## Visão geral
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     subgraph P1["Preparar"]
         A["1 Especificar<br/>2 Combinar o que é pronto<br/>3 Planejar"]
@@ -21,6 +20,8 @@ flowchart LR
     A --> B --> C
     C -. "achado provado" .-> B
     C -. "o pedido estava errado" .-> A
+    C ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 | Etapa | Entrada | Saída | Portão: não siga até que… |
@@ -148,10 +149,11 @@ sequenceDiagram
 Uma tarefa está sempre em exatamente um destes estados, e só se chega a "Pronta" a partir de "Revisada". Se o agente atingir o limite de tentativas, a tarefa fica **bloqueada** até uma pessoa decidir.
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A(["Em construção"]) -- "checagens e prova" --> B(["Provada"]) -- "sem defeito" --> C(["Revisada"]) -- "aprovada" --> D(["Pronta"])
     B & C -. "defeito" .-> A
+    D ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 Uma mudança feita depois de um estado avançado leva a tarefa de volta para **Em construção**. Evidência obtida antes da última edição não conta mais.

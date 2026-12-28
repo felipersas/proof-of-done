@@ -138,12 +138,13 @@ Sempre que a própria linguagem puder proibir, prefira isso: pacotes separados, 
 ## Adotar em um código que já quebra a regra
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Escrever a regra"] --> B{"Muitas<br/>violações?"}
     B -- não --> C["Corrigir todas"] --> E["Regra absoluta"]
     B -- sim --> D["Base que só<br/>pode diminuir"]
     D -- "chegou a zero" --> E
+    E ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 Depois, prove que funciona: acrescente o import proibido de propósito, veja a falha e confira se a mensagem diz o que usar no lugar.

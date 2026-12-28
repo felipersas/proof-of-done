@@ -13,12 +13,13 @@ Entregue ao revisor o **pedido, a lista de pronto, a mudança e a evidência**. 
 ## Como a revisão funciona
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Pedido, lista de pronto,<br/>mudança, evidência"] --> B["Tentar<br/>quebrar"]
     B --> C{"Reproduzido?"}
     C -- sim --> D["Defeito: volta<br/>para o autor"]
     C -- não --> E["Não provado:<br/>listado à parte"]
+    D & E ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 ### A regra que elimina o ruído

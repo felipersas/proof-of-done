@@ -38,10 +38,11 @@ npx skills add felipersas/proof-of-done
 Use **define-done** at the beginning of a task and **finish-change** at the end. Add the others when you miss them.
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["define-done"] --> B["build"] --> C["prove-it"] --> D["interrogate<br/>if risky"] --> E["finish-change"]
     E -. "repeated mistake" .-> F["correct"]
+    E ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 ## Credits

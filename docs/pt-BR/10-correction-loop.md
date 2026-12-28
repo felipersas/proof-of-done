@@ -7,10 +7,11 @@
 ## Da correção à checagem
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Erro repetido<br/>ou grave"] --> B["Escolher a checagem<br/>mais forte que sirva"]
     B --> C["Ver falhar com<br/>o erro original"] --> D["Corrigir e<br/>ver passar"] --> E["Tirar a instrução<br/>antiga"]
+    E ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 O último passo mantém as instruções curtas. Cada linha do arquivo de instruções é lida em toda sessão, e uma linha que o código já garante é custo sem benefício.

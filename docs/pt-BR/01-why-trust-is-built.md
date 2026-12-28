@@ -23,7 +23,6 @@ Nesse ciclo, **o sistema de verificação é você**. Funciona com um agente e p
 Confiança é específica. Você não confia "no agente"; confia **neste tipo de mudança, neste código, com estas checagens**.
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     C["Afirmação<br/>'o login funciona'"] --> Q{"Evidência?"}
     Q -- nenhuma --> U["Não verificado<br/>trate como não feito"]
@@ -33,6 +32,8 @@ flowchart LR
     R -- não --> M["Criar a checagem que falta"]
     M --> Q
     R -- sim --> T["Confiável<br/>para este tipo de mudança"]
+    T & U ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 Duas perguntas importam em qualquer trabalho:

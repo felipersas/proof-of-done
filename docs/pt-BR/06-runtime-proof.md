@@ -7,12 +7,13 @@
 ## O ciclo da prova
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Rodar a<br/>aplicação"] --> B["Seguir o caminho<br/>do usuário"]
     B --> C{"Bate com a<br/>lista de pronto?"}
     C -- sim --> D["Guardar a<br/>evidência"] --> E["Abrir<br/>e olhar"] --> F["Anexar"]
     C -- "não: corrigir" --> A
+    F ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 O passo que costuma ser esquecido é **abrir a evidência**. Uma captura de uma página em branco ou de um carregamento eterno ainda é uma captura.

@@ -5,13 +5,14 @@
 Three small hooks with no dependencies. They need Node.js 20 or newer and Git.
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["guard-command<br/>before a command"] --> B["check-edit<br/>after an edit"]
     B --> C{"proof-gate<br/>before finishing"}
     C -- "checks pass" --> D["Done"]
     C -- "limit reached" --> E["NOT VERIFIED"]
     C -- "checks fail" --> B
+    D & E ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 | Hook | When | What it does |
