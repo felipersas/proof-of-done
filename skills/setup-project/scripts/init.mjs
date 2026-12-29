@@ -395,7 +395,7 @@ async function remove() {
       "check:dead-code": ["knip.json"],
       "check:mutation": ["stryker.config.json"],
     }
-    const tools = { "check:imports": "dependency-cruiser", "check:duplicates": "jscpd", "check:secrets": "secretlint", "check:dead-code": "knip", "check:mutation": "@stryker-mutator/core" }
+    const tools = { "check:imports": "dependency-cruiser", "check:duplicates": "jscpd", "check:secrets": "secretlint, @secretlint/secretlint-rule-preset-recommend", "check:dead-code": "knip", "check:mutation": "@stryker-mutator/core" }
     const scripts = Object.keys(limits).filter((name) => pkg.scripts?.[name])
     packages.push(...scripts.map((name) => tools[name]).filter(Boolean))
     for (const file of scripts.flatMap((name) => limits[name]).filter((name) => has(name))) removals.push([file, () => rmSync(at(file))])
