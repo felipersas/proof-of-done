@@ -36,11 +36,12 @@ If you are unsure between two levels, choose the higher one.
 Autonomy is granted **per type of task**, never to the agent as a whole.
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Suggests"] -- "gets it right" --> B["Prepares"] -- "little rework" --> C["Acts with<br/>approval"] -- "no surprises" --> D["Acts and<br/>reports"]
     D -. "incident" .-> C
     C -. "rejections" .-> B
+    D ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 | Level | The agent… | The person… |

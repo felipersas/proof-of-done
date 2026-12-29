@@ -41,7 +41,7 @@ Use **define-done** no começo de uma tarefa e **finish-change** no fim. Acresce
 flowchart LR
     A["define-done"] --> B["construir"] --> C["prove-it"] --> D["interrogate<br/>se for arriscado"] --> E["finish-change"]
     E -. "erro repetido" .-> F["correct"]
-    E ~~~ space[" "]
+    F ~~~ space[" "]
     style space fill:none,stroke:none
 ```
 

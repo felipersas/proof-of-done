@@ -138,12 +138,13 @@ Whenever the language itself can forbid it, prefer that: separate packages, priv
 ## Adopting in a codebase that already breaks the rule
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Write the rule"] --> B{"Many<br/>violations?"}
     B -- no --> C["Fix them all"] --> E["Absolute rule"]
     B -- yes --> D["Baseline that<br/>can only shrink"]
     D -- "reached zero" --> E
+    E ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 Then prove it works: add the forbidden import on purpose, see the failure and check that the message says what to use instead.

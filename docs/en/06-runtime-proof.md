@@ -7,12 +7,13 @@
 ## The proof loop
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Run the<br/>application"] --> B["Follow the<br/>user's path"]
     B --> C{"Matches the<br/>done list?"}
     C -- yes --> D["Save the<br/>evidence"] --> E["Open it<br/>and look"] --> F["Attach"]
     C -- "no: fix" --> A
+    F ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 The step people miss is **opening the evidence**. A screenshot of a blank page or an endless spinner is still a screenshot.

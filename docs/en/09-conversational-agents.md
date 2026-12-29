@@ -18,13 +18,14 @@ The pyramid still applies, but permissions and limits in code matter even more, 
 ## The path of a message
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Message"] --> B{"May reply?"}
     B -- yes --> C["Model writes"] --> D{"Answer<br/>allowed?"}
     D -- yes --> E["Send once<br/>and record"]
     B -- no --> F["Stay silent<br/>and record why"]
     D -- no --> G["Rewrite once, or<br/>hand to a person"]
+    E & F & G ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 **What must always happen is code, not a sentence in the prompt.** "Never message someone who opted out" is a condition before sending. "Be friendly" is a prompt.
@@ -34,7 +35,6 @@ flowchart LR
 Before building any automated evaluation, read real conversations.
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Sample real<br/>conversations"] --> B["Note what<br/>went wrong"]
     B --> C["Group similar<br/>failures"]
@@ -42,6 +42,8 @@ flowchart LR
     D --> E["Fix the most<br/>important"]
     E --> F["Create a test<br/>for it"]
     F --> A
+    F ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 1. **Sample.** Start at random, to find problems you did not expect. Later, add unusual ones: very long, abandoned or handed to a person.
@@ -121,7 +123,6 @@ Run each scenario more than once. An agent that passes 7 times out of 10 has a d
 ## Releasing safely
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Scenarios"] --> B["Shadow<br/>records, does not send"]
     B --> C["Drafts<br/>a person sends"]
@@ -129,6 +130,8 @@ flowchart LR
     D --> E["Everyone"]
     D -. problem .-> B
     E -. problem .-> C
+    E ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 Personal data in conversations deserves care: limit who can read it, remove what identifies people from test scenarios, and never publish real conversations.

@@ -36,11 +36,12 @@ Na dúvida entre dois níveis, escolha o mais alto.
 A autonomia é dada **por tipo de tarefa**, nunca ao agente como um todo.
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Sugere"] -- "acerta" --> B["Prepara"] -- "pouco retrabalho" --> C["Age com<br/>aprovação"] -- "sem surpresas" --> D["Age e<br/>relata"]
     D -. "incidente" .-> C
     C -. "recusas" .-> B
+    D ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 | Nível | O agente… | A pessoa… |

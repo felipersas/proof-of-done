@@ -13,12 +13,13 @@ Give the reviewer the **request, the done list, the change and the evidence**. L
 ## How the review works
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Request, done list,<br/>change, evidence"] --> B["Try to<br/>break it"]
     B --> C{"Reproduced?"}
     C -- yes --> D["Defect: back<br/>to the author"]
     C -- no --> E["Not proven:<br/>listed separately"]
+    D & E ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 ### The rule that removes noise

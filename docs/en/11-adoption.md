@@ -19,11 +19,12 @@ Do not skip stages. Automatic merge without blocking checks is stage 0 at a high
 ## The first month
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     W1["Week 1<br/>One command<br/>that verifies"] --> W2["Week 2<br/>Make it block"]
     W2 --> W3["Week 3<br/>Runtime proof"]
     W3 --> W4["Week 4<br/>Review and risk"]
+    W4 ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 <details>

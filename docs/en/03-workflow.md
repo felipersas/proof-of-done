@@ -7,7 +7,6 @@
 ## Overview
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     subgraph P1["Prepare"]
         A["1 Specify<br/>2 Agree on done<br/>3 Plan"]
@@ -21,6 +20,8 @@ flowchart LR
     A --> B --> C
     C -. "proven finding" .-> B
     C -. "the request was wrong" .-> A
+    C ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 | Stage | Input | Output | Gate: do not continue until… |
@@ -148,10 +149,11 @@ sequenceDiagram
 A task is always in exactly one of these states, and "Done" is reachable only from "Reviewed". If the agent reaches the attempt limit, the task is **blocked** until a person decides.
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A(["Building"]) -- "checks and proof" --> B(["Proven"]) -- "no defect" --> C(["Reviewed"]) -- "approved" --> D(["Done"])
     B & C -. "defect" .-> A
+    D ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 A change made after a later state sends the task back to **Building**. Evidence gathered before the last edit no longer counts.

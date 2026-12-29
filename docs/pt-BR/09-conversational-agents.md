@@ -18,13 +18,14 @@ A pirâmide continua valendo, mas permissões e limites no código importam aind
 ## O caminho de uma mensagem
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Mensagem"] --> B{"Pode<br/>responder?"}
     B -- sim --> C["Modelo escreve"] --> D{"Resposta<br/>permitida?"}
     D -- sim --> E["Envia uma vez<br/>e registra"]
     B -- não --> F["Fica em silêncio<br/>e registra o motivo"]
     D -- não --> G["Reescreve uma vez ou<br/>passa para uma pessoa"]
+    E & F & G ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 **O que precisa acontecer sempre é código, não uma frase no prompt.** "Nunca escreva para quem pediu para sair" é uma condição antes do envio. "Seja simpático" é um prompt.
@@ -34,7 +35,6 @@ flowchart LR
 Antes de criar qualquer avaliação automática, leia conversas reais.
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Separar conversas<br/>reais"] --> B["Anotar o que<br/>deu errado"]
     B --> C["Agrupar falhas<br/>parecidas"]
@@ -42,6 +42,8 @@ flowchart LR
     D --> E["Corrigir a mais<br/>importante"]
     E --> F["Criar um teste<br/>para ela"]
     F --> A
+    F ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 1. **Amostra.** Comece ao acaso, para achar problemas que você não esperava. Depois, inclua as incomuns: muito longas, abandonadas ou passadas para uma pessoa.
@@ -121,7 +123,6 @@ Rode cada cenário mais de uma vez. Um agente que passa 7 vezes em 10 tem um pro
 ## Liberar com segurança
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     A["Cenários"] --> B["Sombra<br/>registra, não envia"]
     B --> C["Rascunho<br/>uma pessoa envia"]
@@ -129,6 +130,8 @@ flowchart LR
     D --> E["Todos"]
     D -. problema .-> B
     E -. problema .-> C
+    E ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 Dados pessoais em conversas merecem cuidado: limite quem pode ler, tire dos cenários de teste o que identifica pessoas e nunca publique conversas reais.

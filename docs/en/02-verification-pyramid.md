@@ -21,10 +21,11 @@
 Layers work as filters. Each one should receive work that already passed the one below, so expensive attention is never spent on cheap mistakes.
 
 ```mermaid
-%%{init: {"flowchart": {"diagramPadding": 60}}}%%
 flowchart LR
     W["Change"] --> A["Layers 1–2<br/>automatic"] --> B["Layer 3<br/>proof"] --> C["Layer 4<br/>review"] --> D["Layer 5<br/>if risky"] --> M["Merge"]
     A & B & C & D -. "fails" .-> W
+    M ~~~ space[" "]
+    style space fill:none,stroke:none
 ```
 
 Findings also travel **down**. When a person catches something, ask which lower layer could have caught it:
