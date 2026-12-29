@@ -24,6 +24,8 @@ Imagine este pedido: *"Deixe o cliente cancelar um pedido."*
 
 Quando o mesmo erro aparece duas vezes, ele vira uma checagem automática.
 
+**[Veja essa tarefa do começo ao fim](docs/pt-BR/walkthrough.md)**, com as saídas reais e os dois erros encontrados no caminho.
+
 ## Quem verifica o quê
 
 <img src="assets/verification-pyramid.pt-BR.svg" alt="A pirâmide de verificação, de baixo para cima: fundação, checagens automáticas, prova em execução, revisão independente e julgamento humano" width="640">
@@ -32,21 +34,41 @@ Comece pela base. O que o código consegue garantir não deve depender de um lem
 
 ## Comece aqui
 
-**Instale as skills** no Claude Code:
+**1. Instale**, dentro do Claude Code:
 
 ```
 /plugin marketplace add felipersas/proof-of-done
 /plugin install proof-of-done@proof-of-done
 ```
 
-Na próxima tarefa, digite `/proof-of-done:define-done`. O agente entrevista você e escreve o que significa "pronto" antes de construir. [Veja as nove skills](skills/README.pt-BR.md).
+**2. Prepare o seu projeto.** O agente mostra o que já é verificado, o que falta, e configura o resto com a sua aprovação:
 
-**Prefere não instalar nada?** Copie a [definição de pronto](templates/pt-BR/definition-of-done.md) e preencha antes da próxima tarefa.
+```
+/proof-of-done:setup-project
+```
+
+**3. Trabalhe normalmente.** Na próxima funcionalidade, o agente entrevista você antes de construir. Para começar por conta própria, digite `/proof-of-done:define-done`.
+
+<details>
+<summary><b>O agente usa as skills sozinho?</b></summary>
+
+| Parte | Quando entra em ação | É garantido? |
+| --- | --- | --- |
+| **Skills** | O agente percebe que a tarefa combina com a descrição | Não. Costuma funcionar, mas a decisão é do agente |
+| **Instruções** (criadas pelo setup) | São sempre lidas e dizem quando usar cada skill | Não, mas ajudam bastante |
+| **Hooks** (criados pelo setup) | Antes de comandos, depois de edições e antes de terminar | **Sim.** Não depende do agente |
+
+Por isso instalar não basta: sem o setup, nada impede o agente de dizer "pronto" com os testes falhando.
+
+</details>
+
+[As dez skills](skills/README.pt-BR.md) · Prefere não instalar nada? Copie a [definição de pronto](templates/pt-BR/definition-of-done.md).
 
 ## Conteúdo
 
 | | Capítulo | O que você vai aprender |
 | --- | --- | --- |
+| **Ver** | [Uma tarefa real, do começo ao fim](docs/pt-BR/walkthrough.md) | O que o agente faz e o que o bloqueia |
 | **Entender** | 1. [Por que a confiança é construída](docs/pt-BR/01-why-trust-is-built.md) | Por que "pronto" é só uma afirmação |
 | | 2. [A pirâmide de verificação](docs/pt-BR/02-verification-pyramid.md) | O que cada tipo de checagem pega |
 | | 3. [O workflow](docs/pt-BR/03-workflow.md) | O processo em detalhe |
@@ -60,7 +82,7 @@ Na próxima tarefa, digite `/proof-of-done:define-done`. O agente entrevista voc
 | | 11. [Plano de adoção](docs/pt-BR/11-adoption.md) | O que fazer no primeiro mês |
 | | 12. [Limites e fontes](docs/pt-BR/12-limits-and-sources.md) | Onde os especialistas discordam |
 
-**Para copiar:** [skills](skills/README.pt-BR.md) · [modelos](templates/pt-BR/) · [hooks do Claude Code](examples/claude-code/README.pt-BR.md) · [regras de arquitetura](examples/architecture-rules/README.pt-BR.md) · [GitHub Actions](examples/github-actions/verify.yml)
+**Para copiar:** [skills](skills/README.pt-BR.md) · [modelos](templates/pt-BR/) · [projeto de demonstração](examples/demo-shop/README.pt-BR.md) · [hooks do Claude Code](examples/claude-code/README.pt-BR.md) · [regras de arquitetura](examples/architecture-rules/README.pt-BR.md) · [GitHub Actions](examples/github-actions/verify.yml)
 
 ---
 

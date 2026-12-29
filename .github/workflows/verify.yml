@@ -20,4 +20,4 @@ jobs:
       - name: Links, translations and skills
         run: node scripts/check-docs.mjs
       - name: Examples
-        run: node --test examples/claude-code/hooks.test.mjs examples/architecture-rules/check-imports.test.mjs
+        run: node --test examples/claude-code/hooks.test.mjs examples/architecture-rules/check-imports.test.mjs skills/setup-project/scripts/setup.test.mjs examples/demo-shop/test/orders.test.js

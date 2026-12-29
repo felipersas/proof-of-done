@@ -23,6 +23,8 @@ flowchart LR
 
 ## Install
 
+The [setup-project skill](../../skills/setup-project/SKILL.md) does this for you, with the commands of your project. By hand:
+
 1. Copy the `.claude` folder into your project. If you already have a `settings.json`, merge the two by hand.
 2. Edit `.claude/verify.json` with **your** commands. The ones included assume a TypeScript project with ESLint.
 3. Break a test on purpose and ask the agent to finish. It should be sent back to fix it.

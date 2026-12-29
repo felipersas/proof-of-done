@@ -1,7 +1,7 @@
 {
   "name": "proof-of-done",
-  "description": "Skills to define, prove, review and finish work done by AI agents.",
-  "version": "1.0.0",
+  "description": "Skills to set up, define, prove, review and finish work done by AI agents.",
+  "version": "1.1.0",
   "author": { "name": "felipersas", "url": "https://github.com/felipersas" },
   "homepage": "https://github.com/felipersas/proof-of-done",
   "repository": "https://github.com/felipersas/proof-of-done",

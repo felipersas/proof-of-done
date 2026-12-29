@@ -24,6 +24,8 @@ Take this request: *"Let customers cancel an order."*
 
 When the same mistake shows up twice, it becomes an automatic check.
 
+**[See this task from start to finish](docs/en/walkthrough.md)**, with the real outputs and the two mistakes found along the way.
+
 ## Who checks what
 
 <img src="assets/verification-pyramid.en.svg" alt="The verification pyramid, from bottom to top: foundations, automated checks, runtime proof, independent review and human judgement" width="640">
@@ -32,21 +34,41 @@ Start at the bottom. What code can guarantee should not depend on a reminder in 
 
 ## Start here
 
-**Install the skills** in Claude Code:
+**1. Install**, inside Claude Code:
 
 ```
 /plugin marketplace add felipersas/proof-of-done
 /plugin install proof-of-done@proof-of-done
 ```
 
-On your next task, type `/proof-of-done:define-done`. The agent interviews you and writes down what "done" means before it builds. [See all nine skills](skills/README.md).
+**2. Prepare your project.** The agent shows what is already verified, what is missing, and sets up the rest with your approval:
 
-**Rather not install anything?** Copy the [definition of done](templates/en/definition-of-done.md) and fill it in before your next task.
+```
+/proof-of-done:setup-project
+```
+
+**3. Work as usual.** On the next feature, the agent interviews you before building. To start it yourself, type `/proof-of-done:define-done`.
+
+<details>
+<summary><b>Does the agent use the skills by itself?</b></summary>
+
+| Part | Runs when | Guaranteed? |
+| --- | --- | --- |
+| **Skills** | The agent sees that the task matches the description | No. It usually works, but it is the agent's decision |
+| **Instructions** (added by the setup) | Always read, and say when to use each skill | No, but they help a lot |
+| **Hooks** (added by the setup) | Before commands, after edits and before finishing | **Yes.** It does not depend on the agent |
+
+That is why installing is not enough: without the setup, nothing stops the agent from saying "done" while the tests fail.
+
+</details>
+
+[All ten skills](skills/README.md) · Rather not install anything? Copy the [definition of done](templates/en/definition-of-done.md).
 
 ## Contents
 
 | | Chapter | You will learn |
 | --- | --- | --- |
+| **See** | [A real task, from start to finish](docs/en/walkthrough.md) | What the agent does, and what blocks it |
 | **Understand** | 1. [Why trust is built](docs/en/01-why-trust-is-built.md) | Why "done" is only a claim |
 | | 2. [The verification pyramid](docs/en/02-verification-pyramid.md) | What each kind of check catches |
 | | 3. [The workflow](docs/en/03-workflow.md) | The process in detail |
@@ -60,7 +82,7 @@ On your next task, type `/proof-of-done:define-done`. The agent interviews you a
 | | 11. [Adoption plan](docs/en/11-adoption.md) | What to do in the first month |
 | | 12. [Limits and sources](docs/en/12-limits-and-sources.md) | Where experts disagree |
 
-**To copy:** [skills](skills/README.md) · [templates](templates/en/) · [Claude Code hooks](examples/claude-code/README.md) · [architecture rules](examples/architecture-rules/README.md) · [GitHub Actions](examples/github-actions/verify.yml)
+**To copy:** [skills](skills/README.md) · [templates](templates/en/) · [demo project](examples/demo-shop/README.md) · [Claude Code hooks](examples/claude-code/README.md) · [architecture rules](examples/architecture-rules/README.md) · [GitHub Actions](examples/github-actions/verify.yml)
 
 ---
 

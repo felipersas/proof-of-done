@@ -23,6 +23,8 @@ flowchart LR
 
 ## Instalar
 
+A [skill setup-project](../../skills/setup-project/SKILL.md) faz isso por você, com os comandos do seu projeto. À mão:
+
 1. Copie a pasta `.claude` para o seu projeto. Se você já tem um `settings.json`, junte os dois à mão.
 2. Edite `.claude/verify.json` com os **seus** comandos. Os que vêm no exemplo supõem um projeto TypeScript com ESLint.
 3. Quebre um teste de propósito e peça ao agente para terminar. Ele deve ser mandado de volta para corrigir.

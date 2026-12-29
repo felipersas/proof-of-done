@@ -2,10 +2,11 @@
 
 [Português](README.pt-BR.md)
 
-Nine short skills that work in any project. They are written in English, but the agent answers in your language.
+Ten short skills that work in any project. They are written in English, but the agent answers in your language.
 
 | When | Skill | What it does |
 | --- | --- | --- |
+| **Once** | [setup-project](setup-project/SKILL.md) | Shows what the project has, and sets up the rest |
 | **Before** | [define-done](define-done/SKILL.md) | Interviews you and writes the definition of done |
 | | [guard-architecture](guard-architecture/SKILL.md) | Decides who can import what, and makes it fail |
 | | [statechart](statechart/SKILL.md) | Draws and tests everything a status can do |
@@ -25,6 +26,17 @@ Nine short skills that work in any project. They are written in English, but the
 /plugin install proof-of-done@proof-of-done
 ```
 
+Then run `/proof-of-done:setup-project` once in each project.
+
+**For the whole team**, in the project folder. It is recorded in `.claude/settings.json`; each person still confirms the installation:
+
+```bash
+claude plugin marketplace add felipersas/proof-of-done --scope project
+claude plugin install proof-of-done@proof-of-done --scope project
+```
+
+**To update:** `claude plugin marketplace update proof-of-done`, then `claude plugin update proof-of-done@proof-of-done`.
+
 **Other agents**, or without the prefix:
 
 ```bash
@@ -35,7 +47,7 @@ npx skills add felipersas/proof-of-done
 
 ## Where to start
 
-Use **define-done** at the beginning of a task and **finish-change** at the end. Add the others when you miss them.
+Run **setup-project** once. Then use **define-done** at the beginning of a task and **finish-change** at the end. Add the others when you miss them.
 
 ```mermaid
 flowchart LR

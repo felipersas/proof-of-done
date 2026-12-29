@@ -64,6 +64,13 @@ pairs.push(
   ...files.filter((file) => path.basename(file) === "README.md").map((file) => [file, file.replace(/README\.md$/, "README.pt-BR.md")]),
 )
 
+const same = (a, b) => readFileSync(path.join(root, a), "utf8") === readFileSync(path.join(root, b), "utf8")
+const example = "examples/claude-code/.claude"
+const assets = "skills/setup-project/assets"
+for (const file of ["settings.json", ...readdirSync(path.join(root, example, "hooks")).map((hook) => `hooks/${hook}`)]) {
+  if (!same(`${example}/${file}`, `${assets}/${file}`)) problems.push(`${assets}/${file}: different from ${example}/${file}. Copy the example over it.`)
+}
+
 const skillsDir = path.join(root, "skills")
 const skills = readdirSync(skillsDir, { withFileTypes: true }).filter((entry) => entry.isDirectory())
 const catalogs = ["README.md", "README.pt-BR.md"].map((name) => [name, readFileSync(path.join(skillsDir, name), "utf8")])
