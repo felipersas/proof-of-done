@@ -1,70 +1,109 @@
 # proof-of-done
 
-**How to trust work done by AI agents, without checking everything by hand.**
+**A Claude Code plugin that makes the agent prove its work before it says "done".**
 
 [Leia em português](README.pt-BR.md)
 
-You ask an agent for something, it says "done", and when you try it, something is missing.
+You ask an agent for something, it says "done", and when you try it, something is missing. With this plugin, the agent agrees with you on what "done" means before it starts, and it cannot finish while the checks of your project fail.
 
-This repository has a process, hooks and skills that make the agent show evidence before it says "done", and stop it while the checks fail.
+It is free, open source, and works in projects of any language.
 
-## How it works
+## What is in it
 
-<img src="assets/how-it-works.en.svg" alt="How it works: agree, build, prove, review and merge. If the proof or the review fails, the work goes back to build." width="840">
+| Part | What it is | Example |
+| --- | --- | --- |
+| [12 skills](skills/README.md) | Instructions that the agent follows at each stage of a task | `define-done` interviews you before the code is written |
+| [5 hooks](hooks/README.md) | Small scripts that Claude Code runs by itself, and that can block the agent | `proof-gate` runs your tests when the agent tries to finish |
+| [4 optional checks](docs/en/toolkit.md) | Known tools, configured for you (JavaScript and TypeScript only) | A limit on how complex a function can be |
+| [Guide and templates](#contents) | The method explained, for those who want to go deeper or not install anything | A definition of done to copy |
 
-Take this request: *"Let customers cancel an order."*
+## What it looks like
 
-| Step | In practice |
-| --- | --- |
-| **1. Agree** | "The order shows as cancelled, the stock returns, and nobody can cancel someone else's order." |
-| **2. Build** | One small part at a time |
-| **3. Prove** | The tests pass, and the agent cancels a real test order and shows the result |
-| **4. Review** | Another agent, with no context, tries to cancel someone else's order |
-| **5. Merge** | It affects customers, so a person approves |
+The agent writes the code to cancel an order and tries to finish. The hook runs the tests, one fails, and the agent receives this in your place:
 
-When the same mistake shows up twice, it becomes an automatic check.
+```
+Not done yet (attempt 1 of 3). Fix the cause, not the check.
 
-**[See this task from start to finish](docs/en/walkthrough.md)**, with the real outputs and the two mistakes found along the way.
+not ok 3 - refuses an order already shipped
+    200 !== 409
+```
 
-## Who checks what
+It fixes the code and tries again. After three attempts it has to stop and tell you that the work is **not verified**.
 
-<img src="assets/verification-pyramid.en.svg" alt="The verification pyramid, from bottom to top: foundations, automated checks, runtime proof, independent review and human judgement" width="640">
+## Install
 
-Start at the bottom. If code can enforce a rule, do not leave it to the prompt or to whoever is reviewing.
+You need [Claude Code](https://code.claude.com/docs), Git and Node.js.
 
-## Start here
-
-**1. Install**, inside Claude Code:
+**1. Install the plugin**, inside Claude Code:
 
 ```
 /plugin marketplace add felipersas/proof-of-done
 /plugin install proof-of-done@proof-of-done
 ```
 
-**2. Prepare your project.** The agent shows what is already verified, what is missing, and sets up the rest with your approval:
+**2. Prepare your project.** Without this step, the hooks do nothing:
 
 ```
 /proof-of-done:setup-project
 ```
 
-**3. Work as usual.** On the next feature, the agent interviews you before building. To start it yourself, type `/proof-of-done:define-done`.
+The agent shows what your project already checks, and asks before changing anything. It adds:
+
+| File | What for |
+| --- | --- |
+| `CLAUDE.md` | A section that says when to use each skill. The rest of the file stays as it is |
+| `.claude/verify.json` | The commands that must pass before the agent finishes, such as `npm test` |
+| `.claude/settings.json` | Stops the agent from reading files with secrets, such as `.env` |
+
+**3. Work as usual.** Ask for a feature, and the agent should start with the interview. If it does not, type `/proof-of-done:define-done`.
+
+To turn the hooks off in a project, delete `.claude/verify.json` and open a new session.
 
 <details>
-<summary><b>Does the agent use the skills by itself?</b></summary>
+<summary><b>Does it work with Cursor, Codex or another agent?</b></summary>
 
-| Part | Runs when | Guaranteed? |
-| --- | --- | --- |
-| **Skills** | The agent sees that the task matches the description | No. It usually works, but it is the agent's decision |
-| **Instructions** (added by the setup) | Always read, and say when to use each skill | No, but they help a lot |
-| **Hooks** (turned on by the setup) | Before commands, after edits and before finishing | **Yes.** It does not depend on the agent |
-
-Without the setup, nothing stops the agent from saying "done" while the tests fail.
+The skills do: run `npx skills add felipersas/proof-of-done`. The hooks were made for Claude Code, so in other agents nothing blocks the end of a task.
 
 </details>
 
-[All twelve skills](skills/README.md) · Rather not install anything? Copy the [definition of done](templates/en/definition-of-done.md).
+<details>
+<summary><b>Does the agent use everything by itself?</b></summary>
+
+| Part | Runs when | Guaranteed? |
+| --- | --- | --- |
+| Skills | The agent sees that the task matches the description | No. It is the agent's decision |
+| Section in `CLAUDE.md` | Read in every session, and says when to use each skill | No, but it helps |
+| Hooks | Before commands, before and after edits, and before finishing | **Yes**, after the setup |
+
+</details>
+
+## The method
+
+Every task goes through five steps, and the plugin has a part for each one:
+
+<img src="assets/how-it-works.en.svg" alt="How it works: agree, build, prove, review and merge. If the proof or the review fails, the work goes back to build." width="840">
+
+| Step | What happens, for *"let customers cancel an order"* | What does it |
+| --- | --- | --- |
+| **1. Agree** | You approve a short list: the order shows as cancelled, the stock returns, nobody cancels someone else's order | `define-done` |
+| **2. Build** | The agent writes the tests and the code, and the hooks check them | `check-edit`, `proof-gate` |
+| **3. Prove** | The agent opens the application and cancels a test order | `prove-it` |
+| **4. Review** | Another agent, which did not see the first one work, tries to break it | `interrogate` |
+| **5. Merge** | You read what was verified and what was not, and decide | `finish-change` |
+
+Small changes skip most of this. When the same mistake shows up twice, `correct` turns it into an automatic check.
+
+**[See this task from start to finish](docs/en/walkthrough.md)**, with the real outputs and the two mistakes found along the way.
+
+The order of the checks follows a pyramid. What a machine can check comes first, and a person decides at the end:
+
+<img src="assets/verification-pyramid.en.svg" alt="The verification pyramid, from bottom to top: foundations, automated checks, runtime proof, independent review and human judgement" width="640">
+
+The pyramid adapts the one Lauren Tan presents in [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g). The other sources are in [Limits and sources](docs/en/12-limits-and-sources.md).
 
 ## Contents
+
+You do not need to read the guide to use the plugin. To understand the reasons behind it, start with the first two rows.
 
 | | Chapter | You will learn |
 | --- | --- | --- |
@@ -83,7 +122,7 @@ Without the setup, nothing stops the agent from saying "done" while the tests fa
 | | [Toolkit](docs/en/toolkit.md) | How to add complexity, import, dead code and mutation checks |
 | | 12. [Limits and sources](docs/en/12-limits-and-sources.md) | Where experts disagree |
 
-**To copy:** [skills](skills/README.md) · [templates](templates/en/) · [demo project](examples/demo-shop/README.md) · [Claude Code hooks](hooks/README.md) · [architecture rules](examples/architecture-rules/README.md) · [GitHub Actions](examples/github-actions/verify.yml)
+**To copy:** [templates](templates/en/) · [demo project](examples/demo-shop/README.md) · [architecture rules](examples/architecture-rules/README.md) · [GitHub Actions](examples/github-actions/verify.yml)
 
 ---
 

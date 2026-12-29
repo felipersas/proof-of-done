@@ -1,70 +1,109 @@
 # proof-of-done
 
-**Como confiar no trabalho de agentes de IA sem conferir tudo à mão.**
+**Um plugin para o Claude Code que faz o agente provar o trabalho antes de dizer "pronto".**
 
 [Read in English](README.md)
 
-Você pede algo a um agente, ele diz "pronto" e, quando você testa, falta alguma coisa.
+Você pede algo a um agente, ele diz "pronto" e, quando você testa, falta alguma coisa. Com este plugin, o agente combina com você o que é "pronto" antes de começar, e não consegue terminar enquanto as checagens do seu projeto falham.
 
-Este repositório tem um processo, hooks e skills que fazem o agente mostrar evidência antes de dizer "pronto", e que o seguram enquanto as checagens falham.
+É gratuito, de código aberto e serve para projetos em qualquer linguagem.
 
-## Como funciona
+## O que vem nele
 
-<img src="assets/how-it-works.pt-BR.svg" alt="Como funciona: combinar, construir, provar, revisar e fazer o merge. Se a prova ou a revisão falhar, o trabalho volta para a construção." width="840">
+| Parte | O que é | Exemplo |
+| --- | --- | --- |
+| [12 skills](skills/README.pt-BR.md) | Instruções que o agente segue em cada etapa da tarefa | `define-done` entrevista você antes de o código ser escrito |
+| [5 hooks](hooks/README.pt-BR.md) | Pequenos scripts que o Claude Code roda sozinho e que podem bloquear o agente | `proof-gate` roda os seus testes quando o agente tenta terminar |
+| [4 checagens opcionais](docs/pt-BR/toolkit.md) | Ferramentas conhecidas, já configuradas (só JavaScript e TypeScript) | Um limite para a complexidade de cada função |
+| [Guia e modelos](#conteúdo) | O método explicado, para quem quer se aprofundar ou prefere não instalar nada | Uma definição de pronto para copiar |
 
-Imagine este pedido: *"Deixe o cliente cancelar um pedido."*
+## Como é na prática
 
-| Passo | Na prática |
-| --- | --- |
-| **1. Combinar** | "O pedido aparece como cancelado, o estoque volta e ninguém cancela o pedido de outra pessoa." |
-| **2. Construir** | Uma parte pequena por vez |
-| **3. Provar** | Os testes passam, e o agente cancela um pedido de teste de verdade e mostra o resultado |
-| **4. Revisar** | Outro agente, sem contexto, tenta cancelar o pedido de outra pessoa |
-| **5. Merge** | Afeta clientes, então uma pessoa aprova |
+O agente escreve o código para cancelar um pedido e tenta terminar. O hook roda os testes, um falha, e quem recebe isto é o agente, não você:
 
-Quando o mesmo erro aparece duas vezes, ele vira uma checagem automática.
+```
+Not done yet (attempt 1 of 3). Fix the cause, not the check.
 
-**[Veja essa tarefa do começo ao fim](docs/pt-BR/walkthrough.md)**, com as saídas reais e os dois erros encontrados no caminho.
+not ok 3 - refuses an order already shipped
+    200 !== 409
+```
 
-## Quem verifica o quê
+Ele corrige o código e tenta de novo. Depois de três tentativas, precisa parar e avisar você de que o trabalho **não foi verificado**.
 
-<img src="assets/verification-pyramid.pt-BR.svg" alt="A pirâmide de verificação, de baixo para cima: fundação, checagens automáticas, prova em execução, revisão independente e julgamento humano" width="640">
+## Instalar
 
-Comece pela base. Se o código consegue garantir uma regra, não deixe isso para o prompt nem para quem revisa.
+Você precisa do [Claude Code](https://code.claude.com/docs), do Git e do Node.js.
 
-## Comece aqui
-
-**1. Instale**, dentro do Claude Code:
+**1. Instale o plugin**, dentro do Claude Code:
 
 ```
 /plugin marketplace add felipersas/proof-of-done
 /plugin install proof-of-done@proof-of-done
 ```
 
-**2. Prepare o seu projeto.** O agente mostra o que já é verificado, o que falta, e configura o resto com a sua aprovação:
+**2. Prepare o seu projeto.** Sem este passo, os hooks não fazem nada:
 
 ```
 /proof-of-done:setup-project
 ```
 
-**3. Trabalhe normalmente.** Na próxima funcionalidade, o agente entrevista você antes de construir. Para começar por conta própria, digite `/proof-of-done:define-done`.
+O agente mostra o que o seu projeto já verifica e pergunta antes de mudar qualquer coisa. Ele acrescenta:
+
+| Arquivo | Para quê |
+| --- | --- |
+| `CLAUDE.md` | Uma seção que diz quando usar cada skill. O resto do arquivo fica como está |
+| `.claude/verify.json` | Os comandos que precisam passar antes de o agente terminar, como `npm test` |
+| `.claude/settings.json` | Impede o agente de ler arquivos com segredos, como o `.env` |
+
+**3. Trabalhe normalmente.** Peça uma funcionalidade, e o agente deve começar pela entrevista. Se não começar, digite `/proof-of-done:define-done`.
+
+Para desligar os hooks em um projeto, apague o `.claude/verify.json` e abra uma sessão nova.
 
 <details>
-<summary><b>O agente usa as skills sozinho?</b></summary>
+<summary><b>Funciona com Cursor, Codex ou outro agente?</b></summary>
 
-| Parte | Quando entra em ação | É garantido? |
-| --- | --- | --- |
-| **Skills** | O agente percebe que a tarefa combina com a descrição | Não. Costuma funcionar, mas a decisão é do agente |
-| **Instruções** (criadas pelo setup) | São sempre lidas e dizem quando usar cada skill | Não, mas ajudam bastante |
-| **Hooks** (ligados pelo setup) | Antes de comandos, depois de edições e antes de terminar | **Sim.** Não depende do agente |
-
-Sem o setup, nada impede o agente de dizer "pronto" com os testes falhando.
+As skills, sim: rode `npx skills add felipersas/proof-of-done`. Os hooks foram feitos para o Claude Code, então em outros agentes nada bloqueia o fim de uma tarefa.
 
 </details>
 
-[As doze skills](skills/README.pt-BR.md) · Prefere não instalar nada? Copie a [definição de pronto](templates/pt-BR/definition-of-done.md).
+<details>
+<summary><b>O agente usa tudo sozinho?</b></summary>
+
+| Parte | Quando entra em ação | É garantido? |
+| --- | --- | --- |
+| Skills | O agente percebe que a tarefa combina com a descrição | Não. A decisão é do agente |
+| Seção no `CLAUDE.md` | É lida em toda sessão e diz quando usar cada skill | Não, mas ajuda |
+| Hooks | Antes de comandos, antes e depois de edições e antes de terminar | **Sim**, depois do setup |
+
+</details>
+
+## O método
+
+Toda tarefa passa por cinco passos, e o plugin tem uma peça para cada um:
+
+<img src="assets/how-it-works.pt-BR.svg" alt="Como funciona: combinar, construir, provar, revisar e fazer o merge. Se a prova ou a revisão falhar, o trabalho volta para a construção." width="840">
+
+| Passo | O que acontece, em *"deixe o cliente cancelar um pedido"* | Quem faz |
+| --- | --- | --- |
+| **1. Combinar** | Você aprova uma lista curta: o pedido aparece como cancelado, o estoque volta, ninguém cancela o pedido de outra pessoa | `define-done` |
+| **2. Construir** | O agente escreve os testes e o código, e os hooks conferem | `check-edit`, `proof-gate` |
+| **3. Provar** | O agente abre a aplicação e cancela um pedido de teste | `prove-it` |
+| **4. Revisar** | Outro agente, que não viu o primeiro trabalhar, tenta quebrar | `interrogate` |
+| **5. Merge** | Você lê o que foi e o que não foi verificado, e decide | `finish-change` |
+
+Mudanças pequenas pulam a maior parte disso. Quando o mesmo erro aparece duas vezes, a `correct` o transforma em uma checagem automática.
+
+**[Veja essa tarefa do começo ao fim](docs/pt-BR/walkthrough.md)**, com as saídas reais e os dois erros encontrados no caminho.
+
+A ordem das checagens segue uma pirâmide. O que uma máquina consegue conferir vem primeiro, e uma pessoa decide no final:
+
+<img src="assets/verification-pyramid.pt-BR.svg" alt="A pirâmide de verificação, de baixo para cima: fundação, checagens automáticas, prova em execução, revisão independente e julgamento humano" width="640">
+
+A pirâmide adapta a que Lauren Tan apresenta em [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g). As outras fontes estão em [Limites e fontes](docs/pt-BR/12-limits-and-sources.md).
 
 ## Conteúdo
+
+Você não precisa ler o guia para usar o plugin. Para entender o porquê de cada parte, comece pelas duas primeiras linhas.
 
 | | Capítulo | O que você vai aprender |
 | --- | --- | --- |
@@ -83,7 +122,7 @@ Sem o setup, nada impede o agente de dizer "pronto" com os testes falhando.
 | | [Toolkit](docs/pt-BR/toolkit.md) | Como adicionar checagens de complexidade, imports, código morto e mutação |
 | | 12. [Limites e fontes](docs/pt-BR/12-limits-and-sources.md) | Onde os especialistas discordam |
 
-**Para copiar:** [skills](skills/README.pt-BR.md) · [modelos](templates/pt-BR/) · [projeto de demonstração](examples/demo-shop/README.pt-BR.md) · [hooks do Claude Code](hooks/README.pt-BR.md) · [regras de arquitetura](examples/architecture-rules/README.pt-BR.md) · [GitHub Actions](examples/github-actions/verify.yml)
+**Para copiar:** [modelos](templates/pt-BR/) · [projeto de demonstração](examples/demo-shop/README.pt-BR.md) · [regras de arquitetura](examples/architecture-rules/README.pt-BR.md) · [GitHub Actions](examples/github-actions/verify.yml)
 
 ---
 
