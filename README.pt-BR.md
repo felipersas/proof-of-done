@@ -12,7 +12,7 @@ Você pede algo a um agente, ele diz "pronto" e, quando você testa, falta algum
 
 | Parte | O que é | Exemplo |
 | --- | --- | --- |
-| [12 skills](skills/README.pt-BR.md) | Instruções que o agente segue em cada etapa da tarefa | `define-done` entrevista você antes de o código ser escrito |
+| [14 skills](skills/README.pt-BR.md) | Instruções que o agente segue em cada etapa da tarefa | `define-done` entrevista você antes de o código ser escrito |
 | [5 hooks](hooks/README.pt-BR.md) | Pequenos scripts que o Claude Code roda sozinho e que podem bloquear o agente | `proof-gate` roda os seus testes quando o agente tenta terminar |
 | [7 checagens opcionais](docs/pt-BR/toolkit.md) | Ferramentas conhecidas, já configuradas (só JavaScript e TypeScript) | Um limite para a complexidade de cada função |
 | [Guia e modelos](#conteúdo) | O método explicado, para quem quer se aprofundar ou prefere não instalar nada | Uma definição de pronto para copiar |

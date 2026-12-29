@@ -25,6 +25,10 @@ Start with two or three rules. More can come later.
 2. A lint rule for imports, for feedback on each edit.
 3. An architecture test, for questions about the whole project: cycles, files outside every layer, routes without access control.
 
+For access control, list every entry point. Each one declares its protection, or is named in a public list together with what protects it instead. A new one that does neither fails.
+
+A test that finds nothing also passes. Assert that it found the files or routes it was meant to check.
+
 The error message must say **what to use instead**, with the path.
 
 Watch for ways around the rule: aliases, re-exports, dynamic `import()`, `require`, and a new folder outside the map. In ESLint, two blocks that set the same rule for a file do not add up: the last one wins.
@@ -33,7 +37,7 @@ In JavaScript and TypeScript, `add-checks` installs and configures the tool for 
 
 ## 4. Deal with what already breaks it
 
-Few violations: fix them. Many: record them in a baseline that can only shrink. New violations fail from the first day.
+Open a sample first: a rule that flags correct code gets fixed before anything is recorded. Few violations: fix them. Many: record them in a baseline that can only shrink. New violations fail from the first day.
 
 ## 5. Prove it
 

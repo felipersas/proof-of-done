@@ -11,6 +11,8 @@ Collect the evidence that the change is finished, and say what was not verified.
 
 Run the project's full verification **after the last edit** and read the output. A skipped test did not pass. A command that ran nothing did not pass.
 
+If something fails and you believe it was already failing, run the same command on the base branch in a temporary worktree. Until then, it is yours.
+
 ## 2. The list
 
 Open the definition of done and give each item a result: **verified** (with evidence), **failed**, or **not verified** (with the reason). If there is no list, compare with the original request, item by item.
