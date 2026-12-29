@@ -62,6 +62,8 @@ flowchart LR
 
 Protect the ratchet itself: if the count suddenly drops to zero, the check probably broke.
 
+Before recording a baseline, open a sample of the violations: freezing a false positive teaches people to ignore the rule. Later, lower the number in the same commit that fixes the code, and write down why what is left stayed.
+
 ## Guardrails at the moment of action
 
 | Moment | What to do | Example |

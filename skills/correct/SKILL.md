@@ -21,7 +21,7 @@ If it is neither, fix it and stop here.
 4. **Behaviour test**: fails if the behaviour breaks.
 5. **Instructions**: only for what needs judgement.
 
-If the bad pattern is already common, use a baseline that can only shrink.
+If the bad pattern is already common, open a few cases to be sure the rule is right, then use a baseline that can only shrink. `pay-debt` lowers it later.
 
 ## 3. Prove that it catches the mistake
 

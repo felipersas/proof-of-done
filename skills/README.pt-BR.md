@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Doze skills curtas que servem para qualquer projeto. Elas estão escritas em inglês, mas o agente responde no seu idioma.
+Quatorze skills curtas que servem para qualquer projeto. Elas estão escritas em inglês, mas o agente responde no seu idioma.
 
 | Quando | Skill | O que faz |
 | --- | --- | --- |
@@ -14,10 +14,12 @@ Doze skills curtas que servem para qualquer projeto. Elas estão escritas em ing
 | **Durante** | [fix-bug](fix-bug/SKILL.md) | Reproduz o bug antes de corrigir |
 | | [review-tests](review-tests/SKILL.md) | Confere se os testes perceberiam um erro |
 | | [prove-it](prove-it/SKILL.md) | Roda a aplicação e guarda a evidência |
-| **Antes do merge** | [blast-radius](blast-radius/SKILL.md) | Acha o que pode quebrar fora da mudança |
+| **Antes do merge** | [sync-branch](sync-branch/SKILL.md) | Atualiza uma branch que ficou para trás sem perder nenhum dos lados |
+| | [blast-radius](blast-radius/SKILL.md) | Acha o que pode quebrar fora da mudança |
 | | [interrogate](interrogate/SKILL.md) | Tenta quebrar a mudança e só aceita achado provado |
 | | [finish-change](finish-change/SKILL.md) | Diz o que foi verificado e o que falta |
 | **Depois** | [correct](correct/SKILL.md) | Transforma uma correção repetida em checagem |
+| | [pay-debt](pay-debt/SKILL.md) | Reduz o que um baseline vinha segurando |
 
 ## Instalar
 

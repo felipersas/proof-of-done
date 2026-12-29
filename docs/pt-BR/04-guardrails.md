@@ -62,6 +62,8 @@ flowchart LR
 
 Proteja a própria catraca: se a contagem cair de repente para zero, provavelmente a checagem quebrou.
 
+Antes de registrar um baseline, abra uma amostra das violações: congelar um falso positivo ensina as pessoas a ignorar a regra. Depois, baixe o número no mesmo commit que corrige o código, e anote por que o resto ficou.
+
 ## Travas no momento da ação
 
 | Momento | O que fazer | Exemplo |

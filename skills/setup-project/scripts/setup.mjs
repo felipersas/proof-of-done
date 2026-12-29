@@ -124,6 +124,8 @@ const GUIDE = `${START}
 | Behaviour that someone can see or use changed | \`prove-it\` |
 | Money, permissions, personal data or messages | \`interrogate\`, before merging |
 | The same correction for the second time | \`correct\` |
+| A branch that fell behind its base | \`sync-branch\` |
+| Lowering a baseline or old debt | \`pay-debt\` |
 | Before saying that something is finished | \`finish-change\` |
 
 - Small changes that are easy to undo go straight to building.

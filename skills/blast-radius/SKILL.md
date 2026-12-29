@@ -17,7 +17,7 @@ Spend your time on that fact.
 
 ## 2. Look where search stops
 
-- **Contracts**: who consumes this API, event or file outside this repository?
+- **Contracts**: who consumes this API, event or file outside this repository? If the contract is generated, generate it before and after and compare the two.
 - **Work in progress**: messages already in the queue will meet the new code.
 - **Stored data**: old rows, saved JSON and caches that the new code will read.
 - **Dynamic use**: names built from text, late imports, dependency injection.

@@ -2,7 +2,7 @@
 
 [Português](README.pt-BR.md)
 
-Twelve short skills that work in any project. They are written in English, but the agent answers in your language.
+Fourteen short skills that work in any project. They are written in English, but the agent answers in your language.
 
 | When | Skill | What it does |
 | --- | --- | --- |
@@ -14,10 +14,12 @@ Twelve short skills that work in any project. They are written in English, but t
 | **During** | [fix-bug](fix-bug/SKILL.md) | Reproduces a bug before fixing it |
 | | [review-tests](review-tests/SKILL.md) | Checks whether the tests would notice a mistake |
 | | [prove-it](prove-it/SKILL.md) | Runs the application and saves the evidence |
-| **Before merging** | [blast-radius](blast-radius/SKILL.md) | Finds what can break outside the change |
+| **Before merging** | [sync-branch](sync-branch/SKILL.md) | Updates a branch that fell behind, keeping both sides |
+| | [blast-radius](blast-radius/SKILL.md) | Finds what can break outside the change |
 | | [interrogate](interrogate/SKILL.md) | Tries to break the change, accepting only proven findings |
 | | [finish-change](finish-change/SKILL.md) | Says what is verified and what is missing |
 | **After** | [correct](correct/SKILL.md) | Turns a repeated correction into a check |
+| | [pay-debt](pay-debt/SKILL.md) | Lowers what a baseline has been holding back |
 
 ## Install
 

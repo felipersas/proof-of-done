@@ -12,7 +12,7 @@ It is free, open source, and works in projects of any language.
 
 | Part | What it is | Example |
 | --- | --- | --- |
-| [12 skills](skills/README.md) | Instructions that the agent follows at each stage of a task | `define-done` interviews you before the code is written |
+| [14 skills](skills/README.md) | Instructions that the agent follows at each stage of a task | `define-done` interviews you before the code is written |
 | [5 hooks](hooks/README.md) | Small scripts that Claude Code runs by itself, and that can block the agent | `proof-gate` runs your tests when the agent tries to finish |
 | [7 optional checks](docs/en/toolkit.md) | Known tools, configured for you (JavaScript and TypeScript only) | A limit on how complex a function can be |
 | [Guide and templates](#contents) | The method explained, for those who want to go deeper or not install anything | A definition of done to copy |

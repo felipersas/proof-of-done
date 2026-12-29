@@ -37,6 +37,8 @@ If there is no tool yet, `add-checks` can set it up for the critical files.
 
 Never lower the required score, and never weaken the code to make a test pass.
 
+A score describes the code it ran on: after a merge or a large change, it is stale. An interrupted run may leave copies of the project behind (Stryker uses `.stryker-tmp/`). Delete them, and keep the test runner from reading that folder.
+
 ## Report
 
 | Test | Fails when the behaviour breaks? | Survives an internal change? | Action |
