@@ -23,7 +23,8 @@ Keep this file short. Include only what cannot be seen in the code. If a rule ca
 
 ## Finishing a task
 
-- Run the full check after your last edit.
+- Run the full check after your last edit. Earlier evidence no longer counts.
+- If the same check fails three times, stop and explain. The plan may be wrong.
 - Show evidence for each item in the done list.
 - Say clearly what was **not verified**, and why.
 

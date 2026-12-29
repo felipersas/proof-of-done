@@ -65,10 +65,11 @@ pairs.push(
 )
 
 const same = (a, b) => readFileSync(path.join(root, a), "utf8") === readFileSync(path.join(root, b), "utf8")
-const example = "examples/claude-code/.claude"
-const assets = "skills/setup-project/assets"
-for (const file of ["settings.json", ...readdirSync(path.join(root, example, "hooks")).map((hook) => `hooks/${hook}`)]) {
-  if (!same(`${example}/${file}`, `${assets}/${file}`)) problems.push(`${assets}/${file}: different from ${example}/${file}. Copy the example over it.`)
+const copies = "skills/setup-project/assets/hooks"
+for (const hook of readdirSync(path.join(root, "hooks")).filter((file) => /^(?!.*\.test\.).*\.mjs$/.test(file))) {
+  if (!existsSync(path.join(root, copies, hook)) || !same(`hooks/${hook}`, `${copies}/${hook}`)) {
+    problems.push(`${copies}/${hook}: different from hooks/${hook}. Copy the original over it.`)
+  }
 }
 
 const skillsDir = path.join(root, "skills")

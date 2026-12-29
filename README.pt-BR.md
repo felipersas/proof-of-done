@@ -56,13 +56,13 @@ Comece pela base. O que o código consegue garantir não deve depender de um lem
 | --- | --- | --- |
 | **Skills** | O agente percebe que a tarefa combina com a descrição | Não. Costuma funcionar, mas a decisão é do agente |
 | **Instruções** (criadas pelo setup) | São sempre lidas e dizem quando usar cada skill | Não, mas ajudam bastante |
-| **Hooks** (criados pelo setup) | Antes de comandos, depois de edições e antes de terminar | **Sim.** Não depende do agente |
+| **Hooks** (ligados pelo setup) | Antes de comandos, depois de edições e antes de terminar | **Sim.** Não depende do agente |
 
 Por isso instalar não basta: sem o setup, nada impede o agente de dizer "pronto" com os testes falhando.
 
 </details>
 
-[As dez skills](skills/README.pt-BR.md) · Prefere não instalar nada? Copie a [definição de pronto](templates/pt-BR/definition-of-done.md).
+[As onze skills](skills/README.pt-BR.md) · Prefere não instalar nada? Copie a [definição de pronto](templates/pt-BR/definition-of-done.md).
 
 ## Conteúdo
 
@@ -82,7 +82,7 @@ Por isso instalar não basta: sem o setup, nada impede o agente de dizer "pronto
 | | 11. [Plano de adoção](docs/pt-BR/11-adoption.md) | O que fazer no primeiro mês |
 | | 12. [Limites e fontes](docs/pt-BR/12-limits-and-sources.md) | Onde os especialistas discordam |
 
-**Para copiar:** [skills](skills/README.pt-BR.md) · [modelos](templates/pt-BR/) · [projeto de demonstração](examples/demo-shop/README.pt-BR.md) · [hooks do Claude Code](examples/claude-code/README.pt-BR.md) · [regras de arquitetura](examples/architecture-rules/README.pt-BR.md) · [GitHub Actions](examples/github-actions/verify.yml)
+**Para copiar:** [skills](skills/README.pt-BR.md) · [modelos](templates/pt-BR/) · [projeto de demonstração](examples/demo-shop/README.pt-BR.md) · [hooks do Claude Code](hooks/README.pt-BR.md) · [regras de arquitetura](examples/architecture-rules/README.pt-BR.md) · [GitHub Actions](examples/github-actions/verify.yml)
 
 ---
 

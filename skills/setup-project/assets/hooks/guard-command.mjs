@@ -2,7 +2,10 @@
  * PreToolUse (Bash): blocks commands that are hard to undo or that skip the checks.
  * This is fast feedback, not a security boundary: a script can hide a command from it.
  */
-import { readFileSync } from "node:fs"
+import { askPerson, block, config, input, stopIfDuplicated } from "./lib.mjs"
+
+stopIfDuplicated("guard-command.mjs")
+if (!config) process.exit(0)
 
 const RULES = [
   {
@@ -27,22 +30,27 @@ const RULES = [
   },
 ]
 
-/** Quoted text is removed so that a commit message mentioning a command is not blocked. */
+const CHECK_FILES = /\.claude\/(verify\.json|settings(\.local)?\.json|hooks\b)/
+const WRITES = />|\b(rm|mv|cp|tee|truncate|ln|dd|python3?)\b|\bsed\b.*\s-i|\bperl\b.*\s-\w*i|\bnode\s+(-e|--eval)\b|\bgit\s+(checkout|restore|rm)\b/
+
+/** Quoted sentences are removed, so that a commit message is not read as a command. Quoted words stay. */
 function segments(command) {
   return command
-    .replace(/'[^']*'|"(?:\\.|[^"\\])*"/g, '""')
+    .replace(/'([^']*)'|"((?:\\.|[^"\\])*)"/g, (_, single, double) => (/[\s;|&]/.test(single ?? double) ? '""' : (single ?? double)))
     .split(/&&|\|\||[;|\n&]/)
-    .map((segment) => segment.trim())
+    .map((segment) => segment.trim().replace(/\s+/g, " ").replace(/^git( -C \S+| -c \S+)+/, "git"))
     .filter(Boolean)
 }
 
-const input = JSON.parse(readFileSync(0, "utf8"))
 const command = input.tool_input?.command ?? ""
+const custom = (config.block ?? []).map(({ contains, message }) => ({ contains: contains.replace(/\s+/g, " "), message }))
 
 for (const segment of segments(command)) {
-  const rule = RULES.find(({ test }) => test.test(segment))
-  if (rule) {
-    process.stderr.write(`Blocked: ${segment}\n${rule.message}\n`)
-    process.exit(2)
-  }
+  const rule = RULES.find(({ test }) => test.test(segment)) ?? custom.find(({ contains }) => segment.includes(contains))
+  if (rule) block(`Blocked: ${segment}\n${rule.message ?? "This project does not allow this command."}`)
+}
+
+const visible = command.replace(/\d?>\s*\/dev\/null|\d>&\d/g, "")
+if (CHECK_FILES.test(visible) && WRITES.test(visible)) {
+  askPerson("This command may change the files that check this work. Approve only if you want to change the checks.")
 }

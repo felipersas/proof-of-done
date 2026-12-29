@@ -43,7 +43,7 @@ Um revisor com uma pergunta clara vale mais que cinco genéricos.
 | **Entrada** | Vazia, enorme, malformada, em outro fuso horário? |
 | **Dependências** | E se o serviço externo estiver lento ou devolver erro? |
 
-Use o [roteiro do revisor](../../templates/pt-BR/reviewer-brief.md).
+Use o [roteiro do revisor](../../templates/pt-BR/reviewer-brief.md). O plugin também traz um [revisor pronto](../../agents/reviewer.md), sem ferramentas de edição e que trabalha em uma cópia temporária.
 
 ## Padrões com mais de um agente
 

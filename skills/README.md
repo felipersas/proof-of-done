@@ -2,7 +2,7 @@
 
 [Português](README.pt-BR.md)
 
-Ten short skills that work in any project. They are written in English, but the agent answers in your language.
+Eleven short skills that work in any project. They are written in English, but the agent answers in your language.
 
 | When | Skill | What it does |
 | --- | --- | --- |
@@ -10,7 +10,8 @@ Ten short skills that work in any project. They are written in English, but the 
 | **Before** | [define-done](define-done/SKILL.md) | Interviews you and writes the definition of done |
 | | [guard-architecture](guard-architecture/SKILL.md) | Decides who can import what, and makes it fail |
 | | [statechart](statechart/SKILL.md) | Draws and tests everything a status can do |
-| **During** | [review-tests](review-tests/SKILL.md) | Checks whether the tests would notice a mistake |
+| **During** | [fix-bug](fix-bug/SKILL.md) | Reproduces a bug before fixing it |
+| | [review-tests](review-tests/SKILL.md) | Checks whether the tests would notice a mistake |
 | | [prove-it](prove-it/SKILL.md) | Runs the application and saves the evidence |
 | **Before merging** | [blast-radius](blast-radius/SKILL.md) | Finds what can break outside the change |
 | | [interrogate](interrogate/SKILL.md) | Tries to break the change, accepting only proven findings |
@@ -56,6 +57,10 @@ flowchart LR
     F ~~~ space[" "]
     style space fill:none,stroke:none
 ```
+
+## Does it choose the right one?
+
+The [evals](../evals/README.md) measure whether the agent starts the right skill from an ordinary request.
 
 ## Credits
 

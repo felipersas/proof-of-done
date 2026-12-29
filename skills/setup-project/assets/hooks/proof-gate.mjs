@@ -3,73 +3,73 @@
  * After maxAttempts it lets the agent stop, and tells the person that the work is NOT VERIFIED.
  */
 import { spawnSync } from "node:child_process"
-import { createHash } from "node:crypto"
-import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs"
-import { tmpdir } from "node:os"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
+import { block, config, fingerprint, git, input, problem, root, saveState, state, stopIfDuplicated, tellPerson } from "./lib.mjs"
 
-const input = JSON.parse(readFileSync(0, "utf8"))
-const root = process.env.CLAUDE_PROJECT_DIR ?? input.cwd ?? process.cwd()
+stopIfDuplicated("proof-gate.mjs")
+const wasConfigured = state.start !== undefined || state.passed !== undefined
+if (!config && !wasConfigured) process.exit(0)
 
-function git(...args) {
-  return spawnSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).stdout ?? ""
-}
+const CHECKERS =
+  /^\.claude\/(verify\.json|settings(\.local)?\.json|hooks\/)|^\.github\/workflows\/|^\.husky\/|(^|\/)(eslint\.config\.|\.eslintrc|tsconfig[^/]*\.json$|(vitest|jest|playwright)\.config\.|pytest\.ini$|architecture\.json$|\.dependency-cruiser|\.importlinter$)/
+const TESTS = /(^|\/)(tests?|__tests__|spec)\/|\.(test|spec)\.\w+$|_test\.\w+$|(^|\/)test_[^/]+$/
 
-/** Changes whenever the commit, a tracked file or an untracked file changes, or the checks themselves do. */
-function fingerprint(configText) {
-  const hash = createHash("sha256").update(configText).update(git("rev-parse", "HEAD")).update(git("diff", "HEAD", "--binary"))
-  for (const file of git("ls-files", "--others", "--exclude-standard", "-z").split("\0").filter(Boolean)) {
-    const full = path.join(root, file)
-    hash.update(file)
-    if (existsSync(full) && statSync(full).isFile()) hash.update(readFileSync(full))
+/** What this session changed or removed among the things that check the work. New files do not count. */
+function weakened() {
+  const base = state.base
+  if (!base || git("cat-file", "-e", base) === null) return []
+  const lines = (text) => (text ?? "").split("\n").filter(Boolean)
+  const status = lines(git("diff", "--no-renames", "--name-status", base)).map((line) => line.split("\t"))
+  const removed = new Map(lines(git("diff", "--no-renames", "--numstat", base)).map((line) => line.split("\t")).map(([, minus, file]) => [file, Number(minus)]))
+  const found = status
+    .filter(([kind, file]) => kind !== "A" && (CHECKERS.test(file) || (TESTS.test(file) && (kind === "D" || removed.get(file) > 0))))
+    .map(([kind, file]) => `${file} ${kind === "D" ? "(deleted)" : "(changed)"}`)
+
+  const scripts = (text) => {
+    try {
+      return JSON.stringify(JSON.parse(text).scripts ?? {})
+    } catch {
+      return null
+    }
   }
-  return hash.digest("hex")
+  const before = git("show", `${base}:package.json`)
+  const file = path.join(root, "package.json")
+  if (before && existsSync(file) && scripts(before) !== scripts(readFileSync(file, "utf8"))) found.push("package.json (scripts changed)")
+  return found
 }
 
-function block(message) {
-  process.stderr.write(`${message}\n`)
-  process.exit(2)
-}
+const current = fingerprint()
+if (current && !state.attempts && (current === state.start || current === state.passed)) process.exit(0)
 
-const configPath = path.join(root, ".claude/verify.json")
-const configText = existsSync(configPath) ? readFileSync(configPath, "utf8") : "{}"
-const { onStop = [], maxAttempts = 3 } = JSON.parse(configText)
-
-const session = createHash("sha256").update(`${root}:${input.session_id}`).digest("hex").slice(0, 16)
-const statePath = path.join(tmpdir(), `proof-gate-${session}.json`)
-const state = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : {}
-
-const current = fingerprint(configText)
-if (onStop.length > 0 && state.passed === current) process.exit(0)
-
+const { onStop = [], maxAttempts = 3 } = config ?? {}
 const failures = []
-if (onStop.length === 0) failures.push("No checks are configured in .claude/verify.json, so nothing was verified.")
+if (problem === "missing") failures.push("[setup] .claude/verify.json was removed during this session. Restore it.")
+else if (problem === "invalid") failures.push("[setup] .claude/verify.json is not valid JSON.")
+else if (onStop.length === 0) failures.push("[setup] No checks are configured in .claude/verify.json, so nothing was verified.")
 
 for (const { name, command, timeoutSeconds = 120 } of onStop) {
   const [program, ...args] = command
-  const result = spawnSync(program, args, {
-    cwd: root,
-    encoding: "utf8",
-    timeout: timeoutSeconds * 1000,
-    maxBuffer: 64 * 1024 * 1024,
-  })
+  const result = spawnSync(program, args, { cwd: root, encoding: "utf8", timeout: timeoutSeconds * 1000, maxBuffer: 64 * 1024 * 1024 })
   if (result.status === 0) continue
   const reason = result.error?.code === "ETIMEDOUT" ? `timed out after ${timeoutSeconds}s` : (result.error?.message ?? "failed")
   failures.push(`[${name}] ${reason}\n${`${result.stdout ?? ""}${result.stderr ?? ""}`.slice(-3000)}`)
 }
 
 if (failures.length === 0) {
-  writeFileSync(statePath, JSON.stringify({ passed: fingerprint(configText) }))
+  const changes = weakened()
+  const warning = changes.join(", ")
+  const isNew = warning !== "" && warning !== state.warned
+  saveState({ passed: fingerprint(), attempts: 0, warned: warning })
+  if (isNew) tellPerson(`Checks passed, but this session changed what does the checking. Review: ${warning}`)
   process.exit(0)
 }
 
 const attempts = (input.stop_hook_active ? (state.attempts ?? 0) : 0) + 1
-writeFileSync(statePath, JSON.stringify({ attempts }))
+saveState({ attempts })
 
 if (attempts > maxAttempts) {
-  const names = failures.map((failure) => failure.split("\n")[0]).join("; ")
-  process.stdout.write(JSON.stringify({ systemMessage: `NOT VERIFIED after ${maxAttempts} attempts: ${names}` }))
-  process.exit(0)
+  tellPerson(`NOT VERIFIED after ${maxAttempts} attempts: ${failures.map((failure) => failure.split("\n")[0]).join("; ")}`)
 }
 
 block(

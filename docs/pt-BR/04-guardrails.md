@@ -67,16 +67,24 @@ Proteja a própria catraca: se a contagem cair de repente para zero, provavelmen
 | Momento | O que fazer | Exemplo |
 | --- | --- | --- |
 | **Antes de um comando** | Bloquear o que não dá para desfazer | Force push, apagar dados, pular hooks |
+| **Antes de uma edição** | Perguntar a uma pessoa antes de mudar o que verifica o trabalho | Configuração dos hooks, CI |
 | **Depois de uma edição** | Dar retorno rápido sobre um arquivo | Lint ou formatação do arquivo editado |
 | **Antes de terminar** | Recusar "pronto" enquanto as checagens falham | Tipos, lint e testes relacionados |
 | **No pull request** | Rodar as mesmas checagens para todos | CI |
 
-[`examples/claude-code`](../../examples/claude-code/README.pt-BR.md) implementa os três primeiros, e [`examples/github-actions`](../../examples/github-actions/verify.yml), o último.
+[`hooks`](../../hooks/README.pt-BR.md) implementa os quatro primeiros, e [`examples/github-actions`](../../examples/github-actions/verify.yml), o último.
 
 Dois detalhes que costumam dar errado nos hooks do Claude Code:
 
 - **O código de saída 2 bloqueia; o 1, não.** A maioria das ferramentas sai com 1 quando falha, então um hook que só repassa esse código deixa o agente seguir. Veja a [referência de hooks](https://code.claude.com/docs/en/hooks).
 - **Um hook de parada precisa de limite.** Se a condição nunca puder ser atendida, o agente continua tentando. Depois do limite, deixe parar, mas informe com clareza que o trabalho está **não verificado**.
+
+## Não deixe o agente enfraquecer as próprias checagens
+
+O jeito mais fácil de fazer um teste passar é mudar o teste. Em geral ninguém quis trapacear; era só o caminho mais curto.
+
+- **Configuração das checagens:** exija a aprovação de uma pessoa.
+- **Testes existentes, CI e lint:** mudar costuma ser legítimo, então não bloqueie. **Avise a pessoa**, para que a mudança seja revisada de propósito.
 
 ## Hooks não são uma barreira de segurança
 

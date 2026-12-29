@@ -44,7 +44,7 @@ flowchart LR
 - [ ] Protect the main branch
 - [ ] Block irreversible commands and access to secrets
 - [ ] Forbid the most dangerous import ([chapter 5](05-architecture-rules.md))
-- [ ] Refuse "done" while checks fail ([example](../../examples/claude-code/))
+- [ ] Refuse "done" while checks fail ([example](../../hooks/README.md))
 
 </details>
 

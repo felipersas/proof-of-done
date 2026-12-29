@@ -72,9 +72,32 @@ describe("apply", () => {
     assert.equal(existsSync(path.join(root, ".claude")), false)
   })
 
-  it("standard installs hooks that really block", () => {
+  it("standard uses the hooks of the plugin, without copying them", () => {
     files(node({ test: "exit 1" }))
-    assert.equal(run("apply", "--level", "standard", "--write").status, 0)
+    run("apply", "--level", "standard", "--write")
+    assert.equal(existsSync(path.join(root, ".claude/hooks")), false)
+    assert.equal(json(".claude/settings.json").hooks, undefined)
+    const gate = spawnSync("node", [path.join(path.dirname(script), "../../../hooks/proof-gate.mjs")], {
+      encoding: "utf8",
+      env: { ...process.env, CLAUDE_PROJECT_DIR: root, CLAUDE_PLUGIN_ROOT: "/plugin" },
+      input: JSON.stringify({ session_id: `${root}-plugin`, cwd: root }),
+    })
+    assert.equal(gate.status, 2)
+  })
+
+  it("updates its own section and keeps the text around it", () => {
+    files({ ...node({ test: "x" }), "CLAUDE.md": "Before\n\n<!-- proof-of-done:start -->\nold\n<!-- proof-of-done:end -->\n\nAfter\n" })
+    run("apply", "--level", "light", "--write")
+    const text = read("CLAUDE.md")
+    assert.match(text, /^Before\n\n<!-- proof-of-done:start -->/)
+    assert.match(text, /fix-bug/)
+    assert.doesNotMatch(text, /\nold\n/)
+    assert.match(text, /<!-- proof-of-done:end -->\n\nAfter\n$/)
+  })
+
+  it("copied hooks really block", () => {
+    files(node({ test: "exit 1" }))
+    assert.equal(run("apply", "--level", "standard", "--copy-hooks", "--write").status, 0)
     const gate = spawnSync("node", [path.join(root, ".claude/hooks/proof-gate.mjs")], {
       encoding: "utf8",
       env: { ...process.env, CLAUDE_PROJECT_DIR: root },
@@ -91,7 +114,7 @@ describe("apply", () => {
       "CLAUDE.md": "# My project\n\nMy rule.\n",
       ".claude/settings.json": { model: "opus", permissions: { allow: ["Bash(npm test)"], deny: ["Read(./private/**)"] }, hooks: { Stop: [mine] } },
     })
-    run("apply", "--level", "standard", "--write")
+    run("apply", "--level", "standard", "--copy-hooks", "--write")
     const settings = json(".claude/settings.json")
     assert.equal(settings.model, "opus")
     assert.deepEqual(settings.permissions.allow, ["Bash(npm test)"])

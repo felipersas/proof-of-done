@@ -67,16 +67,24 @@ Protect the ratchet itself: if the count suddenly drops to zero, the check proba
 | Moment | What to do | Example |
 | --- | --- | --- |
 | **Before a command** | Block what cannot be undone | Force push, deleting data, skipping hooks |
+| **Before an edit** | Ask a person before changing what checks the work | Hook settings, CI |
 | **After an edit** | Give fast feedback on one file | Lint or format the edited file |
 | **Before finishing** | Refuse "done" while checks fail | Types, lint and related tests |
 | **On the pull request** | Run the same checks for everyone | CI |
 
-[`examples/claude-code`](../../examples/claude-code/) implements the first three, and [`examples/github-actions`](../../examples/github-actions/verify.yml) the last.
+[`hooks`](../../hooks/README.md) implements the first four, and [`examples/github-actions`](../../examples/github-actions/verify.yml) the last.
 
 Two details that often go wrong in Claude Code hooks:
 
 - **Exit code 2 blocks; exit code 1 does not.** Most tools exit with 1 on failure, so a hook that just forwards that code lets the agent continue. See the [hooks reference](https://code.claude.com/docs/en/hooks).
 - **A stop hook needs a limit.** If the condition can never be met, the agent keeps trying. After the limit, let it stop, but report clearly that the work is **not verified**.
+
+## Do not let the agent weaken its own checks
+
+The easiest way to make a failing test pass is to change the test. Usually nobody intended to cheat; it was simply the shortest path.
+
+- **Settings of the checks:** require a person's approval.
+- **Existing tests, CI and lint:** changing them is often legitimate, so do not block. **Tell the person**, so that the change is reviewed on purpose.
 
 ## Hooks are not a security boundary
 

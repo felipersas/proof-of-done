@@ -44,7 +44,7 @@ flowchart LR
 - [ ] Proteger a branch principal
 - [ ] Bloquear comandos irreversíveis e acesso a segredos
 - [ ] Proibir o import mais perigoso ([capítulo 5](05-architecture-rules.md))
-- [ ] Recusar "pronto" enquanto as checagens falham ([exemplo](../../examples/claude-code/README.pt-BR.md))
+- [ ] Recusar "pronto" enquanto as checagens falham ([exemplo](../../hooks/README.pt-BR.md))
 
 </details>
 

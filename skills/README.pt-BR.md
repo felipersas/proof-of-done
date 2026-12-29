@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Dez skills curtas que servem para qualquer projeto. Elas estão escritas em inglês, mas o agente responde no seu idioma.
+Onze skills curtas que servem para qualquer projeto. Elas estão escritas em inglês, mas o agente responde no seu idioma.
 
 | Quando | Skill | O que faz |
 | --- | --- | --- |
@@ -10,7 +10,8 @@ Dez skills curtas que servem para qualquer projeto. Elas estão escritas em ingl
 | **Antes** | [define-done](define-done/SKILL.md) | Entrevista você e escreve a definição de pronto |
 | | [guard-architecture](guard-architecture/SKILL.md) | Decide quem pode importar o quê e faz falhar quem desrespeita |
 | | [statechart](statechart/SKILL.md) | Desenha e testa tudo que um status pode fazer |
-| **Durante** | [review-tests](review-tests/SKILL.md) | Confere se os testes perceberiam um erro |
+| **Durante** | [fix-bug](fix-bug/SKILL.md) | Reproduz o bug antes de corrigir |
+| | [review-tests](review-tests/SKILL.md) | Confere se os testes perceberiam um erro |
 | | [prove-it](prove-it/SKILL.md) | Roda a aplicação e guarda a evidência |
 | **Antes do merge** | [blast-radius](blast-radius/SKILL.md) | Acha o que pode quebrar fora da mudança |
 | | [interrogate](interrogate/SKILL.md) | Tenta quebrar a mudança e só aceita achado provado |
@@ -56,6 +57,10 @@ flowchart LR
     F ~~~ space[" "]
     style space fill:none,stroke:none
 ```
+
+## Ele escolhe a certa?
+
+Os [evals](../evals/README.pt-BR.md) medem se o agente aciona a skill certa a partir de um pedido comum.
 
 ## Créditos
 

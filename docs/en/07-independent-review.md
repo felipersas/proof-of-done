@@ -43,7 +43,7 @@ One reviewer with one clear question beats five generic ones.
 | **Input** | Empty, huge, malformed, in another time zone? |
 | **Dependencies** | What if the external service is slow or returns an error? |
 
-Use the [reviewer brief](../../templates/en/reviewer-brief.md).
+Use the [reviewer brief](../../templates/en/reviewer-brief.md). The plugin also brings a [ready-made reviewer](../../agents/reviewer.md), which has no editing tools and works on a temporary copy.
 
 ## Patterns with more than one agent
 

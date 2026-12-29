@@ -23,7 +23,8 @@ Mantenha este arquivo curto. Inclua só o que não dá para ver no código. Se u
 
 ## Terminar uma tarefa
 
-- Rode a checagem completa depois da última edição.
+- Rode a checagem completa depois da última edição. A evidência anterior deixa de valer.
+- Se a mesma checagem falhar três vezes, pare e explique. O plano pode estar errado.
 - Mostre a evidência de cada item da lista de pronto.
 - Diga com clareza o que **não foi verificado**, e por quê.
 

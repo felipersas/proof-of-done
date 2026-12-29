@@ -43,17 +43,22 @@ node <this skill's folder>/scripts/setup.mjs apply . --level <light|standard>
 
 Show the list of files. After approval, run it again with `--write`. It never replaces what exists, and it is safe to run again.
 
-Then add to the instructions, in one or two lines, what the person said causes damage.
+Then, with what the person said causes damage:
+
+- add one or two lines to the instructions;
+- suggest entries for `block` (commands this project should never run) and `protect` (files that need approval) in `.claude/verify.json`. Look for candidates in the scripts: production deploys, database resets, real messages.
+
+The agent needs approval to edit `verify.json` from now on. That is intended.
 
 ## 4. Prove that it works
 
 For standard:
 
 1. Break a small test on purpose.
-2. Run the gate and see it refuse, with exit code 2:
+2. Run the gate and see it refuse, with exit code 2. It is `hooks/proof-gate.mjs` in the plugin, two folders above this skill, or `.claude/hooks/proof-gate.mjs` when the hooks were copied:
 
 ```bash
-echo '{"session_id":"setup-test","stop_hook_active":false}' | node .claude/hooks/proof-gate.mjs
+echo '{"session_id":"setup-test"}' | CLAUDE_PROJECT_DIR="$PWD" node <path to proof-gate.mjs>
 ```
 
 3. Undo the change and see it pass.

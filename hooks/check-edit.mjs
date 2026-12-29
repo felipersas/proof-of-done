@@ -1,18 +1,17 @@
 /** PostToolUse (Edit|Write): checks only the edited file, so the agent hears about a mistake right away. */
 import { spawnSync } from "node:child_process"
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync } from "node:fs"
 import path from "node:path"
+import { block, config, input, root, stopIfDuplicated } from "./lib.mjs"
 
-const input = JSON.parse(readFileSync(0, "utf8"))
-const root = process.env.CLAUDE_PROJECT_DIR ?? input.cwd ?? process.cwd()
+stopIfDuplicated("check-edit.mjs")
 const file = input.tool_input?.file_path
+if (!config || !file) process.exit(0)
 
-const insideProject = file && !path.relative(root, path.resolve(root, file)).startsWith("..")
+const insideProject = !path.relative(root, path.resolve(root, file)).startsWith("..")
 if (!insideProject || !existsSync(path.resolve(root, file))) process.exit(0)
 
-const config = JSON.parse(readFileSync(path.join(root, ".claude/verify.json"), "utf8"))
 const failures = []
-
 for (const { extensions, command } of config.onEdit ?? []) {
   if (!extensions.includes(path.extname(file))) continue
   const [program, ...args] = command
@@ -23,7 +22,4 @@ for (const { extensions, command } of config.onEdit ?? []) {
   }
 }
 
-if (failures.length > 0) {
-  process.stderr.write(`Problems in ${file}:\n\n${failures.join("\n\n")}\n`)
-  process.exit(2)
-}
+if (failures.length > 0) block(`Problems in ${file}:\n\n${failures.join("\n\n")}`)

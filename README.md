@@ -56,13 +56,13 @@ Start at the bottom. What code can guarantee should not depend on a reminder in 
 | --- | --- | --- |
 | **Skills** | The agent sees that the task matches the description | No. It usually works, but it is the agent's decision |
 | **Instructions** (added by the setup) | Always read, and say when to use each skill | No, but they help a lot |
-| **Hooks** (added by the setup) | Before commands, after edits and before finishing | **Yes.** It does not depend on the agent |
+| **Hooks** (turned on by the setup) | Before commands, after edits and before finishing | **Yes.** It does not depend on the agent |
 
 That is why installing is not enough: without the setup, nothing stops the agent from saying "done" while the tests fail.
 
 </details>
 
-[All ten skills](skills/README.md) · Rather not install anything? Copy the [definition of done](templates/en/definition-of-done.md).
+[All eleven skills](skills/README.md) · Rather not install anything? Copy the [definition of done](templates/en/definition-of-done.md).
 
 ## Contents
 
@@ -82,7 +82,7 @@ That is why installing is not enough: without the setup, nothing stops the agent
 | | 11. [Adoption plan](docs/en/11-adoption.md) | What to do in the first month |
 | | 12. [Limits and sources](docs/en/12-limits-and-sources.md) | Where experts disagree |
 
-**To copy:** [skills](skills/README.md) · [templates](templates/en/) · [demo project](examples/demo-shop/README.md) · [Claude Code hooks](examples/claude-code/README.md) · [architecture rules](examples/architecture-rules/README.md) · [GitHub Actions](examples/github-actions/verify.yml)
+**To copy:** [skills](skills/README.md) · [templates](templates/en/) · [demo project](examples/demo-shop/README.md) · [Claude Code hooks](hooks/README.md) · [architecture rules](examples/architecture-rules/README.md) · [GitHub Actions](examples/github-actions/verify.yml)
 
 ---
 

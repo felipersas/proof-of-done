@@ -32,7 +32,7 @@ One to three, only those the change exposes:
 
 ## 3. Attack
 
-If you can start subagents, use one per angle, each with fresh context and an isolated copy of the repository. Otherwise, do it in a new session, not in the one that wrote the code.
+Start one `proof-of-done:reviewer` agent per angle. It has fresh context, no editing tools, and works on a copy. If that agent is not available, use another subagent with the same rules. If you cannot start subagents, do it in a new session, not in the one that wrote the code.
 
 Give each one the frame, the diff and one angle. Leave out the author's reasoning. Rules for all:
 
