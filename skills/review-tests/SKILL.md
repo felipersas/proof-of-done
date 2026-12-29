@@ -33,6 +33,8 @@ Work on a copy of the file and undo each edit afterwards.
 
 If the project has a tool for it, run it on the files where a silent mistake would be expensive. For each surviving change, write the test that catches it. Some have no visible effect: list them with the reason.
 
+If there is no tool yet, `add-checks` can set it up for the critical files.
+
 Never lower the required score, and never weaken the code to make a test pass.
 
 ## Report

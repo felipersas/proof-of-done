@@ -12,7 +12,7 @@ Useful contributions: a mistake, a counterexample from real use, a clearer expla
 
 ```bash
 node scripts/check-docs.mjs
-node --test hooks/hooks.test.mjs examples/architecture-rules/check-imports.test.mjs skills/setup-project/scripts/setup.test.mjs examples/demo-shop/test/orders.test.js
+node --test hooks/hooks.test.mjs examples/architecture-rules/check-imports.test.mjs skills/setup-project/scripts/setup.test.mjs skills/add-checks/scripts/checks.test.mjs examples/demo-shop/test/orders.test.js
 ```
 
 ## Português

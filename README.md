@@ -62,7 +62,7 @@ That is why installing is not enough: without the setup, nothing stops the agent
 
 </details>
 
-[All eleven skills](skills/README.md) · Rather not install anything? Copy the [definition of done](templates/en/definition-of-done.md).
+[All twelve skills](skills/README.md) · Rather not install anything? Copy the [definition of done](templates/en/definition-of-done.md).
 
 ## Contents
 
@@ -80,6 +80,7 @@ That is why installing is not enough: without the setup, nothing stops the agent
 | | 9. [Agents that talk to people](docs/en/09-conversational-agents.md) | How to verify conversations |
 | | 10. [The correction loop](docs/en/10-correction-loop.md) | How to stop repeated mistakes |
 | | 11. [Adoption plan](docs/en/11-adoption.md) | What to do in the first month |
+| | [Toolkit](docs/en/toolkit.md) | How to add complexity, import, dead code and mutation checks |
 | | 12. [Limits and sources](docs/en/12-limits-and-sources.md) | Where experts disagree |
 
 **To copy:** [skills](skills/README.md) · [templates](templates/en/) · [demo project](examples/demo-shop/README.md) · [Claude Code hooks](hooks/README.md) · [architecture rules](examples/architecture-rules/README.md) · [GitHub Actions](examples/github-actions/verify.yml)

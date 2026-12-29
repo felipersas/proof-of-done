@@ -1,0 +1,57 @@
+# Toolkit: checks you can add today
+
+[← Limits and sources](12-limits-and-sources.md) · [Contents](../../README.md#contents)
+
+Four optional checks for JavaScript and TypeScript projects. Each one is an existing tool with its official configuration, so you can keep using it without this repository.
+
+| Check | What it catches | Tool | When it runs |
+| --- | --- | --- | --- |
+| `complexity` | Functions with too many paths or too much nesting | [ESLint](https://eslint.org/docs/latest/rules/complexity) | Each edit, and before finishing |
+| `imports` | Circular imports, and folders that import what they should not | [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) | Before finishing |
+| `dead-code` | Files, exports and packages nobody uses | [Knip](https://knip.dev) | CI |
+| `mutation` | Tests that still pass when the code is wrong | [Stryker](https://stryker-mutator.io) | CI, only on the files you choose |
+
+## Add them
+
+Ask the agent for the checks you want, or type `/proof-of-done:add-checks`. It looks at the project, suggests one or two, shows what will change and waits for your approval.
+
+You can also run the script without an agent, from a copy of this repository:
+
+```bash
+node skills/add-checks/scripts/checks.mjs plan ../my-project
+node skills/add-checks/scripts/checks.mjs add ../my-project --only complexity,imports \
+  --forbid "src/ui->src/data: Go through src/services." --write
+node skills/add-checks/scripts/checks.mjs prove ../my-project
+```
+
+Without `--write`, `add` only shows what it would do.
+
+## Projects that already have problems
+
+The first run records the violations that exist today. From then on, only new ones fail.
+
+- `complexity` counts them per file, and asks you to lower the count when you fix one.
+- `imports` keeps the list of known violations.
+- `dead-code` keeps only a total. If you fix one problem and create another, the total does not change and the check passes.
+- `mutation` keeps the current score as the minimum, up to 80%.
+
+If the project uses the hooks, the agent needs your approval to edit these files.
+
+## See each one fail
+
+`prove` plants a mistake for each check, confirms that the check fails and removes the mistake. This is the output on the [demo project](../../examples/demo-shop/README.md):
+
+```
+| Check      | Planted mistake                   | Before              | With the mistake |
+| complexity | a function with 60 branches       | passes              | blocked          |
+| imports    | two files that import each other  | passes              | blocked          |
+| imports    | src/ui cannot import src/data     | passes              | blocked          |
+| dead-code  | a file nobody imports             | passes              | blocked          |
+| mutation   | code that no test covers          | measured when added | blocked          |
+```
+
+## Which one first
+
+Start with `complexity` and `imports`, which take seconds. Add `dead-code` when the project has been through a few rewrites. Leave `mutation` for last: it runs your tests again for each small change it makes to the code, so point it at one to three files, such as the one that charges customers.
+
+A low complexity number does not make code good. If the agent splits one clear function into five confusing ones to pass, raise the limit with `--max-complexity` when adding the check, or later in `eslint.complexity.mjs`. The default is 15.

@@ -2,7 +2,7 @@
 
 [Português](README.pt-BR.md)
 
-Nine everyday requests, none of which names a skill. Eight should start a specific one, and one (`typo`) should start none.
+Ten everyday requests, none of which names a skill. Nine should start a specific one, and one (`typo`) should start none.
 
 ```bash
 claude plugin eval . --scaffold --runs 1 --ablation none

@@ -79,6 +79,8 @@ function workflowText() {
     .join("\n")
 }
 
+const hasFile = (pattern) => readdirSync(project).some((file) => pattern.test(file))
+
 function architectureRules() {
   if (has("architecture.json") || readdirSync(project).some((file) => file.startsWith(".dependency-cruiser") || file === ".importlinter")) return true
   return readdirSync(project)
@@ -94,6 +96,9 @@ function inspect() {
     ["Foundations", "Architecture rules", architectureRules() && "found"],
     ["Checks", "Lint", found("lint")],
     ["Checks", "Tests", found("tests")],
+    ["Checks", "Complexity limits", hasFile(/^eslint\.complexity\./) && "found"],
+    ["Checks", "Dead code", hasFile(/^\.?knip\./) && "found"],
+    ["Checks", "Mutation testing", hasFile(/^\.?stryker\.(conf|config)\./) && "found"],
     ["Checks", "CI on pull requests", /pull_request/.test(ci) && "found"],
     ["Checks", "Blocks 'done' while failing", (installedHooks.includes("proof-gate") || (fromPlugin && verify)) && "found"],
     ["Proof", "Definitions of done", has("docs/done") && "docs/done"],

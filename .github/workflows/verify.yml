@@ -20,4 +20,6 @@ jobs:
       - name: Links, translations and skills
         run: node scripts/check-docs.mjs
       - name: Examples
-        run: node --test hooks/hooks.test.mjs examples/architecture-rules/check-imports.test.mjs skills/setup-project/scripts/setup.test.mjs examples/demo-shop/test/orders.test.js
+        run: node --test hooks/hooks.test.mjs examples/architecture-rules/check-imports.test.mjs skills/setup-project/scripts/setup.test.mjs skills/add-checks/scripts/checks.test.mjs examples/demo-shop/test/orders.test.js
+      - name: Checks, with the real tools installed
+        run: node --test skills/add-checks/scripts/checks.e2e.mjs

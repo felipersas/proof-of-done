@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Nove pedidos do dia a dia, e nenhum cita uma skill. Oito devem acionar uma específica, e um (`typo`) não deve acionar nenhuma.
+Dez pedidos do dia a dia, e nenhum cita uma skill. Nove devem acionar uma específica, e um (`typo`) não deve acionar nenhuma.
 
 ```bash
 claude plugin eval . --scaffold --runs 1 --ablation none

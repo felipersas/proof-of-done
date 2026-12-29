@@ -29,6 +29,8 @@ The error message must say **what to use instead**, with the path.
 
 Watch for ways around the rule: aliases, re-exports, dynamic `import()`, `require`, and a new folder outside the map. In ESLint, two blocks that set the same rule for a file do not add up: the last one wins.
 
+In JavaScript and TypeScript, `add-checks` installs and configures the tool for this.
+
 ## 4. Deal with what already breaks it
 
 Few violations: fix them. Many: record them in a baseline that can only shrink. New violations fail from the first day.

@@ -70,7 +70,7 @@ Settings may only take effect in a new session: tell the person to open one.
 Finish with:
 
 - what was added, and how to remove it;
-- what is still missing, in order of importance. Suggest `guard-architecture` if there are no import rules, and CI if nothing runs on pull requests;
+- what is still missing, in order of importance. Suggest `add-checks` for complexity limits, forbidden imports, dead code or mutation testing, and CI if nothing runs on pull requests;
 - one real task to start with, using `define-done`.
 
 Do not commit unless asked.

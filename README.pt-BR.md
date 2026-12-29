@@ -62,7 +62,7 @@ Por isso instalar não basta: sem o setup, nada impede o agente de dizer "pronto
 
 </details>
 
-[As onze skills](skills/README.pt-BR.md) · Prefere não instalar nada? Copie a [definição de pronto](templates/pt-BR/definition-of-done.md).
+[As doze skills](skills/README.pt-BR.md) · Prefere não instalar nada? Copie a [definição de pronto](templates/pt-BR/definition-of-done.md).
 
 ## Conteúdo
 
@@ -80,6 +80,7 @@ Por isso instalar não basta: sem o setup, nada impede o agente de dizer "pronto
 | | 9. [Agentes que conversam com pessoas](docs/pt-BR/09-conversational-agents.md) | Como verificar conversas |
 | | 10. [O ciclo de correção](docs/pt-BR/10-correction-loop.md) | Como parar erros repetidos |
 | | 11. [Plano de adoção](docs/pt-BR/11-adoption.md) | O que fazer no primeiro mês |
+| | [Toolkit](docs/pt-BR/toolkit.md) | Como adicionar checagens de complexidade, imports, código morto e mutação |
 | | 12. [Limites e fontes](docs/pt-BR/12-limits-and-sources.md) | Onde os especialistas discordam |
 
 **Para copiar:** [skills](skills/README.pt-BR.md) · [modelos](templates/pt-BR/) · [projeto de demonstração](examples/demo-shop/README.pt-BR.md) · [hooks do Claude Code](hooks/README.pt-BR.md) · [regras de arquitetura](examples/architecture-rules/README.pt-BR.md) · [GitHub Actions](examples/github-actions/verify.yml)
