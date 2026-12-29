@@ -195,9 +195,11 @@ async function init() {
   if (listed.status !== 0) stop(text(listed))
   const existing = JSON.parse(listed.stdout)
   if (existing.length === 0) console.log("  No type check, lint or test command was found.")
+  if (existing.length > 0) console.log("  Running each one, for up to 3 minutes each.")
   const passing = []
   const slow = []
   for (const check of existing) {
+    if (process.stdout.isTTY) process.stdout.write(`  ...   ${check.name}\r`)
     const result = measure(check)
     report(check.name, check.command, result)
     if (result.ok) passing.push(check.name)
