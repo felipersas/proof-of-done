@@ -9,7 +9,7 @@ Doze skills curtas que servem para qualquer projeto. Elas estão escritas em ing
 | **Uma vez** | [setup-project](setup-project/SKILL.md) | Mostra o que o projeto tem e configura o resto |
 | **Antes** | [define-done](define-done/SKILL.md) | Entrevista você e escreve a definição de pronto |
 | | [guard-architecture](guard-architecture/SKILL.md) | Decide quem pode importar o quê e faz falhar quem desrespeita |
-| | [add-checks](add-checks/SKILL.md) | Adiciona checagens de complexidade, tipos, imports, código morto e testes fracos |
+| | [add-checks](add-checks/SKILL.md) | Adiciona checagens de complexidade, tipos, imports, código copiado, segredos, código morto e testes fracos |
 | | [statechart](statechart/SKILL.md) | Desenha e testa tudo que um status pode fazer |
 | **Durante** | [fix-bug](fix-bug/SKILL.md) | Reproduz o bug antes de corrigir |
 | | [review-tests](review-tests/SKILL.md) | Confere se os testes perceberiam um erro |

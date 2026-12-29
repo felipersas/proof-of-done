@@ -32,6 +32,7 @@ Show **one table** with your recommendation for this project, so the person can 
 | Complexity | 15 | Lower only if the code is already below it |
 | Types | `type-safety`, in TypeScript | Forbids `any`, `!` and `@ts-ignore`, and requires strict mode when the project already passes it |
 | Imports | No cycles, plus one to three folder rules | From the imports you read. Name the folder, what it cannot import, and what to use instead |
+| Copied code, secrets | On | Both are fast. If a secret already exists, tell the person first |
 | Dead code, mutation | Off, unless there is a reason | Mutation needs tests and one to three critical files |
 | Forbidden commands | Project commands that cause damage | `prisma db push`, production deploys, real messages |
 | Files that need approval | CI, and the most sensitive folder | |
@@ -50,7 +51,7 @@ In languages other than JavaScript and TypeScript the limits are not ready-made.
 After approval, one command with what was agreed:
 
 ```bash
-node <this skill's folder>/scripts/init.mjs . --yes --plugin none --only complexity,type-safety,imports \
+node <this skill's folder>/scripts/init.mjs . --yes --plugin none --only complexity,type-safety,imports,duplicates,secrets \
   --forbid "src/ui->src/data: Go through src/services."
 ```
 

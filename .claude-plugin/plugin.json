@@ -1,7 +1,7 @@
 {
   "name": "proof-of-done",
   "description": "Skills and hooks to set up, define, prove, review and finish work done by AI agents.",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "author": { "name": "felipersas", "url": "https://github.com/felipersas" },
   "homepage": "https://github.com/felipersas/proof-of-done",
   "repository": "https://github.com/felipersas/proof-of-done",

@@ -99,6 +99,8 @@ function inspect() {
     ["Checks", "Tests", found("tests")],
     ["Checks", "Complexity limits", hasFile(/^eslint\.complexity\./) && "found"],
     ["Checks", "Type safety rules", hasFile(/^eslint\.types\./) && "found"],
+    ["Checks", "Duplicated code", hasFile(/^\.jscpd\./) && "found"],
+    ["Checks", "Secrets in the code", hasFile(/^\.secretlintrc\.|^\.?gitleaks\./) && "found"],
     ["Checks", "Dead code", hasFile(/^\.?knip\./) && "found"],
     ["Checks", "Mutation testing", hasFile(/^\.?stryker\.(conf|config)\./) && "found"],
     ["Checks", "CI on pull requests", /pull_request/.test(ci) && "found"],

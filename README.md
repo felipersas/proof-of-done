@@ -14,7 +14,7 @@ It is free, open source, and works in projects of any language.
 | --- | --- | --- |
 | [12 skills](skills/README.md) | Instructions that the agent follows at each stage of a task | `define-done` interviews you before the code is written |
 | [5 hooks](hooks/README.md) | Small scripts that Claude Code runs by itself, and that can block the agent | `proof-gate` runs your tests when the agent tries to finish |
-| [5 optional checks](docs/en/toolkit.md) | Known tools, configured for you (JavaScript and TypeScript only) | A limit on how complex a function can be |
+| [7 optional checks](docs/en/toolkit.md) | Known tools, configured for you (JavaScript and TypeScript only) | A limit on how complex a function can be |
 | [Guide and templates](#contents) | The method explained, for those who want to go deeper or not install anything | A definition of done to copy |
 
 ## What it looks like
@@ -43,7 +43,7 @@ It asks everything before changing anything:
 | Step | What happens |
 | --- | --- |
 | 1. Looks | Finds your tests, lint and type check, runs them and shows which ones pass |
-| 2. Asks | How much to enforce, and which limits you want: complexity, types, imports between folders |
+| 2. Asks | How much to enforce, and which limits you want: complexity, types, imports between folders, copied code, secrets |
 | 3. Shows | Every file and package it will add. You approve or cancel |
 | 4. Applies | Installs the plugin and the limits. Problems that already exist are recorded and do not block anyone |
 | 5. Proves | Plants a mistake for each limit, and shows that it was caught |
@@ -138,7 +138,7 @@ You do not need to read the guide to use the plugin. To understand the reasons b
 | | 9. [Agents that talk to people](docs/en/09-conversational-agents.md) | How to verify conversations |
 | | 10. [The correction loop](docs/en/10-correction-loop.md) | How to stop repeated mistakes |
 | | 11. [Adoption plan](docs/en/11-adoption.md) | What to do in the first month |
-| | [Toolkit](docs/en/toolkit.md) | How to limit complexity, types, imports, dead code and mutation checks |
+| | [Toolkit](docs/en/toolkit.md) | How to limit complexity, types, imports, copied code, secrets, dead code and weak tests |
 | | 12. [Limits and sources](docs/en/12-limits-and-sources.md) | Where experts disagree |
 
 **To copy:** [templates](templates/en/) · [demo project](examples/demo-shop/README.md) · [architecture rules](examples/architecture-rules/README.md) · [GitHub Actions](examples/github-actions/verify.yml)

@@ -12,7 +12,7 @@ const wasConfigured = state.start !== undefined || state.passed !== undefined
 if (!config && !wasConfigured) process.exit(0)
 
 const CHECKERS =
-  /^\.claude\/(verify\.json|settings(\.local)?\.json|hooks\/)|^\.github\/workflows\/|^\.husky\/|(^|\/)(eslint\.(config|complexity|types)\.|knip\.|\.?stryker\.(conf|config)\.|\.eslintrc|tsconfig[^/]*\.json$|(vitest|jest|playwright)\.config\.|pytest\.ini$|architecture\.json$|\.dependency-cruiser|\.importlinter$)/
+  /^\.claude\/(verify\.json|settings(\.local)?\.json|hooks\/)|^\.github\/workflows\/|^\.husky\/|(^|\/)(eslint\.(config|complexity|types)\.|knip\.|\.jscpd|\.secretlint|\.?stryker\.(conf|config)\.|\.eslintrc|tsconfig[^/]*\.json$|(vitest|jest|playwright)\.config\.|pytest\.ini$|architecture\.json$|\.dependency-cruiser|\.importlinter$)/
 const TESTS = /(^|\/)(tests?|__tests__|spec)\/|\.(test|spec)\.\w+$|_test\.\w+$|(^|\/)test_[^/]+$/
 
 /** What this session changed or removed among the things that check the work. New files do not count. */

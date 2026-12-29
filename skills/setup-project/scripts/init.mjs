@@ -16,7 +16,7 @@ const SETUP = path.join(HERE, "setup.mjs")
 const CHECKS = path.join(HERE, "../../add-checks/scripts/checks.mjs")
 const REPOSITORY = "felipersas/proof-of-done"
 const PLUGIN = "proof-of-done@proof-of-done"
-const ALL = ["complexity", "type-safety", "imports", "dead-code", "mutation"]
+const ALL = ["complexity", "type-safety", "imports", "duplicates", "secrets", "dead-code", "mutation"]
 
 const HELP = `proof-of-done
 
@@ -247,7 +247,7 @@ async function init() {
         const [, name, what, , here] = line.split("|").map((cell) => cell.trim())
         return `  ${name.padEnd(12)} ${what}${free.includes(name) ? "" : ` (${here})`}`
       }).join("\n"))
-      const recommended = free.filter((name) => ["complexity", "type-safety", "imports"].includes(name))
+      const recommended = free.filter((name) => ["complexity", "type-safety", "imports", "duplicates", "secrets"].includes(name))
       only = list(await ask("  Which ones? Names separated by commas, or none.", recommended.join(",") || "none")).filter((name) => name !== "none")
       while (only.some((name) => !free.includes(name))) {
         only = list(await ask(`  Choose from ${free.join(", ")}, or none.`, recommended.join(",") || "none")).filter((name) => name !== "none")
@@ -390,10 +390,12 @@ async function remove() {
       "check:complexity": ["eslint.complexity.mjs", "eslint.complexity.baseline.json"],
       "check:type-safety": ["eslint.types.mjs", "eslint.types.baseline.json"],
       "check:imports": [".dependency-cruiser.cjs", ".dependency-cruiser-known-violations.json"],
+      "check:duplicates": [".jscpd.json", ".jscpd-baseline.json"],
+      "check:secrets": [".secretlintrc.json"],
       "check:dead-code": ["knip.json"],
       "check:mutation": ["stryker.config.json"],
     }
-    const tools = { "check:imports": "dependency-cruiser", "check:dead-code": "knip", "check:mutation": "@stryker-mutator/core" }
+    const tools = { "check:imports": "dependency-cruiser", "check:duplicates": "jscpd", "check:secrets": "secretlint", "check:dead-code": "knip", "check:mutation": "@stryker-mutator/core" }
     const scripts = Object.keys(limits).filter((name) => pkg.scripts?.[name])
     packages.push(...scripts.map((name) => tools[name]).filter(Boolean))
     for (const file of scripts.flatMap((name) => limits[name]).filter((name) => has(name))) removals.push([file, () => rmSync(at(file))])

@@ -9,7 +9,7 @@ Twelve short skills that work in any project. They are written in English, but t
 | **Once** | [setup-project](setup-project/SKILL.md) | Shows what the project has, and sets up the rest |
 | **Before** | [define-done](define-done/SKILL.md) | Interviews you and writes the definition of done |
 | | [guard-architecture](guard-architecture/SKILL.md) | Decides who can import what, and makes it fail |
-| | [add-checks](add-checks/SKILL.md) | Adds checks for complexity, types, imports, dead code and weak tests |
+| | [add-checks](add-checks/SKILL.md) | Adds checks for complexity, types, imports, copied code, secrets, dead code and weak tests |
 | | [statechart](statechart/SKILL.md) | Draws and tests everything a status can do |
 | **During** | [fix-bug](fix-bug/SKILL.md) | Reproduces a bug before fixing it |
 | | [review-tests](review-tests/SKILL.md) | Checks whether the tests would notice a mistake |

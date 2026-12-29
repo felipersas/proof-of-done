@@ -8,7 +8,7 @@
  * Each check is an existing tool, with its own official configuration. What the project already has is kept.
  */
 import { spawnSync } from "node:child_process"
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
 
@@ -56,6 +56,9 @@ const TYPES = "eslint.types.mjs"
 const TYPES_BASELINE = "eslint.types.baseline.json"
 const IMPORTS = ".dependency-cruiser.cjs"
 const IMPORTS_BASELINE = ".dependency-cruiser-known-violations.json"
+const DUPLICATES = ".jscpd.json"
+const DUPLICATES_BASELINE = ".jscpd-baseline.json"
+const SECRETS = ".secretlintrc.json"
 const MUTATION = "stryker.config.json"
 
 const run = (program, ...rest) => spawnSync(program, rest, { cwd: project, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 })
@@ -195,6 +198,9 @@ function mutationConfig() {
   )}\n`
 }
 
+/** Checks that already fail for a reason that should not be recorded and forgotten. */
+const notReady = new Set()
+
 const CHECKS = {
   complexity: {
     what: "Functions that are too complex",
@@ -270,6 +276,48 @@ const CHECKS = {
     },
     block: { contains: "depcruise-baseline", message: "New violations are not added to the baseline. Fix the import instead." },
     protect: [IMPORTS, IMPORTS_BASELINE],
+    onStop: true,
+  },
+  duplicates: {
+    what: "Blocks of code copied to another place",
+    when: "before finishing",
+    exists: () => (pkg.jscpd ? "package.json" : configs(/^\.jscpd\.json$|^\.?jscpd\./)[0]),
+    install: () => (packages.jscpd ? [] : ["jscpd"]),
+    files: () => ({
+      [DUPLICATES]: `${JSON.stringify({ minTokens: 100, minLines: 8, reporters: ["console"], ignore: ["**/{node_modules,dist,build,out,coverage,generated,vendor,.next,.stryker-tmp}/**", "**/{tests,test,__tests__,__mocks__,e2e}/**", "**/*.{test,spec,stories}.*", "**/*.d.ts"] }, null, 2)}\n`,
+    }),
+    script: () => `jscpd ${sources().join(" ")} --config ${DUPLICATES} --baseline ${DUPLICATES_BASELINE} --new-only --fail-on-new-clones=0`,
+    baseline() {
+      const result = tool("jscpd", ...sources(), "--config", DUPLICATES, "--baseline", DUPLICATES_BASELINE, "--update-baseline")
+      if (result.status !== 0 || !has(DUPLICATES_BASELINE)) fail(`jscpd could not read the code:\n${output(result).slice(-3000)}`)
+      return `${/Found (\d+) clones/.exec(output(result))?.[1] ?? 0} existing copies recorded`
+    },
+    block: { contains: "--update-baseline", message: "New copies are not added to the baseline. Reuse the existing code instead." },
+    protect: [DUPLICATES, DUPLICATES_BASELINE],
+    onStop: true,
+  },
+  secrets: {
+    what: "Passwords, tokens and keys written in the code",
+    when: "before finishing",
+    exists: () => configs(/^\.secretlintrc\.|^\.?gitleaks\.toml$/)[0],
+    install: () => ["secretlint", "@secretlint/secretlint-rule-preset-recommend"].filter((name) => !packages[name]),
+    files: () => ({ [SECRETS]: `${JSON.stringify({ rules: [{ id: "@secretlint/secretlint-rule-preset-recommend" }] }, null, 2)}\n` }),
+    script: () => 'secretlint "**/*"',
+    baseline() {
+      const result = script("check:secrets")
+      if (result.status === 0) return "nothing found. Files in .gitignore are not read"
+      const report = tool("secretlint", "**/*", "--format", "json")
+      let found
+      try {
+        found = JSON.parse(report.stdout).filter(({ messages }) => messages.length > 0)
+      } catch {
+        fail(`Secretlint could not read the project:\n${output(report).slice(-3000)}`)
+      }
+      notReady.add("secrets")
+      const where = found.map(({ filePath, messages }) => `\n        ${path.relative(project, filePath)}:${messages[0].loc.start.line}`).join("")
+      return `FOUND possible secrets, so it does not block the agent yet:${where}\n      If it is real, replace the key where it was created: deleting it here is not enough, because Git keeps the history.\n      If it is an example, add the file to .secretlintignore. Then add check:secrets to onStop in .claude/verify.json.`
+    },
+    protect: [SECRETS, ".secretlintignore"],
     onStop: true,
   },
   "dead-code": {
@@ -356,11 +404,12 @@ function connect(names) {
   for (const name of names) {
     const { onEdit, onStop, block, protect } = CHECKS[name]
     if (onEdit) addOnce("onEdit", onEdit)
-    if (onStop) addOnce("onStop", { name, command: [manager, "run", `check:${name}`], timeoutSeconds: 180 })
+    if (onStop && !notReady.has(name)) addOnce("onStop", { name, command: [manager, "run", `check:${name}`], timeoutSeconds: 180 })
     if (block) addOnce("block", block)
     for (const file of protect) addOnce("protect", file)
   }
   write(".claude/verify.json", `${JSON.stringify(verify, null, 2)}\n`)
+  if (names.every((name) => notReady.has(name))) return
   console.log("done  .claude/verify.json: the agent cannot finish while these fail, nor change the limits without approval")
 }
 
@@ -443,7 +492,7 @@ const PLANT = "proof-of-done-plant"
 function mistakes() {
   const extension = typescript ? "ts" : "mjs"
   const scripts = json("package.json").scripts ?? {}
-  const folderOf = (name) => (scripts[name] ?? "").split(" ").reverse().find((word) => !word.startsWith("-") && has(word)) ?? "."
+  const folderOf = (name) => (scripts[name] ?? "").split(" ").reverse().find((word) => !word.startsWith("-") && has(word) && statSync(at(word)).isDirectory()) ?? "."
   const planted = []
   if (has(COMPLEXITY) && scripts["check:complexity"]) {
     const branches = Array.from({ length: 60 }, (_, index) => `  if (value === ${index}) return ${index}`).join("\n")
@@ -483,6 +532,16 @@ function mistakes() {
       ])
     }
   }
+  if (has(DUPLICATES) && scripts["check:duplicates"]) {
+    const folder = folderOf("check:duplicates")
+    const steps = Array.from({ length: 20 }, (_, index) => `  total += value * ${index + 2} - ${index * 3}`).join("\n")
+    const copy = (name) => `export function ${name}(value${typescript ? ": number" : ""}) {\n  let total = 0\n${steps}\n  return total\n}\n`
+    planted.push(["duplicates", "the same block in two files", { [`${folder}/${PLANT}.${extension}`]: copy("one"), [`${folder}/${PLANT}-b.${extension}`]: copy("two") }, "check:duplicates"])
+  }
+  if (has(SECRETS) && scripts["check:secrets"]) {
+    const token = ["ghp", "wWPw5k4aXcaT4fNP0UcnZwJUVFk6LO0pINUx"].join("_")
+    planted.push(["secrets", "a token in the code", { [`${PLANT}.${extension}`]: `export const token = "${token}"\n` }, "check:secrets"])
+  }
   if (scripts["check:dead-code"]) {
     const folder = ["src", "app", "lib"].find((candidate) => has(candidate)) ?? "."
     planted.push(["dead-code", "a file nobody imports", { [`${folder}/${PLANT}.${extension}`]: "export const unused = 1\n" }, "check:dead-code"])
@@ -499,6 +558,7 @@ function prove() {
   const planted = mistakes()
   if (planted.length === 0) fail("No check from this toolkit was found here. Run add first.")
   let broken = 0
+  const failing = new Set()
   console.log("| Check | Planted mistake | Before | With the mistake |\n| --- | --- | --- | --- |")
   const before = new Map()
   for (const [name, mistake, files, command, extra = []] of planted) {
@@ -523,12 +583,14 @@ function prove() {
     }
     const caught = result.status !== 0 && (output(result).includes(PLANT) || name === "mutation" && /threshold/i.test(output(result)))
     const ok = caught && (clean === null || clean.status === 0)
-    if (!ok) broken += 1
+    if (!caught) broken += 1
+    else if (!ok) failing.add(name)
     console.log(`| ${name} | ${mistake} | ${clean === null ? "measured when added" : clean.status === 0 ? "passes" : "**FAILS**"} | ${caught ? "blocked" : "**NOT CAUGHT**"} |`)
     if (!ok) console.error(output(clean?.status ? clean : result).slice(-2000))
   }
-  console.log(broken === 0 ? "\nEvery check failed when it should. The planted files were removed." : `\n${broken} not working. Do not rely on them yet.`)
-  process.exitCode = broken === 0 ? 0 : 1
+  console.log(broken === 0 ? "\nEvery planted mistake was caught. The planted files were removed." : `\n${broken} not working. Do not rely on them yet.`)
+  if (failing.size > 0) console.log(`${[...failing].join(" and ")} already fails today, without the planted mistake. See the output above and fix it first.`)
+  process.exitCode = broken === 0 && failing.size === 0 ? 0 : 1
 }
 
 try {

@@ -14,7 +14,7 @@ Você pede algo a um agente, ele diz "pronto" e, quando você testa, falta algum
 | --- | --- | --- |
 | [12 skills](skills/README.pt-BR.md) | Instruções que o agente segue em cada etapa da tarefa | `define-done` entrevista você antes de o código ser escrito |
 | [5 hooks](hooks/README.pt-BR.md) | Pequenos scripts que o Claude Code roda sozinho e que podem bloquear o agente | `proof-gate` roda os seus testes quando o agente tenta terminar |
-| [5 checagens opcionais](docs/pt-BR/toolkit.md) | Ferramentas conhecidas, já configuradas (só JavaScript e TypeScript) | Um limite para a complexidade de cada função |
+| [7 checagens opcionais](docs/pt-BR/toolkit.md) | Ferramentas conhecidas, já configuradas (só JavaScript e TypeScript) | Um limite para a complexidade de cada função |
 | [Guia e modelos](#conteúdo) | O método explicado, para quem quer se aprofundar ou prefere não instalar nada | Uma definição de pronto para copiar |
 
 ## Como é na prática
@@ -43,7 +43,7 @@ Ele pergunta tudo antes de mudar qualquer coisa. As perguntas são em inglês:
 | Passo | O que acontece |
 | --- | --- |
 | 1. Olha | Encontra os seus testes, lint e tipos, roda cada um e mostra quais passam |
-| 2. Pergunta | O quanto exigir e quais limites você quer: complexidade, tipos, imports entre pastas |
+| 2. Pergunta | O quanto exigir e quais limites você quer: complexidade, tipos, imports entre pastas, código copiado, segredos |
 | 3. Mostra | Todos os arquivos e pacotes que vai acrescentar. Você aprova ou cancela |
 | 4. Aplica | Instala o plugin e os limites. Os problemas que já existem ficam registrados e não bloqueiam ninguém |
 | 5. Prova | Planta um erro para cada limite e mostra que ele foi pego |
@@ -138,7 +138,7 @@ Você não precisa ler o guia para usar o plugin. Para entender o porquê de cad
 | | 9. [Agentes que conversam com pessoas](docs/pt-BR/09-conversational-agents.md) | Como verificar conversas |
 | | 10. [O ciclo de correção](docs/pt-BR/10-correction-loop.md) | Como parar erros repetidos |
 | | 11. [Plano de adoção](docs/pt-BR/11-adoption.md) | O que fazer no primeiro mês |
-| | [Toolkit](docs/pt-BR/toolkit.md) | Como limitar complexidade, tipos, imports, código morto e mutação |
+| | [Toolkit](docs/pt-BR/toolkit.md) | Como limitar complexidade, tipos, imports, código copiado, segredos, código morto e testes fracos |
 | | 12. [Limites e fontes](docs/pt-BR/12-limits-and-sources.md) | Onde os especialistas discordam |
 
 **Para copiar:** [modelos](templates/pt-BR/) · [projeto de demonstração](examples/demo-shop/README.pt-BR.md) · [regras de arquitetura](examples/architecture-rules/README.pt-BR.md) · [GitHub Actions](examples/github-actions/verify.yml)
