@@ -2,7 +2,7 @@
 
 [← Risk and autonomy](08-risk-and-autonomy.md) · [Contents](../../README.md#contents) · [Next: The correction loop →](10-correction-loop.md)
 
-> **In short:** with support, sales or scheduling agents, the "code" is a conversation. Read real ones, count the failures, and turn the frequent ones into repeatable tests.
+To verify a support, sales or scheduling agent, read real conversations, count the failures, and turn the frequent ones into repeatable tests.
 
 ## What changes
 
@@ -28,7 +28,7 @@ flowchart LR
     style space fill:none,stroke:none
 ```
 
-**What must always happen is code, not a sentence in the prompt.** "Never message someone who opted out" is a condition before sending. "Be friendly" is a prompt.
+Put what must always happen in code. "Never message someone who opted out" is a condition to check before sending, while "be friendly" can stay in the prompt.
 
 ## Error analysis: start by reading
 
@@ -49,7 +49,7 @@ flowchart LR
 1. **Sample.** Start at random, to find problems you did not expect. Later, add unusual ones: very long, abandoned or handed to a person.
 2. **Note.** Write what went wrong in plain words. "Said the visit was booked, but the booking call had failed."
 3. **Group.** Combine notes into categories specific to your product: false confirmation, invented detail, missed handover.
-4. **Count.** Frequency and severity decide what comes first, not the most memorable complaint.
+4. **Count.** Use frequency and severity to decide what comes first. The complaint everyone remembers may be rare.
 
 | Failure | In 100 conversations | Severity | Order |
 | --- | --- | --- | --- |
@@ -64,9 +64,9 @@ flowchart LR
 
 | Kind | Good for | Example |
 | --- | --- | --- |
-| **Code** | Facts that can be checked | Called the booking tool before saying "booked" |
-| **Model as judge** | Meaning and context | Did the answer address the question? |
-| **Person** | Defining what is good, and checking the judge | Weekly sample |
+| Code | Facts that can be checked | Called the booking tool before saying "booked" |
+| Model as judge | Meaning and context | Did the answer address the question? |
+| Person | Defining what is good, and checking the judge | Weekly sample |
 
 Prefer code whenever the question allows it. Check **what the agent did** before checking how it phrased it: comparing exact text fails on synonyms and teaches people to ignore the result.
 
@@ -102,7 +102,7 @@ expect:
   - offers: another time or a person
 ```
 
-The `why` matters: months from now, it tells someone whether the scenario still makes sense. The format above is only an example; adapt it to your tool.
+Months from now, the `why` tells someone whether the scenario still makes sense. The format above is only an example; adapt it to your tool.
 
 </details>
 

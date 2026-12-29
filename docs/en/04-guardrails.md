@@ -2,9 +2,9 @@
 
 [← The workflow](03-workflow.md) · [Contents](../../README.md#contents) · [Next: Architecture rules →](05-architecture-rules.md)
 
-> **In short:** if a rule matters, enforce it where it cannot be ignored. Choose the strongest level that is reasonable for the damage it prevents.
+If a rule matters, enforce it where it cannot be ignored. The more damage a mistake can cause, the stronger the enforcement should be.
 
-## The enforcement ladder
+## From strongest to weakest
 
 When you want to prevent something, start with the strongest level and move on only if it does not fit.
 
@@ -17,15 +17,15 @@ flowchart LR
 
 | Level | Example | Strength |
 | --- | --- | --- |
-| **Architecture** | Only one module can send messages; the others have no access to the client | Strongest |
-| **Types** | An `UnverifiedEmail` cannot be passed where a `VerifiedEmail` is expected | Strong |
-| **Lint and architecture tests** | Interface code cannot import the database client | Strong |
-| **Behaviour tests** | An opted-out contact never receives a message | Strong for the cases covered |
-| **Permissions and sandbox** | The agent's process cannot read secrets or reach unknown hosts | Strong, outside the code |
-| **Hooks** | The session cannot finish while the tests fail | Good; depends on the harness |
-| **Instructions** | "Prefer small functions" | Weak |
+| Architecture | Only one module can send messages; the others have no access to the client | Strongest |
+| Types | An `UnverifiedEmail` cannot be passed where a `VerifiedEmail` is expected | Strong |
+| Lint and architecture tests | Interface code cannot import the database client | Strong |
+| Behaviour tests | An opted-out contact never receives a message | Strong for the cases covered |
+| Permissions and sandbox | The agent's process cannot read secrets or reach unknown hosts | Strong, outside the code |
+| Hooks | The session cannot finish while the tests fail | Good; depends on the harness |
+| Instructions | "Prefer small functions" | Weak |
 
-**Architecture rules are the most effective of all**, because they work before the code even runs. [The next chapter](05-architecture-rules.md) is about them.
+Architecture rules are the most effective because they work before the code runs. They have [their own chapter](05-architecture-rules.md).
 
 ## Agents copy what they find
 
@@ -37,14 +37,14 @@ The codebase is one of the largest inputs an agent receives. A workaround that e
 
 ## Write error messages for the agent
 
-The error message is the instruction the agent will actually read, at the moment it matters.
+The agent reads the error message right after making the mistake, so use it to explain the fix.
 
 | Weak | Useful |
 | --- | --- |
 | `Invalid import` | `Routes cannot import the database. Move this query to a service in lib/services and call it from here.` |
 | `Test failed` | `Opted-out contact received a message. Every send must go through sendMessage(), which checks consent.` |
 
-A good message says **what is wrong, why it matters and what to use instead**.
+A good message says what is wrong, why it matters and what to use instead.
 
 ## Ratchets: improve without stopping everything
 
@@ -66,11 +66,11 @@ Protect the ratchet itself: if the count suddenly drops to zero, the check proba
 
 | Moment | What to do | Example |
 | --- | --- | --- |
-| **Before a command** | Block what cannot be undone | Force push, deleting data, skipping hooks |
-| **Before an edit** | Ask a person before changing what checks the work | Hook settings, CI |
-| **After an edit** | Give fast feedback on one file | Lint or format the edited file |
-| **Before finishing** | Refuse "done" while checks fail | Types, lint and related tests |
-| **On the pull request** | Run the same checks for everyone | CI |
+| Before a command | Block what cannot be undone | Force push, deleting data, skipping hooks |
+| Before an edit | Ask a person before changing what checks the work | Hook settings, CI |
+| After an edit | Give fast feedback on one file | Lint or format the edited file |
+| Before finishing | Refuse "done" while checks fail | Types, lint and related tests |
+| On the pull request | Run the same checks for everyone | CI |
 
 [`hooks`](../../hooks/README.md) implements the first four, and [`examples/github-actions`](../../examples/github-actions/verify.yml) the last.
 
@@ -81,7 +81,7 @@ Two details that often go wrong in Claude Code hooks:
 
 ## Do not let the agent weaken its own checks
 
-The easiest way to make a failing test pass is to change the test. Usually nobody intended to cheat; it was simply the shortest path.
+The easiest way to make a failing test pass is to change the test, and agents sometimes do that.
 
 - **Settings of the checks:** require a person's approval.
 - **Existing tests, CI and lint:** changing them is often legitimate, so do not block. **Tell the person**, so that the change is reviewed on purpose.
@@ -95,11 +95,11 @@ A hook that looks for dangerous text in a command can be bypassed: by a script t
 3. **Credentials with the least access possible**. An agent cannot misuse a production key it does not have.
 4. **Hooks**, for fast feedback and good messages.
 
-A useful test: *if the agent gets this wrong once, can I undo it?* If not, do not rely on the model's judgement or on a text pattern.
+If you could not undo the mistake, do not rely on the model's judgement or on a text pattern.
 
 ## Prove that the guardrail works
 
-A check that has never failed proves nothing. For each new guardrail:
+For each new guardrail:
 
 1. Reproduce the real mistake.
 2. Watch the check **fail**, with the right message.

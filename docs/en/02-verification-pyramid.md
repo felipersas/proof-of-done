@@ -2,7 +2,7 @@
 
 [← Why trust is built](01-why-trust-is-built.md) · [Contents](../../README.md#contents) · [Next: The workflow →](03-workflow.md)
 
-> **In short:** stack different kinds of checks. Put the cheap, predictable ones at the bottom, and save people for what only people can judge.
+Stack different kinds of checks, with the cheap and predictable ones at the bottom. People come last, for what only a person can judge.
 
 ## The five layers
 
@@ -10,15 +10,15 @@
 
 | Layer | What it catches | What it misses | Cost per run | Same answer every time? |
 | --- | --- | --- | --- | --- |
-| **1. Foundations** | Whole classes of mistakes, by making them hard or impossible to write | Wrong behaviour that is still valid code | Almost none | Yes |
-| **2. Automated checks** | Known rules, regressions, broken contracts | Anything nobody wrote a check for | Low | Mostly; flaky tests break this |
-| **3. Runtime proof** | "It compiles but doesn't work", broken screens, wrong configuration | Paths nobody exercised | Medium | Depends on the environment |
-| **4. Independent review** | Wrong assumptions, edge cases, gaps between request and result | Shared blind spots between author and reviewer | Medium to high | No |
-| **5. Human judgement** | Wrong goal, unacceptable risk, poor product decision | Details, when there is too much to read | Highest | No |
+| 1. Foundations | Whole classes of mistakes, by making them hard or impossible to write | Wrong behaviour that is still valid code | Almost none | Yes |
+| 2. Automated checks | Known rules, regressions, broken contracts | Anything nobody wrote a check for | Low | Mostly; flaky tests break this |
+| 3. Runtime proof | "It compiles but doesn't work", broken screens, wrong configuration | Paths nobody exercised | Medium | Depends on the environment |
+| 4. Independent review | Wrong assumptions, edge cases, gaps between request and result | Shared blind spots between author and reviewer | Medium to high | No |
+| 5. Human judgement | Wrong goal, unacceptable risk, poor product decision | Details, when there is too much to read | Highest | No |
 
 ## How the layers interact
 
-Layers work as filters. Each one should receive work that already passed the one below, so expensive attention is never spent on cheap mistakes.
+Each layer should receive work that already passed the one below. Nobody should spend time reviewing something the compiler would have rejected.
 
 ```mermaid
 flowchart LR
@@ -28,17 +28,17 @@ flowchart LR
     style space fill:none,stroke:none
 ```
 
-Findings also travel **down**. When a person catches something, ask which lower layer could have caught it:
+Findings also go down. When a person catches something, ask which lower layer could have caught it:
 
-- A reviewer keeps flagging the same import → a lint rule (layer 2).
-- A test keeps catching the same invalid state → a type that cannot express it (layer 1).
-- A person keeps finding a broken button → a scripted browser check (layer 3).
+- A reviewer keeps flagging the same import: add a lint rule (layer 2).
+- A test keeps catching the same invalid state: create a type that cannot express it (layer 1).
+- A person keeps finding a broken button: script a browser check (layer 3).
 
-Over time, the upper layers see fewer repeated problems and more genuinely new ones.
+Over time, reviewers and people stop seeing the same problems again.
 
 ## Where instructions fit
 
-`AGENTS.md`, `CLAUDE.md`, skills and prompts sit **beside** the pyramid. They raise the chance of a good first attempt, but they do not return pass or fail.
+`AGENTS.md`, `CLAUDE.md`, skills and prompts sit beside the pyramid. They raise the chance of a good first attempt, but they do not return pass or fail.
 
 | Put it in instructions | Put it in a check |
 | --- | --- |
@@ -46,7 +46,7 @@ Over time, the upper layers see fewer repeated problems and more genuinely new o
 | How to weigh two valid options | Formatting, naming, forbidden functions |
 | Facts that cannot be seen in the code | "Always run the tests before finishing" |
 
-If breaking a rule would cause an incident, it does not belong only in instructions.
+If breaking a rule would cause an incident, enforce it with a check as well.
 
 ## Where to invest first
 
@@ -56,7 +56,7 @@ Start at the lowest layer that could have caught your **last three real problems
 2. Give the agent a way to run the application.
 3. Add an independent review for risky changes only.
 
-Adding a reviewer agent on top of a codebase without tests is a common and expensive mistake: you pay a model to find, unreliably, what a test would find every time.
+Avoid adding a reviewer agent to a codebase without tests. You would pay a model to find, some of the time, what a test finds every time.
 
 <details>
 <summary><b>Common misreadings</b></summary>

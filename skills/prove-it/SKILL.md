@@ -5,7 +5,7 @@ description: Run the real application, follow the user's path and save evidence 
 
 # Prove it
 
-Passing tests show that the tests pass. This skill shows that the behaviour exists.
+Tests can pass while the feature does not work. Run it and save what happened.
 
 ## 1. Know what to prove
 
@@ -31,7 +31,7 @@ Act as the user would, and check the state **after** the action, not only that t
 
 ## 4. Look at the evidence
 
-Open every screenshot and read every output. A blank page and an endless spinner are also screenshots.
+Open every screenshot and read every output. The screenshot may show a blank page or an endless spinner.
 
 If anything changes after this point, the evidence expired: run it again.
 

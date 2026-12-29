@@ -55,9 +55,9 @@ Everything is in `.claude/verify.json`:
 
 ## Good to know
 
-- If nothing changed in the session, `proof-gate` runs nothing. A conversation costs no time.
+- If nothing changed in the session, `proof-gate` runs nothing.
 - An empty `onStop`, or a `verify.json` that is broken or removed in the middle of a session, counts as a failure.
-- After installing, break a test on purpose and watch it block. A hook nobody has seen fail may not be working.
+- After installing, break a test on purpose and watch it block. If you have never seen it fail, you do not know that it works.
 - The commands in `verify.json` run with your permissions. Read that file before working on a repository you do not trust.
 - They are **not** a security boundary: a script can hide a command. Use permissions, a sandbox and branch protection for that.
 

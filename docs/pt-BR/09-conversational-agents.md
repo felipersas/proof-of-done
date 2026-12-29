@@ -2,7 +2,7 @@
 
 [← Risco e autonomia](08-risk-and-autonomy.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: O ciclo de correção →](10-correction-loop.md)
 
-> **Em resumo:** em agentes de atendimento, vendas ou agendamento, o "código" é uma conversa. Leia conversas reais, conte as falhas e transforme as frequentes em testes repetíveis.
+Para verificar um agente de atendimento, vendas ou agendamento, leia conversas reais, conte as falhas e transforme as frequentes em testes repetíveis.
 
 ## O que muda
 
@@ -28,7 +28,7 @@ flowchart LR
     style space fill:none,stroke:none
 ```
 
-**O que precisa acontecer sempre é código, não uma frase no prompt.** "Nunca escreva para quem pediu para sair" é uma condição antes do envio. "Seja simpático" é um prompt.
+Coloque no código o que precisa acontecer sempre. "Nunca escreva para quem pediu para sair" é uma condição a conferir antes do envio, enquanto "seja simpático" pode ficar no prompt.
 
 ## Análise de erros: comece lendo
 
@@ -49,7 +49,7 @@ flowchart LR
 1. **Amostra.** Comece ao acaso, para achar problemas que você não esperava. Depois, inclua as incomuns: muito longas, abandonadas ou passadas para uma pessoa.
 2. **Anotação.** Escreva o que deu errado em palavras simples. "Disse que a visita estava marcada, mas a chamada de agendamento tinha falhado."
 3. **Agrupamento.** Junte as anotações em categorias do seu produto: confirmação falsa, detalhe inventado, passagem que não aconteceu.
-4. **Contagem.** Frequência e gravidade decidem o que vem primeiro, não a reclamação mais marcante.
+4. **Contagem.** Use a frequência e a gravidade para decidir o que vem primeiro. A reclamação de que todos se lembram pode ser rara.
 
 | Falha | Em 100 conversas | Gravidade | Ordem |
 | --- | --- | --- | --- |
@@ -64,9 +64,9 @@ flowchart LR
 
 | Tipo | Bom para | Exemplo |
 | --- | --- | --- |
-| **Código** | Fatos que dá para verificar | Chamou a ferramenta de agendamento antes de dizer "marcado" |
-| **Modelo como juiz** | Significado e contexto | A resposta tratou da pergunta? |
-| **Pessoa** | Definir o que é bom e conferir o juiz | Amostra semanal |
+| Código | Fatos que dá para verificar | Chamou a ferramenta de agendamento antes de dizer "marcado" |
+| Modelo como juiz | Significado e contexto | A resposta tratou da pergunta? |
+| Pessoa | Definir o que é bom e conferir o juiz | Amostra semanal |
 
 Prefira código sempre que a pergunta permitir. Verifique **o que o agente fez** antes de verificar como ele escreveu: comparar o texto exato reprova por causa de sinônimos e ensina as pessoas a ignorar o resultado.
 
@@ -102,7 +102,7 @@ expect:
   - offers: outro horário ou uma pessoa
 ```
 
-O `why` importa: daqui a meses, é ele que diz se o cenário ainda faz sentido. O formato acima é só um exemplo; adapte à sua ferramenta.
+Daqui a meses, o `why` diz se o cenário ainda faz sentido. O formato acima é só um exemplo; adapte à sua ferramenta.
 
 </details>
 

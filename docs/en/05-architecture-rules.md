@@ -2,15 +2,15 @@
 
 [← Guardrails](04-guardrails.md) · [Contents](../../README.md#contents) · [Next: Runtime proof →](06-runtime-proof.md)
 
-> **In short:** decide which module may depend on which, and make the build fail when that is broken. An agent cannot take a shortcut that does not compile or does not pass the lint.
+Decide which module may depend on which, and make the build fail when someone breaks that.
 
 ## Why this matters more with agents
 
-An agent looks for the shortest path that works. If a page can import the database client, sooner or later one will. The code runs, the tests pass and the review may not notice, because nothing is broken **today**.
+An agent looks for the shortest path that works. If a page can import the database client, sooner or later one will. The code runs, the tests pass and the review may not notice, because nothing is broken yet.
 
 Then the next agent finds that file and copies it as an example.
 
-A diagram in the documentation does not stop this. A forbidden import does, and it answers right away, in the same session, with the right path in the error message.
+A lint rule that forbids the import stops this in the same session, and its message can point to the right path. A diagram in the documentation cannot do that.
 
 ## Start with the direction of dependencies
 
@@ -31,28 +31,28 @@ flowchart TD
 
 | Who imports ↓ / what → | ui | services | data | integrations | domain |
 | --- | --- | --- | --- | --- | --- |
-| **ui** | yes | yes | **no** | **no** | yes |
-| **services** | **no** | yes | yes | yes | yes |
-| **data** | **no** | **no** | yes | **no** | yes |
-| **integrations** | **no** | **no** | **no** | yes | yes |
-| **domain** | **no** | **no** | **no** | **no** | yes |
+| ui | yes | yes | **no** | **no** | yes |
+| services | **no** | yes | yes | yes | yes |
+| data | **no** | **no** | yes | **no** | yes |
+| integrations | **no** | **no** | **no** | yes | yes |
+| domain | **no** | **no** | **no** | **no** | yes |
 
-The names are an example. What matters is that the table exists, is complete and is checked by a machine. If your team cannot fill it in, that is the first problem to solve.
+The names are an example. Fill in the whole table for your project and have a tool check it. If your team cannot agree on a cell, solve that first.
 
 ## Rules worth enforcing
 
 | Rule | What it prevents | How to check |
 | --- | --- | --- |
-| **Layers only point one way** | Pages with queries, business rules spread everywhere | Forbidden imports per folder |
-| **A dangerous package has one owner** | Charging or sending messages without passing through the checks | Package allowed in one folder only |
-| **Modules have a front door** | Code depending on another module's internals | Only the module's `index` can be imported from outside |
-| **No import cycles** | Changes that spread, initialization errors that are hard to find | Cycle detection |
-| **The domain is pure** | Rules that need a database or a network to be tested | Domain imports nothing from outside |
-| **Server code stays on the server** | Secrets in the browser bundle | Client files cannot import server modules |
-| **Configuration is read in one place** | Missing variables discovered in production | Environment access allowed in one file |
-| **Production does not import tests** | Fake data in production | Test folders forbidden for the rest |
-| **What is being retired does not grow** | The old way spreading while you migrate | Deprecated module forbidden, with a baseline |
-| **Every file belongs to a layer** | A `utils` folder that escapes every rule | Fail on files outside the map |
+| Layers only point one way | Pages with queries, business rules spread everywhere | Forbidden imports per folder |
+| A dangerous package has one owner | Charging or sending messages without passing through the checks | Package allowed in one folder only |
+| Modules have a front door | Code depending on another module's internals | Only the module's `index` can be imported from outside |
+| No import cycles | Changes that spread, initialization errors that are hard to find | Cycle detection |
+| The domain is pure | Rules that need a database or a network to be tested | Domain imports nothing from outside |
+| Server code stays on the server | Secrets in the browser bundle | Client files cannot import server modules |
+| Configuration is read in one place | Missing variables discovered in production | Environment access allowed in one file |
+| Production does not import tests | Fake data in production | Test folders forbidden for the rest |
+| What is being retired does not grow | The old way spreading while you migrate | Deprecated module forbidden, with a baseline |
+| Every file belongs to a layer | A `utils` folder that escapes every rule | Fail on files outside the map |
 
 The last one is easy to forget. Without it, moving the shortcut to a new folder is enough to get around all the others.
 
@@ -60,7 +60,7 @@ You do not need all of them. Start with the direction of the layers and the owne
 
 ## One door for what is dangerous
 
-This is the rule with the best return. Pick what causes real damage, such as payments, messages, deletion or access to customer data, and leave **one** way in.
+If you add only one rule, make it this one. Pick what causes real damage, such as payments, messages, deletion or access to customer data, and leave a single way in.
 
 ```mermaid
 flowchart LR
@@ -74,7 +74,7 @@ flowchart LR
     J -. "import forbidden" .-x S
 ```
 
-With one door, the protections live in one place and one test covers everyone. With several, each new path needs to remember all of them, and one will not.
+The protections then live in one place, and one test covers every caller. With several ways in, sooner or later a new one forgets a check.
 
 <details>
 <summary><b>In practice, with ESLint</b></summary>
@@ -133,6 +133,8 @@ It runs with the other tests and fails like any of them.
 
 Whenever the language itself can forbid it, prefer that: separate packages, private modules and `internal` folders are stronger than any lint.
 
+In JavaScript and TypeScript, the [toolkit](toolkit.md) can set up dependency-cruiser for you.
+
 </details>
 
 ## Adopting in a codebase that already breaks the rule
@@ -159,7 +161,7 @@ There will be some. A good exception:
 - is **approved by a person**, because an agent stuck on the rule has an incentive to loosen it;
 - is **counted**, so the number cannot grow in silence.
 
-If the same exception keeps being requested, the rule may be wrong. Change the design, not only the list.
+If the same exception keeps being requested, the rule may be wrong, so look at the design.
 
 </details>
 
@@ -170,7 +172,7 @@ If the same exception keeps being requested, the rule may be wrong. Change the d
 - **What is still being discovered.** In a new project, enforce one or two boundaries and wait for the rest to become clear.
 - **What nobody can explain.** Every rule needs a sentence saying which problem it prevents.
 
-And remember the limit: these rules guarantee **where** the code is, not whether it is **good**. A perfectly layered project can still have the wrong business rule. The [next chapters](06-runtime-proof.md) cover that part.
+These rules only control where the code is. A project with perfect layers can still have the wrong business rule, which is what the [next chapters](06-runtime-proof.md) cover.
 
 </details>
 

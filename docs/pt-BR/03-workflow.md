@@ -2,7 +2,7 @@
 
 [← A pirâmide de verificação](02-verification-pyramid.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Travas →](04-guardrails.md)
 
-> **Em resumo:** nove etapas, cada uma com entrada, saída e portão. O trabalho só avança com evidência e só volta com um motivo.
+O processo tem nove etapas. Cada uma termina em um portão, e o trabalho que não passa volta com o motivo.
 
 ## Visão geral
 
@@ -26,15 +26,15 @@ flowchart LR
 
 | Etapa | Entrada | Saída | Portão: não siga até que… |
 | --- | --- | --- | --- |
-| **1. Especificar** | Um pedido | Problema, comportamento desejado, o que está fora do escopo | Alguém consiga discordar, porque está específico o bastante |
-| **2. Combinar o que é pronto** | A especificação | Uma lista de afirmações verificáveis | Cada afirmação diga como será verificada |
-| **3. Planejar** | Especificação e lista de pronto | Fatias pequenas, em ordem | Cada fatia possa ser verificada sozinha |
-| **4. Construir** | Uma fatia | Uma mudança | A fatia esteja completa, sem nada pulado em silêncio |
-| **5. Checar** | A mudança | Passou ou falhou em tipos, lint e testes | Tudo passe |
-| **6. Provar** | Uma mudança que passou | Evidência para cada afirmação | Cada afirmação tenha evidência ou esteja marcada como não verificada |
-| **7. Revisar** | Mudança, especificação e evidência | Achados que foram reproduzidos | Não reste defeito provado em aberto |
-| **8. Merge** | Mudança revisada | Mudança em produção | A aprovação que o nível de risco exige tenha sido dada |
-| **9. Observar e aprender** | Comportamento em produção | Novas checagens, especificações melhores | Todo problema repetido tenha um responsável |
+| 1. Especificar | Um pedido | Problema, comportamento desejado, o que está fora do escopo | Alguém consiga discordar, porque está específico o bastante |
+| 2. Combinar o que é pronto | A especificação | Uma lista de afirmações verificáveis | Cada afirmação diga como será verificada |
+| 3. Planejar | Especificação e lista de pronto | Fatias pequenas, em ordem | Cada fatia possa ser verificada sozinha |
+| 4. Construir | Uma fatia | Uma mudança | A fatia esteja completa, sem nada pulado em silêncio |
+| 5. Checar | A mudança | Passou ou falhou em tipos, lint e testes | Tudo passe |
+| 6. Provar | Uma mudança que passou | Evidência para cada afirmação | Cada afirmação tenha evidência ou esteja marcada como não verificada |
+| 7. Revisar | Mudança, especificação e evidência | Achados que foram reproduzidos | Não reste defeito provado em aberto |
+| 8. Merge | Mudança revisada | Mudança em produção | A aprovação que o nível de risco exige tenha sido dada |
+| 9. Observar e aprender | Comportamento em produção | Novas checagens, especificações melhores | Todo problema repetido tenha um responsável |
 
 ## Etapa por etapa
 
@@ -43,14 +43,14 @@ flowchart LR
 
 Descreva o problema antes da solução. Inclua o que está **fora do escopo**, porque agentes preenchem lacunas com palpites razoáveis, e duas execuções podem ter palpites diferentes.
 
-É pequeno e fácil de desfazer? Uma frase basta. Não transforme um erro de digitação em especificação.
+Para algo pequeno e fácil de desfazer, uma frase basta.
 
 </details>
 
 <details>
 <summary><b>2. Combinar o que é pronto</b></summary>
 
-É a etapa mais valiosa e a mais pulada. Escreva a lista de aceite **antes** do código.
+Escreva a lista de aceite antes do código. É a etapa mais valiosa e a mais pulada.
 
 Quando os testes são escritos depois, pelo mesmo agente, eles tendem a descrever o que o código faz, não o que deveria fazer.
 
@@ -97,7 +97,7 @@ Execute o comportamento real e registre o que aconteceu, um item por afirmação
 <details>
 <summary><b>7. Revisar</b></summary>
 
-Um revisor com contexto novo compara o pedido, a mudança e a evidência. O [capítulo 7](07-independent-review.md) mostra como fazer isso sem se afogar em opiniões.
+Um revisor com contexto novo compara o pedido, a mudança e a evidência. O [capítulo 7](07-independent-review.md) mostra como fazer isso sem juntar uma pilha de opiniões.
 
 </details>
 
@@ -106,7 +106,7 @@ Um revisor com contexto novo compara o pedido, a mudança e a evidência. O [cap
 
 Mudanças de baixo risco com boa evidência podem entrar automaticamente. As de risco maior esperam uma pessoa. O [capítulo 8](08-risk-and-autonomy.md) tem a tabela.
 
-Fazer o merge nem sempre significa estar no ar. Se o seu sistema precisa de mais um passo, como outro deploy, uma migration ou uma configuração, ele entra na lista de pronto.
+Depois do merge, a mudança ainda pode não estar no ar. Se o seu sistema precisa de mais um passo, como outro deploy, uma migration ou uma configuração, ele entra na lista de pronto.
 
 </details>
 
@@ -146,7 +146,7 @@ sequenceDiagram
 
 ## Estados de uma tarefa
 
-Uma tarefa está sempre em exatamente um destes estados, e só se chega a "Pronta" a partir de "Revisada". Se o agente atingir o limite de tentativas, a tarefa fica **bloqueada** até uma pessoa decidir.
+Uma tarefa está sempre em um destes estados e só fica "Pronta" depois de "Revisada". Se o agente atingir o limite de tentativas, a tarefa fica **bloqueada** até uma pessoa decidir.
 
 ```mermaid
 flowchart LR
@@ -161,7 +161,7 @@ Uma mudança feita depois de um estado avançado leva a tarefa de volta para **E
 <details>
 <summary><b>Passar o trabalho adiante</b></summary>
 
-Quando o trabalho passa de um agente para outro, ou de uma sessão para outra, contexto se perde. A passagem deve conter fatos, não um resumo do esforço:
+Quando o trabalho passa de um agente para outro, ou de uma sessão para outra, contexto se perde. A passagem deve incluir:
 
 - O que foi concluído e o que **não** foi
 - Comandos executados e seus resultados

@@ -2,11 +2,11 @@
 
 [← Runtime proof](06-runtime-proof.md) · [Contents](../../README.md#contents) · [Next: Risk and autonomy →](08-risk-and-autonomy.md)
 
-> **In short:** use a second agent when you need a second point of view, not a second pair of hands. Accept only findings that were reproduced.
+A second agent is useful when it brings a second point of view. Ask it to break the change, and accept only what it can reproduce.
 
 ## Why a separate reviewer
 
-The agent that wrote the code carries its own assumptions. Asked to review itself in the same conversation, it tends to confirm them. A reviewer with fresh context reads what is there, not what was intended.
+The agent that wrote the code carries its own assumptions. Asked to review itself in the same conversation, it tends to confirm them. A reviewer with fresh context has only the code to go by.
 
 Give the reviewer the **request, the done list, the change and the evidence**. Leave out the author's reasoning, which would pull it toward the same conclusions.
 
@@ -22,13 +22,13 @@ flowchart LR
     style space fill:none,stroke:none
 ```
 
-### The rule that removes noise
+### Only reproduced findings count
 
-A reviewer always finds something to say, and wrong opinions sound exactly like right ones. So:
+A reviewer always finds something to say, and its wrong opinions sound as sure as the right ones. To filter them:
 
 > A finding counts as a defect only if it comes with a command, a test or steps that show the problem.
 
-Everything else goes in a separate "not proven" list. **"Nothing found" is a valid result.** Say that in the instructions, or the reviewer will invent work.
+Everything else goes in a separate "not proven" list. Tell the reviewer that "nothing found" is a valid result, or it will invent something.
 
 ### Choose an angle
 
@@ -36,12 +36,12 @@ One reviewer with one clear question beats five generic ones.
 
 | Angle | Question |
 | --- | --- |
-| **Request** | Is every item in the done list really covered? What was silently left out? |
-| **Permission** | Can someone read or change what they should not? |
-| **State** | What happens with two requests at once, a retry or a failure halfway through? |
-| **Side effects** | Can something be sent, charged or deleted twice, or without approval? |
-| **Input** | Empty, huge, malformed, in another time zone? |
-| **Dependencies** | What if the external service is slow or returns an error? |
+| Request | Is every item in the done list really covered? What was silently left out? |
+| Permission | Can someone read or change what they should not? |
+| State | What happens with two requests at once, a retry or a failure halfway through? |
+| Side effects | Can something be sent, charged or deleted twice, or without approval? |
+| Input | Empty, huge, malformed, in another time zone? |
+| Dependencies | What if the external service is slow or returns an error? |
 
 Use the [reviewer brief](../../templates/en/reviewer-brief.md). The plugin also brings a [ready-made reviewer](../../agents/reviewer.md), which has no editing tools and works on a temporary copy.
 
@@ -69,11 +69,11 @@ flowchart LR
 
 | Pattern | Use it when | Watch out for |
 | --- | --- | --- |
-| **One agent with good checks** | Almost always: start here | Long sessions losing focus |
-| **Author and reviewer** | The change is risky, or errors are hard to see | Endless back and forth; set a limit |
-| **Orchestrator and workers** | The work is large and splits into verifiable slices | Weak handoffs and lost context |
-| **Parallel readers** | Research, search, reviewing separate angles | Duplicated work |
-| **Parallel writers** | Slices touch different files, in isolated workspaces | Conflicts and inconsistent decisions |
+| One agent with good checks | Almost always: start here | Long sessions losing focus |
+| Author and reviewer | The change is risky, or errors are hard to see | Endless back and forth; set a limit |
+| Orchestrator and workers | The work is large and splits into verifiable slices | Weak handoffs and lost context |
+| Parallel readers | Research, search, reviewing separate angles | Duplicated work |
+| Parallel writers | Slices touch different files, in isolated workspaces | Conflicts and inconsistent decisions |
 
 **Read in parallel, write in sequence** is a good default. Agents that write at the same time step on each other's changes, and coordinating them can cost more than the time saved.
 
@@ -101,7 +101,7 @@ sequenceDiagram
     O-->>P: Result, evidence and what is not verified
 ```
 
-Three things keep this from drifting:
+To keep this on track:
 
 1. The done list is written **before** any code and does not change to fit the result.
 2. The validator did not take part in the implementation.

@@ -2,15 +2,15 @@
 
 [← Travas](04-guardrails.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Prova em execução →](06-runtime-proof.md)
 
-> **Em resumo:** decida qual módulo pode depender de qual e faça o build falhar quando isso for quebrado. Um agente não consegue pegar um atalho que não compila ou não passa no lint.
+Decida qual módulo pode depender de qual e faça o build falhar quando alguém desrespeitar.
 
 ## Por que isso importa mais com agentes
 
-Um agente procura o caminho mais curto que funciona. Se uma página pode importar o cliente do banco, cedo ou tarde uma vai importar. O código roda, os testes passam e a revisão talvez não perceba, porque nada está quebrado **hoje**.
+Um agente procura o caminho mais curto que funciona. Se uma página pode importar o cliente do banco, cedo ou tarde uma vai importar. O código roda, os testes passam e a revisão talvez não perceba, porque ainda não quebrou nada.
 
 Depois, o próximo agente encontra esse arquivo e o copia como exemplo.
 
-Um diagrama na documentação não impede isso. Um import proibido impede, e responde na hora, na mesma sessão, com o caminho certo na mensagem de erro.
+Uma regra de lint que proíbe o import impede isso na mesma sessão, e a mensagem pode mostrar o caminho certo. Um diagrama na documentação não consegue.
 
 ## Comece pela direção das dependências
 
@@ -31,28 +31,28 @@ flowchart TD
 
 | Quem importa ↓ / o quê → | ui | services | data | integrations | domain |
 | --- | --- | --- | --- | --- | --- |
-| **ui** | sim | sim | **não** | **não** | sim |
-| **services** | **não** | sim | sim | sim | sim |
-| **data** | **não** | **não** | sim | **não** | sim |
-| **integrations** | **não** | **não** | **não** | sim | sim |
-| **domain** | **não** | **não** | **não** | **não** | sim |
+| ui | sim | sim | **não** | **não** | sim |
+| services | **não** | sim | sim | sim | sim |
+| data | **não** | **não** | sim | **não** | sim |
+| integrations | **não** | **não** | **não** | sim | sim |
+| domain | **não** | **não** | **não** | **não** | sim |
 
-Os nomes são um exemplo. O que importa é que a tabela exista, esteja completa e seja verificada por uma máquina. Se o seu time não consegue preenchê-la, esse é o primeiro problema a resolver.
+Os nomes são um exemplo. Preencha a tabela inteira para o seu projeto e deixe uma ferramenta conferir. Se o time não concorda sobre uma célula, resolva isso primeiro.
 
 ## Regras que valem a pena garantir
 
 | Regra | O que evita | Como checar |
 | --- | --- | --- |
-| **As camadas só apontam para um lado** | Páginas com consultas, regra de negócio espalhada | Imports proibidos por pasta |
-| **Pacote perigoso tem um dono** | Cobrar ou enviar mensagem sem passar pelas verificações | Pacote permitido em uma única pasta |
-| **Módulos têm porta de entrada** | Código que depende das partes internas de outro módulo | De fora, só o `index` do módulo pode ser importado |
-| **Sem ciclos de import** | Mudanças que se espalham, erros de inicialização difíceis de achar | Detecção de ciclos |
-| **O domínio é puro** | Regras que precisam de banco ou rede para serem testadas | O domínio não importa nada de fora |
-| **Código de servidor fica no servidor** | Segredos no pacote enviado ao navegador | Arquivos de cliente não importam módulos de servidor |
-| **Configuração é lida em um lugar só** | Variável faltando descoberta em produção | Acesso ao ambiente permitido em um arquivo |
-| **Produção não importa testes** | Dados falsos em produção | Pastas de teste proibidas para o resto |
-| **O que está sendo aposentado não cresce** | O jeito antigo se espalhando durante a migração | Módulo antigo proibido, com uma base registrada |
-| **Todo arquivo pertence a uma camada** | Uma pasta `utils` que escapa de todas as regras | Falhar em arquivos fora do mapa |
+| As camadas só apontam para um lado | Páginas com consultas, regra de negócio espalhada | Imports proibidos por pasta |
+| Pacote perigoso tem um dono | Cobrar ou enviar mensagem sem passar pelas verificações | Pacote permitido em uma única pasta |
+| Módulos têm porta de entrada | Código que depende das partes internas de outro módulo | De fora, só o `index` do módulo pode ser importado |
+| Sem ciclos de import | Mudanças que se espalham, erros de inicialização difíceis de achar | Detecção de ciclos |
+| O domínio é puro | Regras que precisam de banco ou rede para serem testadas | O domínio não importa nada de fora |
+| Código de servidor fica no servidor | Segredos no pacote enviado ao navegador | Arquivos de cliente não importam módulos de servidor |
+| Configuração é lida em um lugar só | Variável faltando descoberta em produção | Acesso ao ambiente permitido em um arquivo |
+| Produção não importa testes | Dados falsos em produção | Pastas de teste proibidas para o resto |
+| O que está sendo aposentado não cresce | O jeito antigo se espalhando durante a migração | Módulo antigo proibido, com uma base registrada |
+| Todo arquivo pertence a uma camada | Uma pasta `utils` que escapa de todas as regras | Falhar em arquivos fora do mapa |
 
 A última é fácil de esquecer. Sem ela, basta mover o atalho para uma pasta nova para contornar todas as outras.
 
@@ -60,7 +60,7 @@ Você não precisa de todas. Comece pela direção das camadas e pelo dono do pa
 
 ## Uma porta só para o que é perigoso
 
-Esta é a regra que mais compensa. Escolha o que causa dano real, como pagamentos, mensagens, exclusão ou acesso a dados de clientes, e deixe **uma** entrada.
+Se for criar uma regra só, crie esta. Escolha o que causa dano real, como pagamentos, mensagens, exclusão ou acesso a dados de clientes, e deixe uma única entrada.
 
 ```mermaid
 flowchart LR
@@ -74,7 +74,7 @@ flowchart LR
     J -. "import proibido" .-x S
 ```
 
-Com uma porta, as proteções moram em um lugar e um teste cobre todo mundo. Com várias, cada caminho novo precisa se lembrar de todas elas, e algum não vai.
+Assim as proteções ficam em um lugar só, e um teste cobre todos que chamam. Com várias entradas, cedo ou tarde uma nova esquece alguma verificação.
 
 <details>
 <summary><b>Na prática, com ESLint</b></summary>
@@ -133,6 +133,8 @@ Ele roda junto com os outros testes e falha como qualquer um deles.
 
 Sempre que a própria linguagem puder proibir, prefira isso: pacotes separados, módulos privados e pastas `internal` são mais fortes que qualquer lint.
 
+Em JavaScript e TypeScript, o [toolkit](toolkit.md) pode configurar o dependency-cruiser para você.
+
 </details>
 
 ## Adotar em um código que já quebra a regra
@@ -159,7 +161,7 @@ Algumas vão existir. Uma boa exceção:
 - é **aprovada por uma pessoa**, porque um agente travado na regra tem um incentivo para afrouxá-la;
 - é **contada**, para que o número não cresça em silêncio.
 
-Se a mesma exceção é pedida sempre, a regra pode estar errada. Mude o design, não só a lista.
+Se a mesma exceção é pedida sempre, a regra pode estar errada. Olhe para o design.
 
 </details>
 
@@ -170,7 +172,7 @@ Se a mesma exceção é pedida sempre, a regra pode estar errada. Mude o design,
 - **O que ainda está sendo descoberto.** Em um projeto novo, garanta um ou dois limites e espere o resto ficar claro.
 - **O que ninguém sabe explicar.** Toda regra precisa de uma frase dizendo qual problema ela evita.
 
-E lembre-se do limite: essas regras garantem **onde** o código está, não se ele é **bom**. Um projeto com camadas perfeitas ainda pode ter a regra de negócio errada. Os [próximos capítulos](06-runtime-proof.md) tratam dessa parte.
+Essas regras só controlam onde o código está. Um projeto com camadas perfeitas ainda pode ter a regra de negócio errada, e disso tratam os [próximos capítulos](06-runtime-proof.md).
 
 </details>
 

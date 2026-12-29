@@ -2,7 +2,7 @@
 
 [← The verification pyramid](02-verification-pyramid.md) · [Contents](../../README.md#contents) · [Next: Guardrails →](04-guardrails.md)
 
-> **In short:** nine stages, each with an input, an output and a gate. Work only moves forward with evidence, and it goes back with a reason.
+The process has nine stages. Each one ends in a gate, and work that does not pass goes back with the reason.
 
 ## Overview
 
@@ -26,15 +26,15 @@ flowchart LR
 
 | Stage | Input | Output | Gate: do not continue until… |
 | --- | --- | --- | --- |
-| **1. Specify** | A request | Problem, desired behaviour, what is out of scope | Someone could disagree with it, because it is specific enough |
-| **2. Agree on done** | The spec | A list of verifiable statements | Every statement says how it will be checked |
-| **3. Plan** | Spec and done list | Small slices, in order | Each slice can be verified on its own |
-| **4. Build** | One slice | A change | The slice is complete, with nothing silently skipped |
-| **5. Check** | The change | Pass or fail from types, lint and tests | Everything passes |
-| **6. Prove** | A change that passes | Evidence for each statement | Every statement has evidence or is marked not verified |
-| **7. Review** | Change, spec and evidence | Findings that were reproduced | No proven defect is open |
-| **8. Merge** | Reviewed change | Change in production | The approval its risk level requires was given |
-| **9. Observe and learn** | Production behaviour | New checks, better specs | Every repeated problem has an owner |
+| 1. Specify | A request | Problem, desired behaviour, what is out of scope | Someone could disagree with it, because it is specific enough |
+| 2. Agree on done | The spec | A list of verifiable statements | Every statement says how it will be checked |
+| 3. Plan | Spec and done list | Small slices, in order | Each slice can be verified on its own |
+| 4. Build | One slice | A change | The slice is complete, with nothing silently skipped |
+| 5. Check | The change | Pass or fail from types, lint and tests | Everything passes |
+| 6. Prove | A change that passes | Evidence for each statement | Every statement has evidence or is marked not verified |
+| 7. Review | Change, spec and evidence | Findings that were reproduced | No proven defect is open |
+| 8. Merge | Reviewed change | Change in production | The approval its risk level requires was given |
+| 9. Observe and learn | Production behaviour | New checks, better specs | Every repeated problem has an owner |
 
 ## Stage by stage
 
@@ -43,14 +43,14 @@ flowchart LR
 
 State the problem before the solution. Include what is **out of scope**, because agents tend to fill gaps with reasonable guesses, and two runs may guess differently.
 
-Small and reversible? One sentence is enough. Do not turn a typo into a specification.
+For something small and easy to undo, one sentence is enough.
 
 </details>
 
 <details>
 <summary><b>2. Agree on done</b></summary>
 
-This is the most valuable stage, and the one most often skipped. Write the acceptance list **before** the code.
+Write the acceptance list before the code. This is the most valuable stage, and the one most often skipped.
 
 If the tests are written afterwards, by the same agent, they tend to describe what the code does rather than what it should do.
 
@@ -97,7 +97,7 @@ Run the real behaviour and record what happened, one entry per statement. [Chapt
 <details>
 <summary><b>7. Review</b></summary>
 
-A reviewer with fresh context compares the request, the change and the evidence. [Chapter 7](07-independent-review.md) covers how to do this without drowning in opinions.
+A reviewer with fresh context compares the request, the change and the evidence. [Chapter 7](07-independent-review.md) covers how to do this without piling up opinions.
 
 </details>
 
@@ -106,7 +106,7 @@ A reviewer with fresh context compares the request, the change and the evidence.
 
 Low-risk changes with good evidence can merge automatically. Higher-risk changes wait for a person. [Chapter 8](08-risk-and-autonomy.md) has the table.
 
-Merged does not always mean live. If your system needs another step, such as a separate deploy, a migration or a configuration value, that step belongs in the done list.
+A merged change may still not be live. If your system needs another step, such as a separate deploy, a migration or a configuration value, that step belongs in the done list.
 
 </details>
 
@@ -146,7 +146,7 @@ sequenceDiagram
 
 ## States of a task
 
-A task is always in exactly one of these states, and "Done" is reachable only from "Reviewed". If the agent reaches the attempt limit, the task is **blocked** until a person decides.
+A task is always in one of these states, and it only becomes "Done" after "Reviewed". If the agent reaches the attempt limit, the task is **blocked** until a person decides.
 
 ```mermaid
 flowchart LR
@@ -161,7 +161,7 @@ A change made after a later state sends the task back to **Building**. Evidence 
 <details>
 <summary><b>Handing work over</b></summary>
 
-When work passes between agents, or between sessions, context gets lost. A handoff should contain facts, not a summary of effort:
+When work passes between agents, or between sessions, context gets lost. A handoff should include:
 
 - What was completed, and what was **not**
 - Commands that were run and their results

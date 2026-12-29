@@ -2,7 +2,7 @@
 
 [← Adoption plan](11-adoption.md) · [Contents](../../README.md#contents)
 
-> **In short:** this is a synthesis of public practice, not settled science. Experts disagree on important points, and your results depend on your context.
+This guide summarizes public practice, which is far from settled. Experts disagree on important points, and your results depend on your context.
 
 ## Where experts disagree
 

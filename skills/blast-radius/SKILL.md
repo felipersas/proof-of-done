@@ -5,7 +5,7 @@ description: Find what a change can break outside its own diff, and prove the on
 
 # Blast radius
 
-Listing who calls a function is the easy part; search does that. The work is finding the break that search does not show.
+Search already lists who calls a function. Look for the breaks that search does not show.
 
 ## 1. Find the fact
 
@@ -13,7 +13,7 @@ Read what was added, changed and removed, and what now behaves differently. Then
 
 > This change is safe **only if** ______.
 
-Spend your time on that fact, not on a long list of maybes.
+Spend your time on that fact.
 
 ## 2. Look where search stops
 

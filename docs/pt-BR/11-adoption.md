@@ -2,19 +2,19 @@
 
 [← O ciclo de correção](10-correction-loop.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Limites e fontes →](12-limits-and-sources.md)
 
-> **Em resumo:** comece com um repositório e um tipo de tarefa. Faça as checagens básicas bloquearem antes de acrescentar mais agentes.
+Comece com um repositório e um tipo de tarefa. Faça as checagens básicas bloquearem antes de acrescentar mais agentes.
 
 ## Onde você está hoje?
 
 | Estágio | Sinais | Próximo passo |
 | --- | --- | --- |
-| **0. Manual** | Você testa tudo à mão e devolve os erros ao agente | Um comando que roda todas as checagens |
-| **1. Checado** | Tipos, lint e testes existem, mas rodar é opcional | Fazer com que bloqueiem |
-| **2. Provado** | O agente roda a aplicação e anexa evidência | Revisão independente nas mudanças arriscadas |
-| **3. Revisado** | Os achados são reproduzidos; os níveis de risco estão definidos | Merge automático nas mudanças de baixo risco |
-| **4. Melhorando** | Correções repetidas viram checagens; os resultados são medidos | Ampliar para outros tipos de tarefa |
+| 0. Manual | Você testa tudo à mão e devolve os erros ao agente | Um comando que roda todas as checagens |
+| 1. Checado | Tipos, lint e testes existem, mas rodar é opcional | Fazer com que bloqueiem |
+| 2. Provado | O agente roda a aplicação e anexa evidência | Revisão independente nas mudanças arriscadas |
+| 3. Revisado | Os achados são reproduzidos; os níveis de risco estão definidos | Merge automático nas mudanças de baixo risco |
+| 4. Melhorando | Correções repetidas viram checagens; os resultados são medidos | Ampliar para outros tipos de tarefa |
 
-Não pule estágios. Merge automático sem checagens que bloqueiam é o estágio 0 em velocidade maior.
+Não pule estágios. Com merge automático e sem checagens que bloqueiam, ninguém está verificando nada.
 
 ## O primeiro mês
 
@@ -83,7 +83,7 @@ flowchart LR
 
 ## Mantenha a proporção
 
-O objetivo é gastar menos atenção com o que pode ser verificado, não criar cerimônia. Se um passo não pega nada útil há meses, pergunte se ele ainda merece existir.
+Tudo isso deveria poupar a sua atenção. Se um passo não pega nada útil há meses, pense em removê-lo.
 
 ---
 

@@ -2,7 +2,7 @@
 
 [← Por que a confiança é construída](01-why-trust-is-built.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: O workflow →](03-workflow.md)
 
-> **Em resumo:** combine tipos diferentes de checagem. Deixe as baratas e previsíveis na base e guarde as pessoas para o que só pessoas conseguem julgar.
+Combine tipos diferentes de checagem, com as baratas e previsíveis na base. As pessoas entram por último, no que só uma pessoa consegue julgar.
 
 ## As cinco camadas
 
@@ -10,15 +10,15 @@
 
 | Camada | O que pega | O que deixa passar | Custo por execução | Sempre a mesma resposta? |
 | --- | --- | --- | --- | --- |
-| **1. Fundação** | Classes inteiras de erro, por torná-las difíceis ou impossíveis de escrever | Comportamento errado que ainda é código válido | Quase nenhum | Sim |
-| **2. Checagens automáticas** | Regras conhecidas, regressões, contratos quebrados | Tudo que ninguém escreveu uma checagem para pegar | Baixo | Quase sempre; testes instáveis quebram isso |
-| **3. Prova em execução** | "Compila mas não funciona", tela quebrada, configuração errada | Caminhos que ninguém percorreu | Médio | Depende do ambiente |
-| **4. Revisão independente** | Suposições erradas, casos extremos, diferença entre pedido e resultado | Pontos cegos comuns ao autor e ao revisor | Médio a alto | Não |
-| **5. Julgamento humano** | Objetivo errado, risco inaceitável, decisão ruim de produto | Detalhes, quando há coisa demais para ler | O mais alto | Não |
+| 1. Fundação | Classes inteiras de erro, por torná-las difíceis ou impossíveis de escrever | Comportamento errado que ainda é código válido | Quase nenhum | Sim |
+| 2. Checagens automáticas | Regras conhecidas, regressões, contratos quebrados | Tudo que ninguém escreveu uma checagem para pegar | Baixo | Quase sempre; testes instáveis quebram isso |
+| 3. Prova em execução | "Compila mas não funciona", tela quebrada, configuração errada | Caminhos que ninguém percorreu | Médio | Depende do ambiente |
+| 4. Revisão independente | Suposições erradas, casos extremos, diferença entre pedido e resultado | Pontos cegos comuns ao autor e ao revisor | Médio a alto | Não |
+| 5. Julgamento humano | Objetivo errado, risco inaceitável, decisão ruim de produto | Detalhes, quando há coisa demais para ler | O mais alto | Não |
 
 ## Como as camadas interagem
 
-As camadas funcionam como filtros. Cada uma deve receber trabalho que já passou pela de baixo, para que atenção cara nunca seja gasta com erro barato.
+Cada camada deve receber trabalho que já passou pela de baixo. Ninguém deveria gastar tempo revisando algo que o compilador teria recusado.
 
 ```mermaid
 flowchart LR
@@ -28,17 +28,17 @@ flowchart LR
     style space fill:none,stroke:none
 ```
 
-Os achados também **descem**. Quando uma pessoa pega um problema, pergunte qual camada inferior poderia ter pego:
+Os achados também descem. Quando uma pessoa pega um problema, pergunte qual camada inferior poderia ter pego:
 
-- Um revisor vive apontando o mesmo import → uma regra de lint (camada 2).
-- Um teste vive pegando o mesmo estado inválido → um tipo que não consegue expressá-lo (camada 1).
-- Uma pessoa vive encontrando um botão quebrado → um roteiro automático no navegador (camada 3).
+- Um revisor vive apontando o mesmo import: crie uma regra de lint (camada 2).
+- Um teste vive pegando o mesmo estado inválido: crie um tipo que não consiga expressá-lo (camada 1).
+- Uma pessoa vive encontrando um botão quebrado: automatize esse caminho no navegador (camada 3).
 
-Com o tempo, as camadas de cima veem menos problemas repetidos e mais problemas de fato novos.
+Com o tempo, revisores e pessoas param de ver os mesmos problemas de novo.
 
 ## Onde entram as instruções
 
-`AGENTS.md`, `CLAUDE.md`, skills e prompts ficam **ao lado** da pirâmide. Eles aumentam a chance de uma boa primeira tentativa, mas não respondem passou ou falhou.
+`AGENTS.md`, `CLAUDE.md`, skills e prompts ficam ao lado da pirâmide. Eles aumentam a chance de uma boa primeira tentativa, mas não respondem passou ou falhou.
 
 | Coloque nas instruções | Coloque em uma checagem |
 | --- | --- |
@@ -46,7 +46,7 @@ Com o tempo, as camadas de cima veem menos problemas repetidos e mais problemas 
 | Como escolher entre duas opções válidas | Formatação, nomes, funções proibidas |
 | Fatos que não aparecem no código | "Sempre rode os testes antes de terminar" |
 
-Se quebrar uma regra causaria um incidente, ela não pode existir só nas instruções.
+Se quebrar uma regra causaria um incidente, garanta essa regra também com uma checagem.
 
 ## Onde investir primeiro
 
@@ -56,7 +56,7 @@ Comece pela camada mais baixa que poderia ter pego os seus **três últimos prob
 2. Dar ao agente um jeito de rodar a aplicação.
 3. Acrescentar uma revisão independente só nas mudanças arriscadas.
 
-Colocar um agente revisor em cima de um código sem testes é um erro comum e caro: você paga um modelo para encontrar, às vezes, o que um teste encontraria sempre.
+Evite colocar um agente revisor em um código sem testes. Você pagaria um modelo para encontrar, às vezes, o que um teste encontra sempre.
 
 <details>
 <summary><b>Interpretações erradas comuns</b></summary>

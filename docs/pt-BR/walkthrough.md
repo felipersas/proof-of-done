@@ -2,7 +2,7 @@
 
 [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Por que a confiança é construída →](01-why-trust-is-built.md)
 
-Um pedido, *"deixe o cliente cancelar um pedido"*, em uma loja pequena. Acompanhe o que o agente faz, o que o bloqueia e onde entra uma pessoa.
+Um pedido, *"deixe o cliente cancelar um pedido"*, em uma loja pequena. Isto é o que acontece, da primeira pergunta até o merge.
 
 > Os comandos, o código e as saídas abaixo foram executados de verdade no [projeto de demonstração](../../examples/demo-shop/README.pt-BR.md) e encurtados para caber. A conversa foi escrita para mostrar como as skills devem funcionar; a sua será diferente.
 
@@ -18,7 +18,7 @@ Um pedido, *"deixe o cliente cancelar um pedido"*, em uma loja pequena. Acompanh
 | 6 | Agente | Corrige e cria um teste | Tudo passa |
 | 7 | Você | Lê o resumo e decide | Merge |
 
-Dois erros foram encontrados, e **nenhum dependeu de você perceber**.
+Dois erros foram encontrados e corrigidos antes de você olhar o resultado.
 
 ## 1. Combinar o que é pronto
 
@@ -60,7 +60,7 @@ not ok 3 - refuses an order already shipped
     200 !== 409
 ```
 
-Faltava o item 4. Você não viu nada: a mensagem foi direto para o agente, que acrescentou a condição.
+Faltava o item 4. A mensagem foi direto para o agente, que acrescentou a condição:
 
 ```js
 if (order.status === "shipped") return { status: 409 }
@@ -79,7 +79,7 @@ Os testes chamam a função. O `prove-it` inicia a aplicação e faz as mesmas r
 | Ana tenta cancelar o pedido da Bia | `404` | 3 |
 | Bia tenta cancelar o pedido dela, já enviado | `409` | 4 |
 
-Todo item tem evidência. Muitos processos parariam aqui.
+Agora todo item tem evidência.
 
 ## 4. Outro agente tenta quebrar
 
@@ -91,9 +91,9 @@ first cancel: 200 stock: 12
 second cancel: 200 stock: 14
 ```
 
-**Defeito.** O pedido tinha 2 canecas, e a loja "ganhou" 4. Basta um clique duplo.
+O pedido tinha 2 canecas, e voltaram 4 para o estoque. Basta um clique duplo para acontecer.
 
-Todos os testes estavam verdes, porque **ninguém tinha pensado nesse caso**, nem na lista nem nos testes. É para isso que serve a revisão.
+Todos os testes estavam verdes porque ninguém tinha pensado nesse caso ao escrever a lista e os testes.
 
 ## 5. Corrigir, e garantir que não volte
 
@@ -128,7 +128,7 @@ O `finish-change` termina com algo que você lê em um minuto:
 > **Fora do escopo:** reembolso.
 > **Para desfazer:** reverter o commit. Pedidos já cancelados continuam cancelados.
 
-Você não leu cada linha nem testou à mão. Decidiu três coisas no começo e uma no fim.
+A sua parte foram três decisões no começo e uma no fim.
 
 ## O que cada parte fez?
 

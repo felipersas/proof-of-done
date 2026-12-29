@@ -5,7 +5,7 @@ description: Turn a repeated correction into a check, so the next agent cannot m
 
 # Correct
 
-Assume the worst case: the next agent sees only the files it opened, copies the nearest example and takes the shortest path that works. A sentence in the instructions does not fail when ignored. A check does.
+Assume the worst case: the next agent sees only the files it opened, copies the nearest example and takes the shortest path that works. That agent can ignore a sentence in the instructions, but it cannot ignore a check that fails.
 
 ## 1. Name the type of mistake
 

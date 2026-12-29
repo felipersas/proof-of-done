@@ -2,7 +2,7 @@
 
 [Contents](../../README.md#contents) · [Next: Why trust is built →](01-why-trust-is-built.md)
 
-One request, *"let customers cancel an order"*, in a small shop. Follow what the agent does, what blocks it, and where a person comes in.
+One request, *"let customers cancel an order"*, in a small shop. This is what happens from the first question to the merge.
 
 > The commands, code and outputs below were really executed on the [demo project](../../examples/demo-shop/README.md), shortened to fit. The conversation was written to show how the skills are meant to work; yours will be different.
 
@@ -18,7 +18,7 @@ One request, *"let customers cancel an order"*, in a small shop. Follow what the
 | 6 | Agent | Fixes it and creates a test | Everything passes |
 | 7 | You | Read the summary and decide | Merge |
 
-Two mistakes were found, and **neither depended on you noticing**.
+Two mistakes were found and fixed before you looked at the result.
 
 ## 1. Agree on what is done
 
@@ -60,7 +60,7 @@ not ok 3 - refuses an order already shipped
     200 !== 409
 ```
 
-Item 4 was missing. You saw nothing: the message went straight to the agent, which added the condition.
+Item 4 was missing. The message went straight to the agent, which added the condition:
 
 ```js
 if (order.status === "shipped") return { status: 409 }
@@ -79,7 +79,7 @@ Tests call the function. `prove-it` starts the application and makes the same re
 | Ana tries to cancel Bia's order | `404` | 3 |
 | Bia tries to cancel her shipped order | `409` | 4 |
 
-Every item has evidence. Many processes would stop here.
+Every item now has evidence.
 
 ## 4. Someone else tries to break it
 
@@ -91,9 +91,9 @@ first cancel: 200 stock: 12
 second cancel: 200 stock: 14
 ```
 
-**Defect.** The order had 2 mugs, and the shop "gained" 4. A double click is enough.
+The order had 2 mugs and the shop got 4 back. A double click is enough to cause it.
 
-All the tests were green, because **nobody had thought of this case**, not in the list and not in the tests. That is what review is for.
+All the tests were green because nobody had thought of this case when writing the list or the tests.
 
 ## 5. Fix, and make sure it stays fixed
 
@@ -128,7 +128,7 @@ second cancel: 409 stock: 12
 > **Out of scope:** refund.
 > **To undo:** revert the commit. Orders already cancelled stay cancelled.
 
-You did not read every line or test by hand. You decided three things at the beginning and one at the end.
+Your part was three decisions at the beginning and one at the end.
 
 ## What did each part do?
 

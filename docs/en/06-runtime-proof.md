@@ -2,7 +2,7 @@
 
 [← Architecture rules](05-architecture-rules.md) · [Contents](../../README.md#contents) · [Next: Independent review →](07-independent-review.md)
 
-> **In short:** passing tests show that the tests pass. To know that the change does what was asked, run it and record what happened.
+Tests can pass while the feature does not work. Run the change the way a user would, and record what happened.
 
 ## The proof loop
 
@@ -16,24 +16,24 @@ flowchart LR
     style space fill:none,stroke:none
 ```
 
-The step people miss is **opening the evidence**. A screenshot of a blank page or an endless spinner is still a screenshot.
+People often forget to open the evidence. The screenshot may show a blank page or an endless spinner.
 
 ## Which evidence to use
 
 | Kind of change | Good evidence | Not enough |
 | --- | --- | --- |
-| **Screen** | Screenshot before and after, console errors, failed requests | "The component renders" |
-| **Interaction** | A recording or script of the full path, with the state **after** the action | A screenshot of the button |
-| **API** | Real request and response, including a refused one | A mocked response |
-| **Background job** | Log with an identifier, plus the resulting record | "The job was queued" |
-| **Bug fix** | A test that failed before and passes after | A test written only after the fix |
-| **Performance** | Same measurement before and after, with the conditions | "It feels faster" |
-| **Migration** | Run against a copy, with row counts before and after | "The SQL is valid" |
-| **Refactor** | Same tests passing, with no tests edited | Tests changed to match the new code |
+| Screen | Screenshot before and after, console errors, failed requests | "The component renders" |
+| Interaction | A recording or script of the full path, with the state **after** the action | A screenshot of the button |
+| API | Real request and response, including a refused one | A mocked response |
+| Background job | Log with an identifier, plus the resulting record | "The job was queued" |
+| Bug fix | A test that failed before and passes after | A test written only after the fix |
+| Performance | Same measurement before and after, with the conditions | "It feels faster" |
+| Migration | Run against a copy, with row counts before and after | "The SQL is valid" |
+| Refactor | Same tests passing, with no tests edited | Tests changed to match the new code |
 
 ## Prove the refusal too
 
-For anything involving permissions, money or messages, showing that the allowed case works is half of the proof. Also show that:
+For anything involving permissions, money or messages, test the refusals as well as the allowed case. Show that:
 
 - The wrong user is refused.
 - Running it twice does not duplicate the effect.
@@ -72,11 +72,11 @@ Screenshots and logs may contain personal data, tokens or customer messages. Use
 
 ## When you cannot verify
 
-It happens: no access, no environment, expired session. Say so plainly, with the reason and what is missing:
+Sometimes there is no access, no environment, or the session expired. Say so, with the reason and what is missing:
 
 > **Not verified:** the checkout screen. The staging session expired. Types and tests passed; nobody opened the page.
 
-This helps the reader decide. "Should work" does not.
+The reader can then decide whether that is acceptable. Never write "should work" in its place.
 
 <details>
 <summary><b>Testing the tests</b></summary>
@@ -86,7 +86,7 @@ Generated tests can pass without protecting anything. Ask:
 1. If I break the behaviour, does this test fail?
 2. If I change only the internals, does it still pass?
 
-If the answer to either is no, rewrite it. **Mutation testing** automates the first question by introducing small faults and counting how many your tests notice. Use it on the few files where a silent mistake would be costly.
+If the answer to either is no, rewrite it. **Mutation testing** automates the first question by introducing small faults and counting how many your tests notice. Use it on the few files where a silent mistake would be costly. The [toolkit](toolkit.md) can set it up.
 
 </details>
 

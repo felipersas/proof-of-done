@@ -4,9 +4,9 @@
 
 [Leia em português](README.pt-BR.md)
 
-You ask an agent for something. It says "done". You try it, and it isn't.
+You ask an agent for something, it says "done", and when you try it, something is missing.
 
-This guide shows how to make the agent **prove** that it finished: a simple process, rules that cannot be ignored, and skills ready to install.
+This repository has a process, hooks and skills that make the agent show evidence before it says "done", and stop it while the checks fail.
 
 ## How it works
 
@@ -30,7 +30,7 @@ When the same mistake shows up twice, it becomes an automatic check.
 
 <img src="assets/verification-pyramid.en.svg" alt="The verification pyramid, from bottom to top: foundations, automated checks, runtime proof, independent review and human judgement" width="640">
 
-Start at the bottom. What code can guarantee should not depend on a reminder in the prompt, or on someone noticing.
+Start at the bottom. If code can enforce a rule, do not leave it to the prompt or to whoever is reviewing.
 
 ## Start here
 
@@ -58,7 +58,7 @@ Start at the bottom. What code can guarantee should not depend on a reminder in 
 | **Instructions** (added by the setup) | Always read, and say when to use each skill | No, but they help a lot |
 | **Hooks** (turned on by the setup) | Before commands, after edits and before finishing | **Yes.** It does not depend on the agent |
 
-That is why installing is not enough: without the setup, nothing stops the agent from saying "done" while the tests fail.
+Without the setup, nothing stops the agent from saying "done" while the tests fail.
 
 </details>
 

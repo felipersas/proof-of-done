@@ -4,9 +4,9 @@
 
 [Read in English](README.md)
 
-Você pede algo a um agente. Ele diz "pronto". Você testa, e não está.
+Você pede algo a um agente, ele diz "pronto" e, quando você testa, falta alguma coisa.
 
-Este guia mostra como fazer o agente **provar** que terminou: um processo simples, regras que não podem ser ignoradas e skills prontas para instalar.
+Este repositório tem um processo, hooks e skills que fazem o agente mostrar evidência antes de dizer "pronto", e que o seguram enquanto as checagens falham.
 
 ## Como funciona
 
@@ -30,7 +30,7 @@ Quando o mesmo erro aparece duas vezes, ele vira uma checagem automática.
 
 <img src="assets/verification-pyramid.pt-BR.svg" alt="A pirâmide de verificação, de baixo para cima: fundação, checagens automáticas, prova em execução, revisão independente e julgamento humano" width="640">
 
-Comece pela base. O que o código consegue garantir não deve depender de um lembrete no prompt nem de alguém perceber.
+Comece pela base. Se o código consegue garantir uma regra, não deixe isso para o prompt nem para quem revisa.
 
 ## Comece aqui
 
@@ -58,7 +58,7 @@ Comece pela base. O que o código consegue garantir não deve depender de um lem
 | **Instruções** (criadas pelo setup) | São sempre lidas e dizem quando usar cada skill | Não, mas ajudam bastante |
 | **Hooks** (ligados pelo setup) | Antes de comandos, depois de edições e antes de terminar | **Sim.** Não depende do agente |
 
-Por isso instalar não basta: sem o setup, nada impede o agente de dizer "pronto" com os testes falhando.
+Sem o setup, nada impede o agente de dizer "pronto" com os testes falhando.
 
 </details>
 

@@ -5,7 +5,7 @@ description: Try to break a change before it is merged, accepting only findings 
 
 # Interrogate
 
-An ordinary review reads the diff and gives opinions, and wrong ones sound like right ones. This one accepts only what was **run**. It fixes nothing: it reports.
+Report only problems that were reproduced by running something. Do not fix anything.
 
 ## 1. Frame it
 

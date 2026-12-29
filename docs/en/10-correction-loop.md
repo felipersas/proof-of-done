@@ -2,7 +2,7 @@
 
 [← Agents that talk to people](09-conversational-agents.md) · [Contents](../../README.md#contents) · [Next: Adoption plan →](11-adoption.md)
 
-> **In short:** correcting an agent fixes today's work. Turning the correction into a check fixes the next hundred.
+If you correct an agent twice for the same mistake, write a check for it. The next agent will not have seen your correction.
 
 ## From correction to check
 
@@ -14,18 +14,18 @@ flowchart LR
     style space fill:none,stroke:none
 ```
 
-The last step keeps instructions short. Every line in the instructions file is read in every session, and a line that code already enforces is a cost with no benefit.
+The last step keeps instructions short. Every line in the instructions file is read in every session, and a line that code already enforces only takes up space.
 
 ## Example
 
 | Step | What happened |
 | --- | --- |
-| **Correction** | "You called the payment provider directly from the page again." |
-| **Type of mistake** | Interface code skipping the service that checks permissions |
-| **Wrong fix** | Adding "NEVER call the provider directly!!!" to the instructions |
-| **Right fix** | A lint rule that forbids that import outside `services/`, with a message pointing to `chargeOrder()` |
-| **Proof** | The old commit fails the new rule |
-| **Cleanup** | The sentence in the instructions is removed |
+| Correction | "You called the payment provider directly from the page again." |
+| Type of mistake | Interface code skipping the service that checks permissions |
+| Wrong fix | Adding "NEVER call the provider directly!!!" to the instructions |
+| Right fix | A lint rule that forbids that import outside `services/`, with a message pointing to `chargeOrder()` |
+| Proof | The old commit fails the new rule |
+| Cleanup | The sentence in the instructions is removed |
 
 <details>
 <summary><b>Keep a record of what enforces what</b></summary>
@@ -47,19 +47,19 @@ Few numbers, reviewed regularly:
 
 | Measure | A bad sign |
 | --- | --- |
-| **Changes reverted or fixed soon after merge** | Rising while volume grows |
-| **Repeated corrections** | The same type of mistake appearing twice |
-| **Rework before merge** | Many rounds per change: the spec or plan is weak |
-| **Work reported as done that was not** | Anything above zero deserves investigation |
-| **Time a person spends per change** | Not falling, even with more automation |
-| **Cost per accepted change** | Rising without better quality |
+| Changes reverted or fixed soon after merge | Rising while volume grows |
+| Repeated corrections | The same type of mistake appearing twice |
+| Rework before merge | Many rounds per change: the spec or plan is weak |
+| Work reported as done that was not | Anything above zero deserves investigation |
+| Time a person spends per change | Not falling, even with more automation |
+| Cost per accepted change | Rising without better quality |
 
-Avoid measuring lines of code or number of pull requests by themselves. They show activity, not value.
+Avoid measuring lines of code or number of pull requests by themselves. Both go up when agents do more work, useful or not.
 
 <details>
 <summary><b>Keep the system healthy</b></summary>
 
-Checks also age. About once a month:
+About once a month:
 
 - **Remove** checks that nobody understands or that only create noise.
 - **Fix or delete** flaky tests. A check that fails at random teaches everyone to ignore failures.

@@ -5,7 +5,7 @@ description: Fix a bug by reproducing it first with a check that fails. Use when
 
 # Fix a bug
 
-A fix without a reproduction is a guess. The check that failed before and passes after is the proof.
+Start with a check that fails because of the bug. When it passes, you have the proof.
 
 ## 1. Understand what is wrong
 

@@ -2,25 +2,25 @@
 
 [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: A pirâmide de verificação →](02-verification-pyramid.md)
 
-> **Em resumo:** "pronto" é uma afirmação. A confiança vem da evidência de que ela é verdadeira, obtida por algo além da certeza do próprio agente.
+Quando um agente diz "pronto", ele está fazendo uma afirmação. Dá para confiar nela depois que algo além do próprio agente a confirmou.
 
 ## O problema
 
 Você dá uma tarefa a um agente. Ele planeja, edita arquivos, roda alguns comandos e diz que deu certo. Aí você testa e algo está quebrado. Você avisa, ele corrige, e outra coisa está faltando.
 
-Nesse ciclo, **o sistema de verificação é você**. Funciona com um agente e poucas tarefas. Deixa de funcionar quando os agentes produzem mais do que você consegue conferir.
+Nesse ciclo, quem verifica é você. Funciona com um agente e poucas tarefas, até os agentes produzirem mais do que você consegue conferir.
 
-## Três coisas que parecem confiança
+## Por que um modelo ou prompt melhor não basta
 
 | Parece confiança | Por que não basta |
 | --- | --- |
-| **Um modelo melhor** | Ele erra menos, mas você ainda precisa saber quais resultados estão errados. Capacidade e confiabilidade são coisas diferentes. |
-| **Um prompt maior** | Instruções mudam o que é provável. Não garantem um resultado, e nada falha quando uma delas é ignorada. |
-| **Um relato confiante** | Quem escreveu o relato foi o mesmo sistema que cometeu o erro. |
+| Um modelo melhor | Ele erra menos, mas você ainda precisa saber quais resultados estão errados. Capacidade e confiabilidade são coisas diferentes. |
+| Um prompt maior | Instruções mudam o que é provável. Não garantem um resultado, e nada falha quando uma delas é ignorada. |
+| Um relato confiante | Quem escreveu o relato foi o mesmo sistema que cometeu o erro. |
 
 ## Como é a confiança neste guia
 
-Confiança é específica. Você não confia "no agente"; confia **neste tipo de mudança, neste código, com estas checagens**.
+Confiar "no agente" de modo geral faz pouco sentido. Dá para confiar nele em um tipo de mudança, em um código, com as checagens que existem ali.
 
 ```mermaid
 flowchart LR
@@ -36,21 +36,21 @@ flowchart LR
     style space fill:none,stroke:none
 ```
 
-Duas perguntas importam em qualquer trabalho:
+Em qualquer trabalho, pergunte:
 
-1. **Que evidência eu tenho?**
-2. **O que essa evidência deixaria passar?**
+1. Que evidência eu tenho?
+2. O que essa evidência deixaria passar?
 
-A segunda é a que costuma ser pulada. Uma suíte de testes verde não diz nada sobre uma tela que nenhum teste abre.
+Quase todo mundo pula a segunda. Uma suíte de testes verde não diz nada sobre uma tela que nenhum teste abre.
 
 ## O que é uma boa evidência
 
 Uma evidência é útil quando é:
 
 - **Reproduzível.** Outra pessoa roda o mesmo comando e vê o mesmo resultado.
-- **Relevante.** Cobre o comportamento que foi pedido, não algo parecido.
+- **Relevante.** Cobre o comportamento que foi pedido.
 - **Capaz de falhar.** Uma checagem que nunca falhou talvez não esteja checando nada.
-- **Recente.** Foi produzida depois da última mudança, não antes.
+- **Recente.** Foi produzida depois da última mudança.
 - **Independente.** Não depende só da opinião de quem fez.
 
 <details>
@@ -58,20 +58,20 @@ Uma evidência é útil quando é:
 
 | Termo | Significado |
 | --- | --- |
-| **Agente** | Um modelo que usa ferramentas em ciclo para chegar a um objetivo |
-| **Harness** | Tudo em volta do modelo: ferramentas, permissões, hooks, contexto, novas tentativas |
-| **Checagem** | Algo que responde passou ou falhou |
-| **Portão** | Um ponto que o trabalho não atravessa enquanto uma checagem falha |
-| **Prova** | A evidência registrada de que um comportamento funciona |
-| **Trava** | Uma regra garantida pelo código ou pelo ambiente |
-| **Eval** | Um teste repetível do comportamento de um sistema de IA |
-| **Trace** | O registro completo de uma execução do agente: mensagens, chamadas de ferramentas e resultados |
+| Agente | Um modelo que usa ferramentas em ciclo para chegar a um objetivo |
+| Harness | Tudo em volta do modelo: ferramentas, permissões, hooks, contexto, novas tentativas |
+| Checagem | Algo que responde passou ou falhou |
+| Portão | Um ponto que o trabalho não atravessa enquanto uma checagem falha |
+| Prova | A evidência registrada de que um comportamento funciona |
+| Trava | Uma regra garantida pelo código ou pelo ambiente |
+| Eval | Um teste repetível do comportamento de um sistema de IA |
+| Trace | O registro completo de uma execução do agente: mensagens, chamadas de ferramentas e resultados |
 
 </details>
 
-## A regra para guardar
+## Quando nada foi verificado
 
-> Se ninguém verificou e nada poderia ter falhado, diga que está **não verificado**. Esse é um estado válido. Dizer que está pronto não é.
+> Se ninguém verificou e nada poderia ter falhado, diga que está **não verificado**, nunca que está pronto.
 
 ---
 

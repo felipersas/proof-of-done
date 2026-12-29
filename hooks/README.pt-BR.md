@@ -55,9 +55,9 @@ Tudo fica em `.claude/verify.json`:
 
 ## Bom saber
 
-- Se nada mudou na sessão, o `proof-gate` não roda nada. Uma conversa não custa tempo.
+- Se nada mudou na sessão, o `proof-gate` não roda nada.
 - Um `onStop` vazio, ou um `verify.json` quebrado ou removido no meio da sessão, conta como falha.
-- Depois de instalar, quebre um teste de propósito e veja bloquear. Um hook que ninguém viu falhar pode não estar funcionando.
+- Depois de instalar, quebre um teste de propósito e veja bloquear. Se você nunca viu falhar, não sabe se funciona.
 - Os comandos do `verify.json` rodam com as suas permissões. Leia esse arquivo antes de trabalhar em um repositório em que não confia.
 - Eles **não** são uma barreira de segurança: um script pode esconder um comando. Para isso, use permissões, sandbox e proteção da branch.
 

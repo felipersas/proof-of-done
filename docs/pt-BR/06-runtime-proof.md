@@ -2,7 +2,7 @@
 
 [← Regras de arquitetura](05-architecture-rules.md) · [Conteúdo](../../README.pt-BR.md#conteúdo) · [Próximo: Revisão independente →](07-independent-review.md)
 
-> **Em resumo:** testes passando mostram que os testes passam. Para saber se a mudança faz o que foi pedido, rode e registre o que aconteceu.
+Os testes podem passar e a funcionalidade não funcionar. Rode a mudança como um usuário faria e registre o que aconteceu.
 
 ## O ciclo da prova
 
@@ -16,24 +16,24 @@ flowchart LR
     style space fill:none,stroke:none
 ```
 
-O passo que costuma ser esquecido é **abrir a evidência**. Uma captura de uma página em branco ou de um carregamento eterno ainda é uma captura.
+Muita gente esquece de abrir a evidência. A captura pode mostrar uma página em branco ou um carregamento que não termina.
 
 ## Qual evidência usar
 
 | Tipo de mudança | Boa evidência | Não basta |
 | --- | --- | --- |
-| **Tela** | Captura antes e depois, erros do console, requisições que falharam | "O componente renderiza" |
-| **Interação** | Gravação ou roteiro do caminho inteiro, com o estado **depois** da ação | Uma captura do botão |
-| **API** | Requisição e resposta reais, incluindo uma recusada | Uma resposta simulada |
-| **Tarefa em segundo plano** | Log com um identificador e o registro resultante | "A tarefa foi para a fila" |
-| **Correção de bug** | Um teste que falhava antes e passa depois | Um teste escrito só depois da correção |
-| **Desempenho** | A mesma medição antes e depois, com as condições | "Parece mais rápido" |
-| **Migration** | Execução em uma cópia, com contagem de linhas antes e depois | "O SQL é válido" |
-| **Refatoração** | Os mesmos testes passando, sem editar nenhum | Testes alterados para combinar com o código novo |
+| Tela | Captura antes e depois, erros do console, requisições que falharam | "O componente renderiza" |
+| Interação | Gravação ou roteiro do caminho inteiro, com o estado **depois** da ação | Uma captura do botão |
+| API | Requisição e resposta reais, incluindo uma recusada | Uma resposta simulada |
+| Tarefa em segundo plano | Log com um identificador e o registro resultante | "A tarefa foi para a fila" |
+| Correção de bug | Um teste que falhava antes e passa depois | Um teste escrito só depois da correção |
+| Desempenho | A mesma medição antes e depois, com as condições | "Parece mais rápido" |
+| Migration | Execução em uma cópia, com contagem de linhas antes e depois | "O SQL é válido" |
+| Refatoração | Os mesmos testes passando, sem editar nenhum | Testes alterados para combinar com o código novo |
 
 ## Prove também a recusa
 
-Em tudo que envolve permissão, dinheiro ou mensagens, mostrar que o caso permitido funciona é metade da prova. Mostre também que:
+Em tudo que envolve permissão, dinheiro ou mensagens, teste as recusas além do caso permitido. Mostre que:
 
 - O usuário errado é recusado.
 - Rodar duas vezes não duplica o efeito.
@@ -72,11 +72,11 @@ Capturas e logs podem conter dados pessoais, tokens ou mensagens de clientes. Us
 
 ## Quando não der para verificar
 
-Acontece: sem acesso, sem ambiente, sessão vencida. Diga isso com clareza, com o motivo e o que falta:
+Às vezes falta acesso, falta ambiente ou a sessão venceu. Diga isso, com o motivo e o que falta:
 
 > **Não verificado:** a tela de pagamento. A sessão do ambiente de testes venceu. Tipos e testes passaram; ninguém abriu a página.
 
-Isso ajuda quem lê a decidir. "Deve funcionar" não ajuda.
+Assim quem lê decide se é aceitável. Nunca escreva "deve funcionar" no lugar disso.
 
 <details>
 <summary><b>Testar os testes</b></summary>
@@ -86,7 +86,7 @@ Testes gerados podem passar sem proteger nada. Pergunte:
 1. Se eu quebrar o comportamento, este teste falha?
 2. Se eu mudar só a parte interna, ele continua passando?
 
-Se a resposta a qualquer uma for não, reescreva. O **teste de mutação** automatiza a primeira pergunta: introduz pequenos defeitos e conta quantos os seus testes percebem. Use nos poucos arquivos em que um erro silencioso sairia caro.
+Se a resposta a qualquer uma for não, reescreva. O **teste de mutação** automatiza a primeira pergunta: introduz pequenos defeitos e conta quantos os seus testes percebem. Use nos poucos arquivos em que um erro silencioso sairia caro. O [toolkit](toolkit.md) pode configurá-lo.
 
 </details>
 

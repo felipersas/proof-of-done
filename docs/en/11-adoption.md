@@ -2,19 +2,19 @@
 
 [← The correction loop](10-correction-loop.md) · [Contents](../../README.md#contents) · [Next: Limits and sources →](12-limits-and-sources.md)
 
-> **In short:** start with one repository and one type of task. Get the basic checks blocking before adding more agents.
+Start with one repository and one type of task. Get the basic checks blocking before adding more agents.
 
 ## Where are you today?
 
 | Stage | Signs | Next step |
 | --- | --- | --- |
-| **0. Manual** | You test everything by hand and report bugs back to the agent | One command that runs all checks |
-| **1. Checked** | Types, lint and tests exist, but running them is optional | Make them block |
-| **2. Proven** | The agent runs the application and attaches evidence | Independent review for risky changes |
-| **3. Reviewed** | Findings are reproduced; risk levels are defined | Automatic merge for low-risk changes |
-| **4. Improving** | Repeated corrections become checks; results are measured | Expand to other types of task |
+| 0. Manual | You test everything by hand and report bugs back to the agent | One command that runs all checks |
+| 1. Checked | Types, lint and tests exist, but running them is optional | Make them block |
+| 2. Proven | The agent runs the application and attaches evidence | Independent review for risky changes |
+| 3. Reviewed | Findings are reproduced; risk levels are defined | Automatic merge for low-risk changes |
+| 4. Improving | Repeated corrections become checks; results are measured | Expand to other types of task |
 
-Do not skip stages. Automatic merge without blocking checks is stage 0 at a higher speed.
+Do not skip stages. With automatic merge and no blocking checks, nobody is verifying anything.
 
 ## The first month
 
@@ -83,7 +83,7 @@ flowchart LR
 
 ## Keep it proportional
 
-The goal is to spend less attention on work that can be checked, not to add ceremony. If a step has not caught anything useful in months, ask whether it still deserves to exist.
+All of this should save you attention. If a step has not caught anything useful in months, consider removing it.
 
 ---
 

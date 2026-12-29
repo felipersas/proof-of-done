@@ -5,7 +5,7 @@ description: Check that a change is really finished before saying so. Use before
 
 # Finish the change
 
-"Done" is a claim. Collect what supports it, and be open about what does not.
+Collect the evidence that the change is finished, and say what was not verified.
 
 ## 1. Checks
 
@@ -26,7 +26,7 @@ Read all of it once, as if someone else had written it:
 
 ## 4. After the merge
 
-Merged does not always mean live. List what still depends on someone: deploy, migration, configuration, permission, reprocessing old data, telling users.
+List what still depends on someone: deploy, migration, configuration, permission, reprocessing old data, telling users.
 
 ## 5. Risk
 

@@ -2,7 +2,7 @@
 
 [← Plano de adoção](11-adoption.md) · [Conteúdo](../../README.pt-BR.md#conteúdo)
 
-> **Em resumo:** isto é uma síntese de práticas públicas, não ciência consolidada. Especialistas discordam em pontos importantes, e o seu resultado depende do seu contexto.
+Este guia resume práticas públicas, que ainda estão longe de ser consenso. Especialistas discordam em pontos importantes, e o seu resultado depende do seu contexto.
 
 ## Onde os especialistas discordam
 
