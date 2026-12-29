@@ -36,6 +36,14 @@ describe("without installing anything", () => {
     assert.match(stdout, /mutation .* can be added/)
   })
 
+  it("offers type rules only for TypeScript", () => {
+    files(shop)
+    assert.match(run("plan").stdout, /type-safety .* TypeScript only/)
+    assert.match(run("add", "--only", "type-safety", "--write").stdout, /skip  type-safety: TypeScript only/)
+    files({ "tsconfig.json": "{}" })
+    assert.match(run("plan").stdout, /type-safety .* can be added/)
+  })
+
   it("does not offer mutation testing without tests", () => {
     files({ "package.json": {} })
     assert.match(run("plan").stdout, /mutation .* needs tests first/)

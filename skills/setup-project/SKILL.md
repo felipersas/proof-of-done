@@ -1,76 +1,86 @@
 ---
 name: setup-project
-description: Set up verification in a project, or show an overview of what it already has. Use right after installing these skills, when asked to "set up proof-of-done", "prepare this project for agents", or "how well is this project verified?".
+description: Set up verification in a project, or show an overview of what it already has. Use right after installing these skills, when asked to "set up proof-of-done", "prepare this project for agents", "set limits for the agent", or "how well is this project verified?".
 ---
 
 # Set up the project
 
-Installing the skills lets the agent use them. This setup prepares the **project**: when to use each skill, and checks that block "done" while something fails.
+One conversation that leaves the project ready: which checks block the agent, how complex the code can be, how strict the types are, which folder can import which, and which commands are forbidden.
 
 Speak the person's language. Change nothing before they approve.
 
-## 1. Overview
+`init.mjs` below is in the `scripts` folder of this skill.
 
-Run the script in this skill's folder:
-
-```bash
-node <this skill's folder>/scripts/setup.mjs inspect .
-```
-
-It only looks at files. Complete it yourself: read the main folders and the existing instructions, then **run each command it found** and note whether it passes and how long it takes.
-
-Show the person, briefly: what the project does, the table with the real results, and the **one** gap that matters most.
-
-If they only wanted an overview, stop here.
-
-## 2. Ask what the code does not tell
-
-At most three questions, one at a time, each with your suggestion:
-
-1. What causes real damage here if it goes wrong? (payments, messages, customer data)
-2. Which level? Recommend one:
-   - **Light**: only the instructions about when to use each skill. For trying it out, or when there are no checks yet.
-   - **Standard**: also blocks risky commands and refuses "done" while the checks fail. For projects whose checks pass and take less than about three minutes.
-3. Is it for the whole team, or only for this person? For the team, the files go in the repository.
-
-If the checks **fail today**, recommend light and fixing them first: otherwise every session starts blocked.
-
-## 3. Preview and apply
+## 1. Look
 
 ```bash
-node <this skill's folder>/scripts/setup.mjs apply . --level <light|standard>
+node <this skill's folder>/scripts/init.mjs --dry-run .
 ```
 
-Show the list of files. After approval, run it again with `--write`. It never replaces what exists, and it is safe to run again.
+It runs the project's own checks, measures them, and lists what it would change. Then read what the script cannot know: the main folders, the real imports between them, the existing instructions, and the scripts that deploy, reset data or send messages.
 
-Then, with what the person said causes damage:
+If the person only wanted an overview, show what exists, what is missing and the **one** gap that matters most. Stop there.
 
-- add one or two lines to the instructions;
-- suggest entries for `block` (commands this project should never run) and `protect` (files that need approval) in `.claude/verify.json`. Look for candidates in the scripts: production deploys, database resets, real messages.
+## 2. Propose everything at once
 
-The agent needs approval to edit `verify.json` from now on. That is intended.
+Show **one table** with your recommendation for this project, so the person can simply agree:
 
-## 4. Prove that it works
+| What | Recommend | How to decide |
+| --- | --- | --- |
+| Level | `standard` | `light` if no check passes today: it only adds instructions |
+| Checks before finishing | Those that pass and take under three minutes in total | The slow ones stay in CI |
+| Complexity | 15 | Lower only if the code is already below it |
+| Types | `type-safety`, in TypeScript | Forbids `any`, `!` and `@ts-ignore`, and requires strict mode when the project already passes it |
+| Imports | No cycles, plus one to three folder rules | From the imports you read. Name the folder, what it cannot import, and what to use instead |
+| Dead code, mutation | Off, unless there is a reason | Mutation needs tests and one to three critical files |
+| Forbidden commands | Project commands that cause damage | `prisma db push`, production deploys, real messages |
+| Files that need approval | CI, and the most sensitive folder | |
 
-For standard:
+Then ask at most two questions:
 
-1. Break a small test on purpose.
-2. Run the gate and see it refuse, with exit code 2. It is `hooks/proof-gate.mjs` in the plugin, two folders above this skill, or `.claude/hooks/proof-gate.mjs` when the hooks were copied:
+1. What do you want to change in this table?
+2. What here causes real damage if it goes wrong? Skip it if the code already answers.
+
+Old violations are recorded and do not block anyone. Say it, because people worry about this.
+
+In languages other than JavaScript and TypeScript the limits are not ready-made. Set up the rest, and offer the usual tool of that language or `guard-architecture`.
+
+## 3. Apply
+
+After approval, one command with what was agreed:
+
+```bash
+node <this skill's folder>/scripts/init.mjs . --yes --plugin none --only complexity,type-safety,imports \
+  --forbid "src/ui->src/data: Go through src/services."
+```
+
+Other options: `--level light`, `--only none`, `--max-complexity 12`, `--critical src/payments.ts`, `--ci`. It never replaces what exists, and it is safe to run again. If this skill was not installed as a plugin, run `setup.mjs apply . --level standard --copy-hooks --write` first, so that the project gets the hooks.
+
+Then add the forbidden commands to `block` and the files to `protect`, in `.claude/verify.json`:
+
+```json
+"block": [{ "contains": "prisma db push", "message": "Create a migration instead." }],
+"protect": [".github/workflows"]
+```
+
+If something the person should know cannot be a check, add one or two lines to the instructions.
+
+## 4. Prove
+
+The script already planted a mistake for each limit and showed whether it was caught. Show that table. If one was **not caught**, fix it or remove it.
+
+Then see the gate refuse: break a small test, run the command below, expect exit code 2, and undo the change. The gate is `hooks/proof-gate.mjs` in the plugin, two folders above this skill, or `.claude/hooks/proof-gate.mjs` when the hooks were copied.
 
 ```bash
 echo '{"session_id":"setup-test"}' | CLAUDE_PROJECT_DIR="$PWD" node <path to proof-gate.mjs>
 ```
 
-3. Undo the change and see it pass.
-
-Settings may only take effect in a new session: tell the person to open one.
-
 ## 5. Hand over
 
-Finish with:
-
-- what was added, and how to remove it;
-- what is still missing, in order of importance. Suggest `add-checks` for complexity limits, forbidden imports, dead code or mutation testing, and CI if nothing runs on pull requests;
-- one real task to start with, using `define-done`.
+- What now blocks, and how many old violations were recorded
+- What was left out, and why: a check that fails today, one that is too slow
+- How to change it: the limits are in the files that were created, and the agent asks for approval to edit them
+- How to see if it works: `init.mjs doctor`. How to undo it: `init.mjs remove`, with `--checks` to also remove the limits
+- One real task to start with, using `define-done`, in a **new session**, because the hooks start with it
 
 Do not commit unless asked.

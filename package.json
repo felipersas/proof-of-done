@@ -1,0 +1,10 @@
+{
+  "name": "proof-of-done",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Makes AI agents prove their work before saying \"done\".",
+  "license": "MIT",
+  "repository": "github:felipersas/proof-of-done",
+  "bin": { "proof-of-done": "skills/setup-project/scripts/init.mjs" },
+  "engines": { "node": ">=22" }
+}

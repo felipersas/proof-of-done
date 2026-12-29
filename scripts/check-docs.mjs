@@ -72,6 +72,9 @@ for (const hook of readdirSync(path.join(root, "hooks")).filter((file) => /^(?!.
   }
 }
 
+const version = (file) => JSON.parse(readFileSync(path.join(root, file), "utf8")).version
+if (version("package.json") !== version(".claude-plugin/plugin.json")) problems.push("package.json and .claude-plugin/plugin.json have different versions.")
+
 const skillsDir = path.join(root, "skills")
 const skills = readdirSync(skillsDir, { withFileTypes: true }).filter((entry) => entry.isDirectory())
 const catalogs = ["README.md", "README.pt-BR.md"].map((name) => [name, readFileSync(path.join(skillsDir, name), "utf8")])

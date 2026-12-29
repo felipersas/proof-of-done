@@ -52,6 +52,8 @@ const configs = (pattern) => topLevel.filter((file) => pattern.test(file))
 
 const COMPLEXITY = "eslint.complexity.mjs"
 const COMPLEXITY_BASELINE = "eslint.complexity.baseline.json"
+const TYPES = "eslint.types.mjs"
+const TYPES_BASELINE = "eslint.types.baseline.json"
 const IMPORTS = ".dependency-cruiser.cjs"
 const IMPORTS_BASELINE = ".dependency-cruiser-known-violations.json"
 const MUTATION = "stryker.config.json"
@@ -108,6 +110,43 @@ export default config
 `
 }
 
+/** Rules that need type information fail on files outside tsconfig.json, so they are optional. */
+function typesConfig(withTypes, outside = []) {
+  return `import tseslint from "typescript-eslint"
+
+/** Ways around the type checker. Comments cannot turn these off. Old violations are in ${TYPES_BASELINE}. */
+const config = [
+  { ignores: ["**/{node_modules,dist,build,out,coverage,generated,vendor,.next,.stryker-tmp}/**", "**/{tests,test,__tests__,__mocks__,e2e}/**", "**/*.{test,spec,stories}.*", "**/*.d.ts"] },
+${outside.length > 0 ? `  // Outside tsconfig.json, so there is no type information for them.\n  { ignores: ${JSON.stringify(outside)} },\n` : ""}  {
+    files: ["**/*.{ts,tsx,mts,cts}"],
+    languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true }${withTypes ? ", projectService: true" : ""} } },
+    linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: "off" },
+    plugins: { "@typescript-eslint": tseslint.plugin },
+    rules: {
+      "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/no-non-null-assertion": "error",
+      "@typescript-eslint/ban-ts-comment": ["error", { "ts-expect-error": "allow-with-description" }],
+${withTypes ? '      "@typescript-eslint/no-floating-promises": "error",\n      "@typescript-eslint/switch-exhaustiveness-check": "error",\n' : ""}    },
+  },
+]
+
+export default config
+`
+}
+
+function outsideTsconfig() {
+  const result = tool("eslint", "--config", TYPES, "--format", "json", "--no-error-on-unmatched-pattern", ...sources())
+  try {
+    return JSON.parse(result.stdout)
+      .filter(({ messages }) => messages.some(({ fatal, message }) => fatal && /project service/.test(message)))
+      .map(({ filePath }) => path.relative(project, filePath).split(path.sep).join("/"))
+  } catch {
+    return []
+  }
+}
+
+const countViolations = (file) => Object.values(json(file)).flatMap((rules) => Object.values(rules)).reduce((sum, { count }) => sum + count, 0)
+
 function importsConfig() {
   const rules = [
     {
@@ -163,19 +202,52 @@ const CHECKS = {
     exists: () => (has(COMPLEXITY) ? COMPLEXITY : configs(/^(eslint\.config\.|\.eslintrc)/).find((file) => /["']?complexity["']?\s*:/.test(read(file)))),
     install: () => [...(packages.eslint ? [] : ["eslint"]), ...(typescript && !packages["@typescript-eslint/parser"] ? ["@typescript-eslint/parser"] : [])],
     files: () => ({ [COMPLEXITY]: complexityConfig(), [COMPLEXITY_BASELINE]: "{}\n" }),
-    script: () => `eslint --config ${COMPLEXITY} --suppressions-location ${COMPLEXITY_BASELINE} ${sources().join(" ")}`,
+    script: () => `eslint --quiet --config ${COMPLEXITY} --suppressions-location ${COMPLEXITY_BASELINE} ${sources().join(" ")}`,
     baseline() {
       const result = script("check:complexity", "--suppress-all")
       if (result.status !== 0) fail(`ESLint could not read the code:\n${output(result).slice(-3000)}`)
-      const total = Object.values(json(COMPLEXITY_BASELINE)).flatMap((rules) => Object.values(rules)).reduce((sum, { count }) => sum + count, 0)
-      return `${total} existing violations recorded`
+      return `${countViolations(COMPLEXITY_BASELINE)} existing violations recorded`
     },
-    block: { contains: "--suppress-", message: "New violations are not added to the baseline. Split the function instead." },
+    block: { contains: "--suppress-", message: "New violations are not added to the baseline. Fix the code instead." },
     protect: [COMPLEXITY, COMPLEXITY_BASELINE],
     onEdit: {
       extensions: [".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx"],
-      command: ["npx", "eslint", "--config", COMPLEXITY, "--suppressions-location", COMPLEXITY_BASELINE, "--pass-on-unpruned-suppressions", "--no-warn-ignored"],
+      command: ["npx", "eslint", "--config", COMPLEXITY, "--suppressions-location", COMPLEXITY_BASELINE, "--pass-on-unpruned-suppressions", "--no-warn-ignored", "--quiet"],
     },
+    onStop: true,
+  },
+  "type-safety": {
+    what: "any, @ts-ignore, forgotten await and other ways around the types",
+    when: "before finishing",
+    unavailable: () => !typescript && "TypeScript only",
+    exists: () => (has(TYPES) ? TYPES : undefined),
+    install: () => [...(packages.eslint ? [] : ["eslint"]), ...(packages["typescript-eslint"] ? [] : ["typescript-eslint"]), ...(packages.typescript ? [] : ["typescript"])],
+    files: () => ({ [TYPES]: typesConfig(true), [TYPES_BASELINE]: "{}\n" }),
+    script: () => `eslint --quiet --config ${TYPES} --suppressions-location ${TYPES_BASELINE} --no-error-on-unmatched-pattern ${sources().join(" ")}`,
+    baseline() {
+      const outside = outsideTsconfig()
+      if (outside.length > 0 && outside.length <= 20) write(TYPES, typesConfig(true, outside.map((file) => file.replace(/[()[\]{}*?!]/g, "\\$&"))))
+      let result = script("check:type-safety", "--suppress-all")
+      const complete = result.status === 0
+      if (!complete) {
+        write(TYPES, typesConfig(false))
+        write(TYPES_BASELINE, "{}\n")
+        result = script("check:type-safety", "--suppress-all")
+      }
+      if (result.status !== 0) fail(`ESLint could not read the code:\n${output(result).slice(-3000)}`)
+      const strict = tool("tsc", "--noEmit", "--strict")
+      const errors = (output(strict).match(/error TS\d+/g) ?? []).length
+      if (strict.status === 0) setScript("check:type-safety", `tsc --noEmit --strict && ${json("package.json").scripts["check:type-safety"]}`)
+      const notes = [
+        `${countViolations(TYPES_BASELINE)} existing violations recorded`,
+        strict.status === 0 ? "strict mode is now required" : `strict mode NOT required: it has ${errors} errors today`,
+        ...(complete ? [] : [`forgotten await is NOT checked: ${outside.length} files are outside tsconfig.json`]),
+        ...(complete && outside.length > 0 ? [`NOT checked, because they are outside tsconfig.json: ${outside.join(", ")}`] : []),
+      ]
+      return notes.join(". ")
+    },
+    block: { contains: "--suppress-", message: "New violations are not added to the baseline. Fix the code instead." },
+    protect: [TYPES, TYPES_BASELINE],
     onStop: true,
   },
   imports: {
@@ -217,6 +289,7 @@ const CHECKS = {
   mutation: {
     what: "Tests that stay green when the code is wrong",
     when: "CI, only on critical files",
+    unavailable: () => !pkg.scripts?.test && "needs tests first",
     exists: () => configs(/^\.?stryker\.(conf|config)\./)[0],
     install: () => [
       ...(packages["@stryker-mutator/core"] ? [] : ["@stryker-mutator/core"]),
@@ -266,7 +339,7 @@ function plan() {
   console.log("| Check | Finds | Runs | In this project |\n| --- | --- | --- | --- |")
   for (const [name, check] of Object.entries(CHECKS)) {
     const found = check.exists()
-    const missing = name === "mutation" && !pkg.scripts?.test ? "needs tests first" : "can be added"
+    const missing = check.unavailable?.() || "can be added"
     console.log(`| ${name} | ${check.what} | ${check.when} | ${found ? `yes: ${found}` : missing} |`)
   }
 }
@@ -329,7 +402,9 @@ function add() {
   const chosen = names.filter((name) => {
     const found = CHECKS[name].exists()
     if (found) console.log(`skip  ${name}: the project already has it (${found})`)
-    return !found
+    const unavailable = !found && name !== "mutation" && CHECKS[name].unavailable?.()
+    if (unavailable) console.log(`skip  ${name}: ${unavailable}`)
+    return !found && !unavailable
   })
   if (chosen.length === 0) return console.log("Nothing to do.")
 
@@ -374,6 +449,10 @@ function mistakes() {
     const branches = Array.from({ length: 60 }, (_, index) => `  if (value === ${index}) return ${index}`).join("\n")
     const file = `${folderOf("check:complexity")}/${PLANT}.${extension}`
     planted.push(["complexity", "a function with 60 branches", { [file]: `export function plant(value${typescript ? ": number" : ""}) {\n${branches}\n  return -1\n}\n` }, "check:complexity"])
+  }
+  if (has(TYPES) && scripts["check:type-safety"]) {
+    const file = `${folderOf("check:type-safety")}/${PLANT}.ts`
+    planted.push(["type-safety", "a value typed as any", { [file]: "export const plant = (value: any) => value\n" }, "check:type-safety"])
   }
   if (has(IMPORTS) && scripts["check:imports"]) {
     const folder = folderOf("check:imports")

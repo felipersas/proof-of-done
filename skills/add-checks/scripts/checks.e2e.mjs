@@ -27,6 +27,7 @@ before(() => {
   save("tsconfig.json", { compilerOptions: { strict: true, module: "esnext", moduleResolution: "bundler", target: "es2022", noEmit: true, paths: { "@/*": ["./src/*"] } }, include: ["src"] })
   save("src/data/db.ts", "export const rows = [1, 2]\n")
   save("src/services/old.ts", branches("old", 30))
+  save("src/services/loose.ts", "export const loose = (value: any) => value\n")
   save("src/services/price.ts", "export const discount = (total: number, percent: number) => total - (total * percent) / 100\nexport const free = (total: number) => total > 100\n")
   save("src/services/price.test.ts", 'import { expect, it } from "vitest"\nimport { discount, free } from "./price"\nit("discount", () => expect(discount(200, 10)).toBe(180))\nit("free", () => expect(free(500)).toBeDefined())\n')
   save("src/ui/page.ts", 'import { rows } from "../data/db"\nimport { old } from "../services/old"\nimport { discount } from "../services/price"\nexport const page = () => rows.map((row) => old(discount(row, 1)))\n')
@@ -41,10 +42,11 @@ after(() => rmSync(root, { recursive: true, force: true }))
 
 describe("in a project that already has problems", () => {
   it("installs everything and records the old problems", () => {
-    const result = checks("add", "--only", "complexity,imports,dead-code,mutation", "--critical", "src/services/price.ts", "--forbid", "src/ui->src/data: Go through src/services.", "--ci", "--write")
+    const result = checks("add", "--only", "complexity,type-safety,imports,dead-code,mutation", "--critical", "src/services/price.ts", "--forbid", "src/ui->src/data: Go through src/services.", "--ci", "--write")
     assert.equal(result.status, 0, result.stdout + result.stderr)
     assert.match(result.stdout, /complexity: 1 existing violations/)
     assert.match(result.stdout, /imports: 1 existing violations/)
+    assert.match(result.stdout, /type-safety: 1 existing violations recorded\. strict mode is now required$/m)
     assert.match(read(".github/workflows/checks.yml"), /npm run check:mutation/)
   })
 
@@ -56,7 +58,7 @@ describe("in a project that already has problems", () => {
   it("catches every planted mistake and removes it", () => {
     const { stdout, stderr, status } = checks("prove")
     assert.equal(status, 0, stdout + stderr)
-    assert.equal(stdout.match(/\| blocked \|/g).length, 5)
+    assert.equal(stdout.match(/\| blocked \|/g).length, 6)
     assert.equal(readdirSync(path.join(root, "src"), { recursive: true }).some((file) => file.includes("plant")), false)
   })
 
@@ -75,6 +77,17 @@ describe("in a project that already has problems", () => {
     assert.notEqual(status, 0)
   })
 
+  it("catches a forgotten await, and a value that strict mode refuses", () => {
+    save("src/services/forgot.ts", "const send = async () => 1\nexport function go() {\n  send()\n}\n")
+    const forgotten = check("type-safety")
+    save("src/services/forgot.ts", "export const size = (text: string | null) => text.length\n")
+    const nullable = check("type-safety")
+    rmSync(path.join(root, "src/services/forgot.ts"))
+    assert.match(forgotten.stdout, /no-floating-promises/)
+    assert.match(nullable.stdout, /possibly 'null'/)
+    assert.equal(check("type-safety").status, 0)
+  })
+
   it("asks to lower the baseline when an old problem is fixed", () => {
     save("src/services/old.ts", "export const old = (n: number) => n\n")
     assert.notEqual(check("complexity").status, 0)
@@ -86,7 +99,7 @@ describe("in a project that already has problems", () => {
 
   it("connects the fast checks to the agent, and leaves the slow ones to CI", () => {
     const verify = JSON.parse(read(".claude/verify.json"))
-    assert.deepEqual(verify.onStop.map(({ name }) => name), ["tests", "complexity", "imports"])
+    assert.deepEqual(verify.onStop.map(({ name }) => name), ["tests", "complexity", "type-safety", "imports"])
     assert.ok(verify.protect.includes("stryker.config.json"))
   })
 

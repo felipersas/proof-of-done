@@ -14,7 +14,7 @@ Você pede algo a um agente, ele diz "pronto" e, quando você testa, falta algum
 | --- | --- | --- |
 | [12 skills](skills/README.pt-BR.md) | Instruções que o agente segue em cada etapa da tarefa | `define-done` entrevista você antes de o código ser escrito |
 | [5 hooks](hooks/README.pt-BR.md) | Pequenos scripts que o Claude Code roda sozinho e que podem bloquear o agente | `proof-gate` roda os seus testes quando o agente tenta terminar |
-| [4 checagens opcionais](docs/pt-BR/toolkit.md) | Ferramentas conhecidas, já configuradas (só JavaScript e TypeScript) | Um limite para a complexidade de cada função |
+| [5 checagens opcionais](docs/pt-BR/toolkit.md) | Ferramentas conhecidas, já configuradas (só JavaScript e TypeScript) | Um limite para a complexidade de cada função |
 | [Guia e modelos](#conteúdo) | O método explicado, para quem quer se aprofundar ou prefere não instalar nada | Uma definição de pronto para copiar |
 
 ## Como é na prática
@@ -32,32 +32,51 @@ Ele corrige o código e tenta de novo. Depois de três tentativas, precisa parar
 
 ## Instalar
 
-Você precisa do [Claude Code](https://code.claude.com/docs), do Git e do Node.js.
+Você precisa do [Claude Code](https://code.claude.com/docs), do Git e do Node.js 22 ou mais novo. Na pasta do seu projeto, rode:
 
-**1. Instale o plugin**, dentro do Claude Code:
+```bash
+npx github:felipersas/proof-of-done
+```
+
+Ele pergunta tudo antes de mudar qualquer coisa. As perguntas são em inglês:
+
+| Passo | O que acontece |
+| --- | --- |
+| 1. Olha | Encontra os seus testes, lint e tipos, roda cada um e mostra quais passam |
+| 2. Pergunta | O quanto exigir e quais limites você quer: complexidade, tipos, imports entre pastas |
+| 3. Mostra | Todos os arquivos e pacotes que vai acrescentar. Você aprova ou cancela |
+| 4. Aplica | Instala o plugin e os limites. Os problemas que já existem ficam registrados e não bloqueiam ninguém |
+| 5. Prova | Planta um erro para cada limite e mostra que ele foi pego |
+
+Depois, abra uma sessão nova do Claude Code e peça algo de verdade.
+
+**Prefere conversar com o agente, em português?** Faça o mesmo dentro do Claude Code. Ele lê o seu código e sugere os limites:
 
 ```
 /plugin marketplace add felipersas/proof-of-done
 /plugin install proof-of-done@proof-of-done
-```
-
-**2. Prepare o seu projeto.** Sem este passo, os hooks não fazem nada:
-
-```
 /proof-of-done:setup-project
 ```
 
-O agente mostra o que o seu projeto já verifica e pergunta antes de mudar qualquer coisa. Ele acrescenta:
+| Depois | Comando |
+| --- | --- |
+| Algo não está bloqueando | `npx github:felipersas/proof-of-done doctor` |
+| Ver de novo os limites pegarem um erro | `npx github:felipersas/proof-of-done prove` |
+| Desfazer o setup | `npx github:felipersas/proof-of-done remove` |
+| Sem perguntas, para scripts | `npx github:felipersas/proof-of-done --yes` |
+| Ver o que mudaria | `npx github:felipersas/proof-of-done --dry-run` |
+
+<details>
+<summary><b>Quais arquivos ele acrescenta?</b></summary>
 
 | Arquivo | Para quê |
 | --- | --- |
 | `CLAUDE.md` | Uma seção que diz quando usar cada skill. O resto do arquivo fica como está |
-| `.claude/verify.json` | Os comandos que precisam passar antes de o agente terminar, como `npm test` |
+| `.claude/verify.json` | Os comandos que precisam passar antes de o agente terminar, como `npm test`. Apagar desliga os hooks |
 | `.claude/settings.json` | Impede o agente de ler arquivos com segredos, como o `.env` |
+| Um ou dois arquivos por limite | A configuração oficial de cada ferramenta, explicada no [toolkit](docs/pt-BR/toolkit.md) |
 
-**3. Trabalhe normalmente.** Peça uma funcionalidade, e o agente deve começar pela entrevista. Se não começar, digite `/proof-of-done:define-done`.
-
-Para desligar os hooks em um projeto, apague o `.claude/verify.json` e abra uma sessão nova.
+</details>
 
 <details>
 <summary><b>Funciona com Cursor, Codex ou outro agente?</b></summary>
@@ -119,7 +138,7 @@ Você não precisa ler o guia para usar o plugin. Para entender o porquê de cad
 | | 9. [Agentes que conversam com pessoas](docs/pt-BR/09-conversational-agents.md) | Como verificar conversas |
 | | 10. [O ciclo de correção](docs/pt-BR/10-correction-loop.md) | Como parar erros repetidos |
 | | 11. [Plano de adoção](docs/pt-BR/11-adoption.md) | O que fazer no primeiro mês |
-| | [Toolkit](docs/pt-BR/toolkit.md) | Como adicionar checagens de complexidade, imports, código morto e mutação |
+| | [Toolkit](docs/pt-BR/toolkit.md) | Como limitar complexidade, tipos, imports, código morto e mutação |
 | | 12. [Limites e fontes](docs/pt-BR/12-limits-and-sources.md) | Onde os especialistas discordam |
 
 **Para copiar:** [modelos](templates/pt-BR/) · [projeto de demonstração](examples/demo-shop/README.pt-BR.md) · [regras de arquitetura](examples/architecture-rules/README.pt-BR.md) · [GitHub Actions](examples/github-actions/verify.yml)

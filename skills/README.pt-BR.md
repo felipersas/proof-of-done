@@ -9,7 +9,7 @@ Doze skills curtas que servem para qualquer projeto. Elas estão escritas em ing
 | **Uma vez** | [setup-project](setup-project/SKILL.md) | Mostra o que o projeto tem e configura o resto |
 | **Antes** | [define-done](define-done/SKILL.md) | Entrevista você e escreve a definição de pronto |
 | | [guard-architecture](guard-architecture/SKILL.md) | Decide quem pode importar o quê e faz falhar quem desrespeita |
-| | [add-checks](add-checks/SKILL.md) | Adiciona checagens de complexidade, imports, código morto e testes fracos |
+| | [add-checks](add-checks/SKILL.md) | Adiciona checagens de complexidade, tipos, imports, código morto e testes fracos |
 | | [statechart](statechart/SKILL.md) | Desenha e testa tudo que um status pode fazer |
 | **Durante** | [fix-bug](fix-bug/SKILL.md) | Reproduz o bug antes de corrigir |
 | | [review-tests](review-tests/SKILL.md) | Confere se os testes perceberiam um erro |
@@ -28,7 +28,7 @@ Doze skills curtas que servem para qualquer projeto. Elas estão escritas em ing
 /plugin install proof-of-done@proof-of-done
 ```
 
-Depois, rode `/proof-of-done:setup-project` uma vez em cada projeto.
+Depois, rode `/proof-of-done:setup-project` uma vez em cada projeto. Para fazer os dois pelo terminal, use o [comando de setup](../README.pt-BR.md#instalar).
 
 **Para o time inteiro**, na pasta do projeto. Fica registrado em `.claude/settings.json`; cada pessoa ainda confirma a instalação:
 

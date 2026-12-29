@@ -1,7 +1,7 @@
 /**
  * node setup.mjs inspect [project]                    shows what the project has and what is missing
  * node setup.mjs apply [project] --level light        previews; add --write to change files
- * node setup.mjs apply [project] --level standard
+ * node setup.mjs apply [project] --level standard   choose with --checks types,lint,tests
  * Never replaces what is yours: it adds what is missing and can run again safely.
  * As a plugin, the hooks come with it. Without the plugin, or with --copy-hooks, they are copied to the project.
  */
@@ -67,7 +67,8 @@ function otherChecks() {
 
 const settings = readJson(".claude/settings.json")
 const verify = readJson(".claude/verify.json")
-const checks = verify?.onStop ?? [...nodeChecks(), ...otherChecks()]
+const chosenChecks = option("--checks")?.split(",")
+const checks = verify?.onStop ?? [...nodeChecks(), ...otherChecks()].filter(({ name }) => !chosenChecks || chosenChecks.includes(name))
 const instructions = option("--instructions") ?? (has("AGENTS.md") && !has("CLAUDE.md") ? "AGENTS.md" : "CLAUDE.md")
 const installedHooks = JSON.stringify(settings?.hooks ?? {})
 
@@ -97,6 +98,7 @@ function inspect() {
     ["Checks", "Lint", found("lint")],
     ["Checks", "Tests", found("tests")],
     ["Checks", "Complexity limits", hasFile(/^eslint\.complexity\./) && "found"],
+    ["Checks", "Type safety rules", hasFile(/^eslint\.types\./) && "found"],
     ["Checks", "Dead code", hasFile(/^\.?knip\./) && "found"],
     ["Checks", "Mutation testing", hasFile(/^\.?stryker\.(conf|config)\./) && "found"],
     ["Checks", "CI on pull requests", /pull_request/.test(ci) && "found"],
@@ -168,7 +170,7 @@ function apply() {
   }
 
   if (level === "standard") {
-    if (checks.length === 0) {
+    if (checks.length === 0 && !args.includes("--allow-empty")) {
       fail("No type check, lint or test command was found, so there is nothing to enforce. Create one first, or use --level light.")
     }
     if (!verify) {
@@ -177,7 +179,7 @@ function apply() {
         ? [{ extensions: [".ts", ".tsx", ".js", ".jsx", ".mjs"], command: ["npx", "eslint", "--max-warnings", "0"] }]
         : []
       const config = { maxAttempts: 3, block: [], protect: [], onEdit, onStop: checks.map((check) => ({ ...check, timeoutSeconds: 180 })) }
-      add(".claude/verify.json", `check with: ${checks.map(({ command }) => command.join(" ")).join(" · ")}`, () =>
+      add(".claude/verify.json", checks.length > 0 ? `check with: ${checks.map(({ command }) => command.join(" ")).join(" · ")}` : "create", () =>
         save(".claude/verify.json", `${JSON.stringify(config, null, 2)}\n`),
       )
     }
@@ -211,6 +213,10 @@ function apply() {
   if (!write) console.log("\nNothing was changed. Run again with --write to apply.")
 }
 
+if (action === "list") {
+  console.log(JSON.stringify(checks))
+  process.exit(0)
+}
 if (!existsSync(project)) fail(`Folder not found: ${project}`)
 if (action === "inspect") inspect()
 else if (action === "apply") apply()

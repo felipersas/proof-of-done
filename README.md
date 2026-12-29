@@ -14,7 +14,7 @@ It is free, open source, and works in projects of any language.
 | --- | --- | --- |
 | [12 skills](skills/README.md) | Instructions that the agent follows at each stage of a task | `define-done` interviews you before the code is written |
 | [5 hooks](hooks/README.md) | Small scripts that Claude Code runs by itself, and that can block the agent | `proof-gate` runs your tests when the agent tries to finish |
-| [4 optional checks](docs/en/toolkit.md) | Known tools, configured for you (JavaScript and TypeScript only) | A limit on how complex a function can be |
+| [5 optional checks](docs/en/toolkit.md) | Known tools, configured for you (JavaScript and TypeScript only) | A limit on how complex a function can be |
 | [Guide and templates](#contents) | The method explained, for those who want to go deeper or not install anything | A definition of done to copy |
 
 ## What it looks like
@@ -32,32 +32,51 @@ It fixes the code and tries again. After three attempts it has to stop and tell 
 
 ## Install
 
-You need [Claude Code](https://code.claude.com/docs), Git and Node.js.
+You need [Claude Code](https://code.claude.com/docs), Git and Node.js 22 or newer. In the folder of your project, run:
 
-**1. Install the plugin**, inside Claude Code:
+```bash
+npx github:felipersas/proof-of-done
+```
+
+It asks everything before changing anything:
+
+| Step | What happens |
+| --- | --- |
+| 1. Looks | Finds your tests, lint and type check, runs them and shows which ones pass |
+| 2. Asks | How much to enforce, and which limits you want: complexity, types, imports between folders |
+| 3. Shows | Every file and package it will add. You approve or cancel |
+| 4. Applies | Installs the plugin and the limits. Problems that already exist are recorded and do not block anyone |
+| 5. Proves | Plants a mistake for each limit, and shows that it was caught |
+
+Then open a new Claude Code session and ask for something real.
+
+**Prefer to talk to the agent?** Do the same inside Claude Code. It reads your code and suggests the limits:
 
 ```
 /plugin marketplace add felipersas/proof-of-done
 /plugin install proof-of-done@proof-of-done
-```
-
-**2. Prepare your project.** Without this step, the hooks do nothing:
-
-```
 /proof-of-done:setup-project
 ```
 
-The agent shows what your project already checks, and asks before changing anything. It adds:
+| Later | Command |
+| --- | --- |
+| Something is not blocking | `npx github:felipersas/proof-of-done doctor` |
+| See the limits catch a mistake again | `npx github:felipersas/proof-of-done prove` |
+| Undo the setup | `npx github:felipersas/proof-of-done remove` |
+| Without questions, for scripts | `npx github:felipersas/proof-of-done --yes` |
+| See what would change | `npx github:felipersas/proof-of-done --dry-run` |
+
+<details>
+<summary><b>Which files does it add?</b></summary>
 
 | File | What for |
 | --- | --- |
 | `CLAUDE.md` | A section that says when to use each skill. The rest of the file stays as it is |
-| `.claude/verify.json` | The commands that must pass before the agent finishes, such as `npm test` |
+| `.claude/verify.json` | The commands that must pass before the agent finishes, such as `npm test`. Deleting it turns the hooks off |
 | `.claude/settings.json` | Stops the agent from reading files with secrets, such as `.env` |
+| One or two files for each limit | The official configuration of each tool, explained in the [toolkit](docs/en/toolkit.md) |
 
-**3. Work as usual.** Ask for a feature, and the agent should start with the interview. If it does not, type `/proof-of-done:define-done`.
-
-To turn the hooks off in a project, delete `.claude/verify.json` and open a new session.
+</details>
 
 <details>
 <summary><b>Does it work with Cursor, Codex or another agent?</b></summary>
@@ -119,7 +138,7 @@ You do not need to read the guide to use the plugin. To understand the reasons b
 | | 9. [Agents that talk to people](docs/en/09-conversational-agents.md) | How to verify conversations |
 | | 10. [The correction loop](docs/en/10-correction-loop.md) | How to stop repeated mistakes |
 | | 11. [Adoption plan](docs/en/11-adoption.md) | What to do in the first month |
-| | [Toolkit](docs/en/toolkit.md) | How to add complexity, import, dead code and mutation checks |
+| | [Toolkit](docs/en/toolkit.md) | How to limit complexity, types, imports, dead code and mutation checks |
 | | 12. [Limits and sources](docs/en/12-limits-and-sources.md) | Where experts disagree |
 
 **To copy:** [templates](templates/en/) · [demo project](examples/demo-shop/README.md) · [architecture rules](examples/architecture-rules/README.md) · [GitHub Actions](examples/github-actions/verify.yml)

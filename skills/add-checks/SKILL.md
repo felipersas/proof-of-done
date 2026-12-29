@@ -1,6 +1,6 @@
 ---
 name: add-checks
-description: Add ready-made automatic checks to a JavaScript or TypeScript project, such as complexity limits, forbidden and circular imports, dead code and mutation testing. Use when asked to add quality checks or quality gates, limit complexity, find unused code, set up mutation testing, or make a check block the agent.
+description: Add ready-made automatic checks to a JavaScript or TypeScript project, such as complexity limits, type safety, forbidden and circular imports, dead code and mutation testing. Use when asked to add quality checks or quality gates, limit complexity, forbid any, find unused code, set up mutation testing, or make a check block the agent.
 ---
 
 # Add checks
@@ -10,6 +10,7 @@ Installs known tools with their own official configuration, records what is alre
 | Check | Tool | Runs |
 | --- | --- | --- |
 | `complexity` | ESLint | Each edit, and before finishing |
+| `type-safety` | typescript-eslint, and `tsc --strict` when the project already passes it | Before finishing |
 | `imports` | dependency-cruiser | Before finishing |
 | `dead-code` | Knip | CI |
 | `mutation` | Stryker | CI, only on critical files |
@@ -22,7 +23,7 @@ Speak the person's language. Change nothing before they approve.
 node <this skill's folder>/scripts/checks.mjs plan .
 ```
 
-Recommend **one or two**, with the reason in this project. `complexity` and `imports` are fast and a good start. Suggest `mutation` only when tests exist and pass, and there are files where a silent mistake is expensive.
+Recommend **one or two**, with the reason in this project. `complexity` and `imports` are fast and a good start. In TypeScript, add `type-safety`: it forbids `any`, `!` and `@ts-ignore`, and catches a forgotten `await`. Suggest `mutation` only when tests exist and pass, and there are files where a silent mistake is expensive.
 
 Not JavaScript or TypeScript? Say that this script does not cover it, and offer the usual tool of that language by hand.
 
@@ -59,6 +60,6 @@ It plants one mistake for each check, expects a failure, and removes the mistake
 
 ## Afterwards
 
-- **Old violation fixed?** ESLint asks to lower the baseline: `npm run check:complexity -- --prune-suppressions`. For dead code, lower the number in `package.json`.
+- **Old violation fixed?** ESLint asks to lower the baseline: `npm run check:complexity -- --prune-suppressions`, and the same for `check:type-safety`. For dead code, lower the number in `package.json`.
 - **New violation?** Fix the code. Raising a limit or growing a baseline is the person's decision, never yours.
 - **High complexity?** Do not split a function only to satisfy the number. Look for the separate decisions inside it, and give each one a name.
