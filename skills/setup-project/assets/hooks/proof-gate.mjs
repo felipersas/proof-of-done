@@ -14,6 +14,21 @@ if (!config && !wasConfigured) process.exit(0)
 const CHECKERS =
   /^\.claude\/(verify\.json|settings(\.local)?\.json|hooks\/)|^\.github\/workflows\/|^\.husky\/|(^|\/)(eslint\.(config|complexity|types)\.|knip\.|\.jscpd|\.secretlint|\.?stryker\.(conf|config)\.|\.eslintrc|tsconfig[^/]*\.json$|(vitest|jest|playwright)\.config\.|pytest\.ini$|architecture\.json$|\.dependency-cruiser|\.importlinter$)/
 const TESTS = /(^|\/)(tests?|__tests__|spec)\/|\.(test|spec)\.\w+$|_test\.\w+$|(^|\/)test_[^/]+$/
+const BASELINES = /(^|\/)baselines?\/|[._-]baseline[^/]*\.json$|suppressions[^/]*\.json$/
+const SWITCHES_OFF =
+  /\b(it|test|describe|context|suite)\.(skip|only|todo)\s*\(|\bx(it|test|describe)\s*\(|@pytest\.mark\.(skip|xfail)|eslint-disable|@ts-(ignore|nocheck)|#\s*(noqa|type:\s*ignore)/
+const PROSE = /\.(md|mdx|txt|rst)$/
+
+/** Files that gained a line that turns a test, a lint rule or a type check off. */
+function switchedOff(base) {
+  const found = new Set()
+  let file = null
+  for (const line of (git("diff", "--no-renames", "--unified=0", base) ?? "").split("\n")) {
+    if (line.startsWith("+++ ")) file = line.startsWith("+++ b/") ? line.slice(6) : null
+    else if (file && line.startsWith("+") && !PROSE.test(file) && SWITCHES_OFF.test(line)) found.add(file)
+  }
+  return [...found].map((name) => `${name} (adds a line that switches a check off)`)
+}
 
 /** What this session changed or removed among the things that check the work. New files do not count. */
 function weakened() {
@@ -23,8 +38,9 @@ function weakened() {
   const status = lines(git("diff", "--no-renames", "--name-status", base)).map((line) => line.split("\t"))
   const removed = new Map(lines(git("diff", "--no-renames", "--numstat", base)).map((line) => line.split("\t")).map(([, minus, file]) => [file, Number(minus)]))
   const found = status
-    .filter(([kind, file]) => kind !== "A" && (CHECKERS.test(file) || (TESTS.test(file) && (kind === "D" || removed.get(file) > 0))))
+    .filter(([kind, file]) => kind !== "A" && (CHECKERS.test(file) || BASELINES.test(file) || (TESTS.test(file) && (kind === "D" || removed.get(file) > 0))))
     .map(([kind, file]) => `${file} ${kind === "D" ? "(deleted)" : "(changed)"}`)
+  found.push(...switchedOff(base))
 
   const scripts = (text) => {
     try {

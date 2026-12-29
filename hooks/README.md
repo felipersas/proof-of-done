@@ -22,7 +22,7 @@ flowchart LR
 | `guard-command` | Blocks force push, push to main, skipped git hooks, broad deletion, and what **you** add |
 | `guard-files` | Asks for your approval before the agent changes the files that check its work |
 | `check-edit` | Checks only the edited file |
-| `proof-gate` | Refuses to finish while a check fails. Warns you if existing tests, CI or lint were changed |
+| `proof-gate` | Refuses to finish while a check fails. Warns you if existing tests, CI, lint or a baseline were changed, or a line that switches a check off was added |
 
 ## Configure
 

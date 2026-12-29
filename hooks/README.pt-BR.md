@@ -22,7 +22,7 @@ flowchart LR
 | `guard-command` | Bloqueia force push, push na main, hooks do Git pulados, exclusão ampla e o que **você** acrescentar |
 | `guard-files` | Pede a sua aprovação antes de o agente mudar os arquivos que verificam o trabalho dele |
 | `check-edit` | Checa só o arquivo editado |
-| `proof-gate` | Não deixa terminar enquanto uma checagem falha. Avisa você se testes existentes, CI ou lint foram alterados |
+| `proof-gate` | Não deixa terminar enquanto uma checagem falha. Avisa você se testes existentes, CI, lint ou um baseline foram alterados, ou se entrou uma linha que desliga uma checagem |
 
 ## Configurar
 

@@ -292,6 +292,34 @@ describe("proof-gate, compared with the start of the session", () => {
     assert.match(text, /package\.json \(scripts changed\)/)
   })
 
+  for (const file of ["eslint-suppressions.json", "test/architecture/baselines/layers.json", "types.baseline.json"]) {
+    it(`tells the person when accepted problems grow in ${file}`, () => {
+      start({ [file]: "[]" })
+      files({ [file]: '["one more accepted problem"]' })
+      assert.ok(message(stop())?.includes(file))
+    })
+  }
+
+  for (const [file, line] of [
+    ["test/total.test.js", "it.skip('refunds', () => {})"],
+    ["test/total.test.js", "it.only('adds', () => {})"],
+    ["src/total.js", "// eslint-disable-next-line no-eval"],
+    ["src/total.ts", "// @ts-ignore"],
+    ["test_total.py", "@pytest.mark.skip"],
+  ]) {
+    it(`tells the person when a line that switches a check off is added: ${line}`, () => {
+      start({ [file]: "one\n" })
+      files({ [file]: `one\n${line}\n` })
+      assert.match(message(stop()) ?? "", /switches a check off/)
+    })
+  }
+
+  it("does not mistake prose or ordinary code for a switched off check", () => {
+    start({ "notes.md": "one\n", "src/total.js": "one\n" })
+    files({ "notes.md": "one\nNever add eslint-disable or .skip(\n", "src/total.js": "one\nqueue.skip(2)\n" })
+    assert.equal(message(stop()), undefined)
+  })
+
   it("ignores a new dependency in package.json", () => {
     start({ "package.json": { scripts: { test: "x" } } })
     files({ "package.json": { scripts: { test: "x" }, dependencies: { a: "1" } } })
